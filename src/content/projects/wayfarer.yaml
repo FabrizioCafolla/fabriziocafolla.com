@@ -1,6 +1,6 @@
 title:
-  en: Life
-  it: Life
+  en: Wayfarer
+  it: Viandante
 cover: god-lights
 blocks:
   - { type: image, photo: peacevalley, size: full }

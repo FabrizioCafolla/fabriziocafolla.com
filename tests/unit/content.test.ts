@@ -77,12 +77,12 @@ describe("content rules", () => {
 
   it("rejects a block with a photo that does not exist, naming project and block", () => {
     const data: ProjectData = {
-      title: { en: "Life" },
+      title: { en: "Wayfarer" },
       cover: "a",
       blocks: [{ type: "image", photo: "missing" }],
     };
-    expect(() => assertReferences([{ id: "life", data }], [{ id: "a", data: {} }])).toThrow(
-      'project "life", block 1: photo "missing" does not exist'
+    expect(() => assertReferences([{ id: "wayfarer", data }], [{ id: "a", data: {} }])).toThrow(
+      'project "wayfarer", block 1: photo "missing" does not exist'
     );
   });
 
@@ -98,7 +98,7 @@ describe("content rules", () => {
 
   it("gives no Italian page to a project with a text missing in Italian", () => {
     const data: ProjectData = {
-      title: { en: "Life", it: "Life" },
+      title: { en: "Wayfarer", it: "Viandante" },
       cover: "a",
       blocks: [{ type: "text", text: { en: "text" } }],
     };

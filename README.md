@@ -126,12 +126,12 @@ and `it`.
 Shown at `/art/walks` and on `/art`. A published project can only use published photographs,
 otherwise the build stops.
 
-### Photographs, in a project or in Life
+### Photographs, in a project or in Wayfarer
 
 ```bash
 just new-photo ~/Pictures/dune.jpg "Marocco" 2024 "Dune" walks   # in the project "walks"
-just new-photo ~/Pictures/street.jpg "Milano" 2025               # no title, in Life
-just add-block life image street                                  # show it on the Life page
+just new-photo ~/Pictures/street.jpg "Milano" 2025               # no title, in Wayfarer
+just add-block wayfarer image street                              # show it on the Wayfarer page
 ```
 
 Arguments: file, place, year, then optionally title and project. Creates
@@ -139,7 +139,7 @@ Arguments: file, place, year, then optionally title and project. Creates
 and without metadata (camera, GPS position). Fields: `image`, `title`, `place`, `year`, `project`,
 `order`.
 
-A photograph without `project` belongs to Life. It appears with its project on `/art`; it appears
+A photograph without `project` belongs to Wayfarer. It appears with its project on `/art`; it appears
 on the project page only where a block uses it.
 
 ### Italian

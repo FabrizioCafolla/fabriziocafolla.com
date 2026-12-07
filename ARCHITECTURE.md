@@ -40,7 +40,7 @@ generated social images.
 - Schemas: `src/utils/content-schemas.ts`. Unknown fields fail the build.
 - Drafts are dropped in `src/utils/collections.ts`, so no page, list or sitemap shows them.
 - A reference to a missing or draft photograph or project stops the build.
-- Photographs without a project belong to the project `life`.
+- Photographs without a project belong to the project `wayfarer`.
 - `src/content/guides/` is kept but not loaded.
 - `CONTENT_DIR` and `CONTENT_ROOT` point the build and the recipes at another folder (tests).
 

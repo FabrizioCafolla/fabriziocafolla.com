@@ -11,7 +11,7 @@ const test = base.extend({
 const PAGES = [
   "/",
   "/art",
-  "/art/life",
+  "/art/wayfarer",
   "/tech",
   "/contact",
   "/column/tech",
@@ -21,7 +21,7 @@ const PAGES = [
   "/cookie-policy",
   "/it",
   "/it/art",
-  "/it/art/life",
+  "/it/art/wayfarer",
   "/it/tech",
   "/it/contact",
   "/it/column/tech",

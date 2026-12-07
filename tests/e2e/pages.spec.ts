@@ -12,7 +12,7 @@ const test = base.extend({
 const PAGES = [
   "/",
   "/art",
-  "/art/life",
+  "/art/wayfarer",
   "/tech",
   "/contact",
   "/column/tech",
@@ -22,7 +22,7 @@ const PAGES = [
   "/cookie-policy",
   "/it",
   "/it/art",
-  "/it/art/life",
+  "/it/art/wayfarer",
   "/it/tech",
   "/it/contact",
   "/it/column/tech",
@@ -80,7 +80,7 @@ test("MENU opens by hover, keyboard and tap, and leads home too", async ({ page,
   await expect(first).toHaveCSS("opacity", "0");
   await button.hover();
   await expect(first).toHaveCSS("opacity", "1");
-  await expect(page.locator(".index-menu a")).toHaveText(["Home", "Art", "Tech", "Contact"]);
+  await expect(page.locator(".index-menu a")).toHaveText(["Home", "Art", "Life & Tech", "Contact"]);
   await expect(page.locator('.index-menu a[aria-current="true"]')).toHaveText("Art");
 
   await page.reload();
@@ -104,7 +104,7 @@ test("MENU opens by hover, keyboard and tap, and leads home too", async ({ page,
 });
 
 // The list opens leftwards on the line of the button; what it would run over gives way.
-for (const width of [1440, 800, 390]) {
+for (const width of [1440, 800, 390, 320]) {
   test(`the open menu at ${width}px, beside a long title`, async ({ page }) => {
     await still(page);
     await page.setViewportSize({ width, height: 800 });
@@ -234,7 +234,7 @@ test("inner pages: the title in the bar, headings on one third of the width", as
   await still(page);
   await page.goto("/tech");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator(".site-header h1")).toHaveText("Tech");
+  await expect(page.locator(".site-header h1")).toHaveText("Life & Tech");
   await expect(page.locator(".site-header h1")).toHaveCSS("font-style", "italic");
   const row = page.locator(".row").nth(1);
   const heading = (await row.locator("> h2").boundingBox())!;
@@ -360,7 +360,10 @@ test("column: topic filter and English mark in the Italian list", async ({ page 
 
 test("tech: project order, talks and slides", async ({ page, request }) => {
   await page.goto("/tech");
-  await expect(page.locator(".items h3").first()).toContainText("Eventi a Latina");
+  // The articles come first, right after the sentence.
+  await expect(page.locator(".page-lead + .row > h2")).toHaveText("Tech articles");
+  const community = page.locator(".row", { hasText: "Community projects" });
+  await expect(community.locator(".items h3").first()).toContainText("Eventi a Latina");
   await expect(page.getByText("at Cloud Native Days Italy")).toBeVisible();
   const talk = page.locator("li.dated", { hasText: "at Cloud Native Days Italy" });
   await expect(talk.locator(".tag")).toHaveText(/talk/i);
@@ -404,4 +407,12 @@ test("no cookie after browsing", async ({ page, context }) => {
 test("an old address lands on its new page", async ({ page }) => {
   await page.goto("/blog/terraform-a-deep-dive");
   await expect(page).toHaveURL(/\/column\/tech\/terraform-a-deep-dive$/);
+});
+
+test("the renamed photo project keeps its old addresses", async ({ page }) => {
+  for (const prefix of ["", "/it"]) {
+    await page.goto(`${prefix}/art/life`);
+    await expect(page).toHaveURL(new RegExp(`${prefix}/art/wayfarer$`));
+    await expect(page.locator("h1")).toHaveText(prefix ? "Viandante" : "Wayfarer");
+  }
 });

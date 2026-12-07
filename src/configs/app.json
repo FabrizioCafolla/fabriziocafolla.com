@@ -12,6 +12,8 @@
     "basePath": "/",
     "trailingSlash": "never",
     "redirects": {
+      "/art/life": "/art/wayfarer",
+      "/it/art/life": "/it/art/wayfarer",
       "/blog": "/column/tech",
       "/blog/aspiring-digital-nomads": "/column/tech/aspiring-digital-nomads",
       "/blog/beginning-of-the-journey": "/column/tech/beginning-of-the-journey",

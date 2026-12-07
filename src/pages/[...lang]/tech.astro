@@ -37,6 +37,12 @@ const groups = [
     </p>
   )}
 
+  <SectionRow title={t("tech.articles")}>
+    <ColumnList items={articles} />
+    <p class="lk" data-reveal>
+      <a href={href("/column/tech", lang)}>{t("column.allArticles")}</a>
+    </p>
+  </SectionRow>
   {groups.map(([group, title]) => (
     <SectionRow title={title}>
       <ul class="items">
@@ -87,12 +93,5 @@ const groups = [
         </li>
       ))}
     </ul>
-  </SectionRow>
-
-  <SectionRow title={t("tech.articles")}>
-    <ColumnList items={articles} />
-    <p class="lk" data-reveal>
-      <a href={href("/column/tech", lang)}>{t("column.allArticles")}</a>
-    </p>
   </SectionRow>
 </SiteLayout>

@@ -73,7 +73,7 @@ test("rights are stated: footer, structured data, mining reservation, training c
     expect(html, path).toContain('<meta name="tdm-reservation" content="1">');
     expect(html, path).toContain('"copyrightHolder"');
   }
-  expect(pages.get("/art/life")).toContain('"ImageObject"');
+  expect(pages.get("/art/wayfarer")).toContain('"ImageObject"');
   expect(JSON.parse(readFileSync("dist/.well-known/tdmrep.json", "utf8"))).toEqual([
     { location: "/", "tdm-reservation": 1 },
   ]);

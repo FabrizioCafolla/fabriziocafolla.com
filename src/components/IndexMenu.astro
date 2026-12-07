@@ -145,6 +145,18 @@ const items = [
       }
     }
 
+    /* The whole row has to fit beside the button on the narrowest phones. */
+    @media (max-width: 359px) {
+      .index-menu {
+        font-size: 12px;
+      }
+
+      ul {
+        gap: 8px;
+        padding-right: 8px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       li {
         transition: none;

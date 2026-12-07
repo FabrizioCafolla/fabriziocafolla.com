@@ -1,7 +1,7 @@
 {
   "en": {
     "menu.art": "Art",
-    "menu.tech": "Tech",
+    "menu.tech": "Life & Tech",
     "menu.contact": "Contact",
     "menu.nav": "Menu",
     "footer.rights": "© {n} Fabrizio Cafolla. All rights reserved.",
@@ -38,7 +38,7 @@
     "mark.english": "EN",
     "topic.on-the-road": "On the road",
     "entry.by": "By",
-    "tech.title": "Tech",
+    "tech.title": "Life & Tech",
     "tech.community": "Community projects",
     "tech.openSource": "Open source projects",
     "tech.talks": "Talks and podcasts",
@@ -66,7 +66,7 @@
   },
   "it": {
     "menu.art": "Arte",
-    "menu.tech": "Tech",
+    "menu.tech": "Life & Tech",
     "menu.contact": "Contatti",
     "menu.nav": "Menu",
     "footer.rights": "© {n} Fabrizio Cafolla. Tutti i diritti riservati.",
@@ -103,7 +103,7 @@
     "mark.english": "EN",
     "topic.on-the-road": "On the road",
     "entry.by": "Di",
-    "tech.title": "Tech",
+    "tech.title": "Life & Tech",
     "tech.community": "Progetti community",
     "tech.openSource": "Progetti open source",
     "tech.talks": "Talk e podcast",

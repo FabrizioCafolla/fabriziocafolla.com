@@ -11,7 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - `just cover` and the `generate-image` skill, for article covers.
 - Italian version of the site under `/it`, with the same paths as English. Articles are in English
   until translated.
-- Art: photographs and photo projects (`/art`, `/art/life`).
+- Art: photographs and photo projects (`/art`, `/art/wayfarer`).
 - Writing columns: `/column/tech`, and `/column/art` for stories and poems once published.
 - `/tech`: projects, talks and slides. `/contact`.
 - Cookie policy; privacy policy and terms in both languages.
@@ -31,6 +31,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - No line below the sentence of the Art and Tech pages, now centred.
 - The rights notice of the footer is on the first screen of short pages, the home included.
 - Legal documents open with the date of the last update, in full.
+- The page of `/tech` is called "Life & Tech" and opens with the articles.
+- The photo project "Life" is now "Wayfarer", "Viandante" in Italian: `/art/life` redirects to
+  `/art/wayfarer`.
 - New text of the privacy policy, cookie policy and terms, in both languages.
 - Every block of a page fades in the first time it is seen.
 - New article covers, in two colours; shown once, above the text.

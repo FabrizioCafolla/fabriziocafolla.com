@@ -1,5 +1,6 @@
 /
 /404.html
+/art/life
 /blog
 /blog/aspiring-digital-nomads
 /blog/beginning-of-the-journey
@@ -30,6 +31,7 @@
 /blog/tech
 /blog/terraform-a-deep-dive
 /blog/terraform-from-zero-to-best-practices
+/it/art/life
 /photography
 /privacy-policy
 /terms-and-conditions

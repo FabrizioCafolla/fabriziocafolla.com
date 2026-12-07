@@ -6,7 +6,7 @@ export type Photo = CollectionEntry<"photos">;
 export type Project = CollectionEntry<"projects">;
 
 /** Photographs with no project belong to this one. */
-export const GENERAL_PROJECT = "life";
+export const GENERAL_PROJECT = "wayfarer";
 
 export const getColumnEntries = async () => (await getCollection("column")).filter(isPublished);
 
