@@ -73,17 +73,17 @@ Focus: 1px `--accent` outline, 4px offset.
 
 ## Components
 
-| Component       | What                                                                                                                          |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `SiteHeader`    | language, page title, menu                                                                                                    |
-| `IndexMenu`     | "Menu": Home, Art, Life & Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
-| `SiteFooter`    | footer and legal links                                                                                                        |
-| `SectionRow`    | heading, if any, and content on the `.row` grid                                                                               |
-| `Photograph`    | a photograph with caption, linked to its large version                                                                        |
-| `PhotoMosaic`   | staggered columns of photographs                                                                                              |
-| `ProjectBlocks` | the blocks of a project: image, pair, text, side                                                                              |
-| `Caption`       | title, place, year                                                                                                            |
-| `ColumnList`    | dated list of writings                                                                                                        |
-| `ColumnFilters` | filter by kind or topic                                                                                                       |
-| `KindMark`      | the `.tag` mark                                                                                                               |
-| `BodyImage`     | an image of an article or page                                                                                                |
+| Component       | What                                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `SiteHeader`    | language, page title, menu                                                                                              |
+| `IndexMenu`     | "Menu": Art, Life & Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
+| `SiteFooter`    | Home and legal links                                                                                                    |
+| `SectionRow`    | heading, if any, and content on the `.row` grid                                                                         |
+| `Photograph`    | a photograph with caption, linked to its large version                                                                  |
+| `PhotoMosaic`   | staggered columns of photographs                                                                                        |
+| `ProjectBlocks` | the blocks of a project: image, pair, text, side                                                                        |
+| `Caption`       | title, place, year                                                                                                      |
+| `ColumnList`    | dated list of writings                                                                                                  |
+| `ColumnFilters` | filter by kind or topic                                                                                                 |
+| `KindMark`      | the `.tag` mark                                                                                                         |
+| `BodyImage`     | an image of an article or page                                                                                          |

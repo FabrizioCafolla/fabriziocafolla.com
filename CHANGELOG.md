@@ -27,9 +27,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
   filled.
 - No line above the first title of a page.
 - The sentence under the title of Art and Tech is a small italic quotation.
-- The header shows the title of the page, its only `h1`, and a "Menu" button that opens Home and
-  the sections leftwards.
+- The header shows the title of the page, its only `h1`, and a "Menu" button that opens the
+  sections leftwards.
 - No line below the sentence of the Art and Tech pages, now centred.
+- Home is the first link of the footer instead of an entry of the menu.
 - The rights notice of the footer is on the first screen of short pages, the home included.
 - Legal documents open with the date of the last update, in full.
 - The page of `/tech` is called "Life & Tech" and opens with the articles.

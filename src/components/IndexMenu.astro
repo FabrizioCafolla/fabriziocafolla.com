@@ -13,14 +13,11 @@ interface Props extends HTMLAttributes<"nav"> {
 const { section, class: className, ...rest } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const t = text(lang);
-const items = [
-  { path: "/", label: t("home.nav") },
-  ...(["art", "tech", "contact"] as const).map((item) => ({
-    path: `/${item}`,
-    label: t(`menu.${item}`),
-    current: item === section,
-  })),
-];
+const items = (["art", "tech", "contact"] as const).map((item) => ({
+  path: `/${item}`,
+  label: t(`menu.${item}`),
+  current: item === section,
+}));
 ---
 
 <nav class:list={["index-menu", className]} aria-label={t("menu.nav")} {...rest}>

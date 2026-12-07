@@ -71,7 +71,7 @@ test("no language selector on an English-only entry, one on a translated page", 
   await expect(page).toHaveURL(/\/it\/art\/?$/);
 });
 
-test("MENU opens by hover, keyboard and tap, and leads home too", async ({ page, browser }) => {
+test("MENU opens by hover, keyboard and tap", async ({ page, browser }) => {
   await page.goto("/art");
   const first = page.locator(".index-menu li").first();
   const button = page.locator(".index-menu button");
@@ -80,7 +80,7 @@ test("MENU opens by hover, keyboard and tap, and leads home too", async ({ page,
   await expect(first).toHaveCSS("opacity", "0");
   await button.hover();
   await expect(first).toHaveCSS("opacity", "1");
-  await expect(page.locator(".index-menu a")).toHaveText(["Home", "Art", "Life & Tech", "Contact"]);
+  await expect(page.locator(".index-menu a")).toHaveText(["Art", "Life & Tech", "Contact"]);
   await expect(page.locator('.index-menu a[aria-current="true"]')).toHaveText("Art");
 
   await page.reload();
@@ -158,6 +158,19 @@ for (const path of ["/art", "/tech", "/it/art", "/it/tech"]) {
     }
   });
 }
+
+test("Home is the first link of the footer, not an entry of the menu", async ({ page }) => {
+  for (const [path, home] of [
+    ["/art", "/"],
+    ["/it/art", "/it"],
+  ]) {
+    await page.goto(path);
+    const first = page.locator(".legal-links a").first();
+    await expect(first).toHaveText("Home");
+    await expect(first).toHaveAttribute("href", home);
+    await expect(page.locator(`.index-menu a[href="${home}"]`)).toHaveCount(0);
+  }
+});
 
 for (const [path, notice] of [
   ["/", "All rights reserved."],
@@ -415,7 +428,7 @@ test("one bilingual 404", async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("404");
     await expect(page.locator('p[lang="it"]')).toBeVisible();
-    await expect(page.locator(".site-header .index-menu a")).toHaveCount(4);
+    await expect(page.locator(".site-header .index-menu a")).toHaveCount(3);
     await expect(page.locator('main a[href="/"]')).toBeVisible();
   }
 });
