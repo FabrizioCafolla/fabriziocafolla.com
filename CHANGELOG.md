@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Added
 
+- "All rights reserved" in the footer and in the page metadata; text and data mining reserved;
+  AI training crawlers disallowed in `robots.txt`.
 - `just cover` and the `generate-image` skill, for article covers.
 - Italian version of the site under `/it`, with the same paths as English. Articles are in English
   until translated.

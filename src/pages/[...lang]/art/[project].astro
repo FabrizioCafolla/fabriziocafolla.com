@@ -1,4 +1,5 @@
 ---
+import PhotoCredits from "../../../components/PhotoCredits.astro";
 import ProjectBlocks from "../../../components/ProjectBlocks.astro";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import { getGallery } from "../../../utils/collections";
@@ -20,7 +21,9 @@ export async function getStaticPaths() {
 const lang = langOf(Astro.params.lang);
 const t = text(lang);
 const { photo, projects } = await getGallery();
-const { project, facts } = projects.find((item) => item.project.id === Astro.params.project)!;
+const { project, facts, photos } = projects.find(
+  (item) => item.project.id === Astro.params.project
+)!;
 const title = pick(project.data.title, lang)!;
 const intro = pick(project.data.intro, lang);
 ---
@@ -45,6 +48,7 @@ const intro = pick(project.data.intro, lang);
     </div>
   </header>
   <ProjectBlocks blocks={project.data.blocks} photo={photo} />
+  <PhotoCredits photos={photos} />
   <p class="lk project-back">
     <a href={href("/art", lang)}>{t("art.allProjects")}</a>
   </p>

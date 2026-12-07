@@ -54,3 +54,20 @@ test("every image is responsive, sized and light", () => {
   expect(images).toBeGreaterThan(0);
   expect(bad).toEqual([]);
 });
+
+test("rights are stated: footer, structured data, mining reservation, training crawlers", () => {
+  const { pages } = checkBuild("dist");
+  for (const [path, html] of pages) {
+    const notice = path === "/it" || path.startsWith("/it/") ? "Tutti i diritti" : "All rights";
+    expect(html, path).toMatch(new RegExp(`© \\d{4} Fabrizio Cafolla\\. ${notice}`));
+    expect(html, path).toContain('<meta name="tdm-reservation" content="1">');
+    expect(html, path).toContain('"copyrightHolder"');
+  }
+  expect(pages.get("/art/life")).toContain('"ImageObject"');
+  expect(JSON.parse(readFileSync("dist/.well-known/tdmrep.json", "utf8"))).toEqual([
+    { location: "/", "tdm-reservation": 1 },
+  ]);
+  const robots = readFileSync("dist/robots.txt", "utf8");
+  expect(robots).toContain("User-agent: GPTBot");
+  expect(robots).toContain("User-agent: *\nAllow: /");
+});

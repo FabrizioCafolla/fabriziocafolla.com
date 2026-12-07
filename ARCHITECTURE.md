@@ -70,6 +70,16 @@ Images:
 - A body image given as a URL or a `public/` path stops the build.
 - No published image file is larger than 500 KB (build test).
 
+## Rights
+
+All rights reserved. The footer says it; every page carries author and copyright in its JSON-LD,
+and photographs are described as `ImageObject` on `/art` and project pages (`src/utils/rights.ts`).
+Text and data mining is reserved with the
+[TDM Reservation Protocol](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/)
+(a W3C community group report, not a standard): `public/.well-known/tdmrep.json` and the
+`tdm-reservation` meta tag. `public/robots.txt` disallows documented AI training crawlers, with a
+source for each; check the list when you touch it. Both are requests that a crawler can ignore.
+
 ## Delivery
 
 `.github/workflows/deploy.yml` builds on every push to `main` and syncs `dist/` to a private S3

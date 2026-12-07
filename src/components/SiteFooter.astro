@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { text } from "../utils/labels";
+import { rightsNotice } from "../utils/rights";
 import { href, langOf } from "../utils/urls";
 
 type Props = HTMLAttributes<"footer">;
@@ -19,6 +20,7 @@ const links = [
   {links.map(([path, name]) => (
     <a href={href(path, lang)}>{name}</a>
   ))}
+  <p>{rightsNotice(lang)}</p>
 </footer>
 
 <style>
@@ -35,6 +37,14 @@ const links = [
     a {
       color: var(--soft);
       padding: 6px 0;
+    }
+
+    p {
+      flex-basis: 100%;
+      margin: 0;
+      padding: 6px 0;
+      text-align: center;
+      color: var(--soft);
     }
 
     a:hover {

@@ -1,8 +1,11 @@
 ---
+import StructuredData from "@walle/components/features/StructuredData.astro";
 import { BaseLayout } from "@walle/layouts";
 import { ogImageUrl } from "@walle/og/url";
 import type { Section } from "../components/IndexMenu.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { ownership } from "../utils/rights";
+import { langOf } from "../utils/urls";
 
 interface Props {
   title: string;
@@ -50,6 +53,16 @@ const {
     <link rel="icon" type="image/png" href="/assets/favicon/icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    {/* Text and data mining rights are reserved (TDM Reservation Protocol). */}
+    <meta name="tdm-reservation" content="1" />
+    <StructuredData
+      data={{
+        "@type": "WebPage",
+        name: title,
+        url: Astro.url.href,
+        ...ownership(langOf(Astro.currentLocale), Astro.site),
+      }}
+    />
     <slot name="head" />
   </Fragment>
   <Fragment slot="navbar">

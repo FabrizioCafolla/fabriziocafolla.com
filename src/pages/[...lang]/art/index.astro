@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import ColumnList from "../../../components/ColumnList.astro";
+import PhotoCredits from "../../../components/PhotoCredits.astro";
 import PhotoMosaic from "../../../components/PhotoMosaic.astro";
 import SectionRow from "../../../components/SectionRow.astro";
 import texts from "../../../configs/texts.json";
@@ -25,6 +26,7 @@ const groups = projects.map((item) => {
 ---
 
 <SiteLayout title={t("art.title")} section="art">
+  <PhotoCredits photos={groups.flatMap((group) => group.photos)} />
   <SectionRow title={t("art.title")} level="h1">
     {texts[lang].art && (
       <p class="lead" data-reveal>
