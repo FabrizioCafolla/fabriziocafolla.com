@@ -1,0 +1,8 @@
+name: harness-coding
+group: open-source
+order: 2
+language: Shell
+description:
+  en: "A GitHub template that gives every project the same fast, reproducible DevContainer, with AI coding context wired in."
+links:
+  github: https://github.com/FabrizioCafolla/harness-coding

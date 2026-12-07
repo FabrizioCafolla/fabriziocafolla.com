@@ -1,0 +1,8 @@
+name: harness-ai
+group: open-source
+order: 1
+language: Shell
+description:
+  en: "Scaffolds AI agent and skill assets into a workspace, assembled from tool-agnostic content with per-tool frontmatter."
+links:
+  github: https://github.com/FabrizioCafolla/harness-ai
