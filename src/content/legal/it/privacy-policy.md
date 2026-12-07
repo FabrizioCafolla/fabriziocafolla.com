@@ -23,7 +23,7 @@ I dati analitici sono ospitati in Germania. La conservazione dei dati pseudonimi
 
 Ulteriori informazioni sono disponibili nella [Privacy Policy di TWIPLA](https://www.twipla.com/en/support/legal-data-privacy-certificates/standard-integration/privacy-policy) e nella sua [documentazione sulla Maximum Privacy Mode](https://www.twipla.com/en/consentless).
 
-**Comunicazioni via email.** Se mi contatti via email, le informazioni che fornisci volontariamente sono trattate per rispondere alla tua richiesta e conservate per il tempo necessario a tale finalità, oppure per adempiere obblighi di legge o tutelare diritti in sede legale.
+**Comunicazioni via email.** Se mi contatti via email, le informazioni che fornisci volontariamente sono trattate per rispondere alla tua richiesta e conservate per il tempo necessario a tale finalità, oppure per adempiere obblighi di legge o tutelare diritti legali.
 
 Queste attività si basano sui miei legittimi interessi a gestire, proteggere e migliorare il sito web e a gestire la corrispondenza (articolo 6, paragrafo 1, lettera f), GDPR).
 
