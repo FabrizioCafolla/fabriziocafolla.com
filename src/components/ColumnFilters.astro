@@ -22,7 +22,7 @@ const options = [{ value: "", label: t("column.all") }, ...filters];
   {options.map(({ value, label }) => (
     <button
       type="button"
-      class="sel"
+      class="choice"
       data-filter={value}
       aria-pressed={value === "" ? "true" : "false"}
     >
@@ -54,7 +54,7 @@ const options = [{ value: "", label: t("column.all") }, ...filters];
     .column-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 8px;
       margin: 0 0 clamp(20px, 3vw, 32px);
     }
   }

@@ -123,29 +123,27 @@
     letter-spacing: 0.07em;
   }
 
-  /* Selectors: language, views, filters. */
-  .sel {
-    display: inline-block;
-    color: var(--soft);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    padding: 12px 0 4px;
-    border-bottom: 1px solid transparent;
-    margin-right: -0.07em;
+  /* A choice of view or filter: a mark in a box, filled for the one chosen. */
+  .choice {
     min-width: 44px;
     min-height: 44px;
-    text-align: center;
-  }
-
-  .sel:hover {
-    color: var(--ink);
-  }
-
-  .sel[aria-pressed="true"],
-  .sel[aria-current] {
+    padding: 0 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
     color: var(--accent-text);
+    border: 1px solid var(--accent);
+  }
+
+  .choice:hover,
+  .choice:focus-visible {
     font-style: italic;
-    border-bottom-color: var(--accent);
+  }
+
+  .choice[aria-pressed="true"] {
+    background: var(--accent-text);
+    border-color: var(--accent-text);
+    color: var(--ground);
   }
 
   /* Action links and text commands. */

@@ -45,14 +45,14 @@ The portrait, cut around the face, in a circle (`just favicon` writes the files 
 
 ## Links and marks
 
-| Class      | Use                        | Look                                                                                    |
-| ---------- | -------------------------- | --------------------------------------------------------------------------------------- |
-| `a`        | any link                   | text colour; accent on hover                                                            |
-| `.prose a` | link in text               | underline `--underline`, accent on hover                                                |
-| `.lk`      | action links               | uppercase, underlined; hover and focus: accent, italic                                  |
-| `.sel`     | language, filters          | grey uppercase, 44px target; current: accent italic, underline                          |
-| `.view`    | change of view             | boxed uppercase like a mark, 44px; hover italic; current: filled `--accent-text`, white |
-| `.tag`     | kind of writing, "English" | uppercase in an accent border                                                           |
+| Class                | Use                        | Look                                                                                   |
+| -------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+| `a`                  | any link                   | text colour; accent on hover                                                           |
+| `.prose a`           | link in text               | underline `--underline`, accent on hover                                               |
+| `.lk`                | action links               | uppercase, underlined; hover and focus: accent, italic                                 |
+| `.language-switcher` | language                   | grey uppercase; current: accent italic, underline                                      |
+| `.choice`            | change of view, filters    | boxed uppercase like a mark, 44px; hover italic; chosen: filled `--accent-text`, white |
+| `.tag`               | kind of writing, "English" | uppercase in an accent border                                                          |
 
 Focus: 1px `--accent` outline, 4px offset.
 

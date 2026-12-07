@@ -207,26 +207,42 @@ test("art: the view changes in place; no column without writings", async ({ page
   expect((await page.goto("/column/art"))?.status()).toBe(404);
 });
 
-test("art: the view is chosen in boxes, the chosen one filled; no line above the first title", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/art");
-  const mosaic = page.getByRole("button", { name: "Mosaic" });
-  const sections = page.getByRole("button", { name: "Sections" });
-  for (const button of [mosaic, sections]) {
-    const box = (await button.boundingBox())!;
-    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
-    await expect(button).toHaveCSS("border-top-width", "1px");
-    await expect(button).toHaveCSS("text-transform", "uppercase");
+// Views and filters are the same boxed choice.
+for (const width of [1440, 390]) {
+  for (const [path, first, second] of [
+    ["/art", "Mosaic", "Sections"],
+    ["/column/tech", "All", "On the road"],
+  ]) {
+    test(`${path} at ${width}px: boxed choices, the chosen one filled`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const choices = page.locator("main .choice");
+      await expect(choices).toHaveCount(2);
+      for (const button of await choices.all()) {
+        const box = (await button.boundingBox())!;
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        // The label stays on one line.
+        expect(box.height).toBe(44);
+        await expect(button).toHaveCSS("border-top-width", "1px");
+        await expect(button).toHaveCSS("text-transform", "uppercase");
+      }
+      const chosen = page.getByRole("button", { name: first, exact: true });
+      const other = page.getByRole("button", { name: second });
+      await expect(chosen).toHaveAttribute("aria-pressed", "true");
+      await expect(chosen).toHaveCSS("background-color", "rgb(40, 112, 98)");
+      await expect(chosen).toHaveCSS("color", "rgb(255, 255, 255)");
+      await expect(other).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await other.click();
+      await expect(other).toHaveAttribute("aria-pressed", "true");
+      await expect(other).toHaveCSS("background-color", "rgb(40, 112, 98)");
+      await expect(chosen).toHaveAttribute("aria-pressed", "false");
+    });
   }
-  await expect(mosaic).toHaveAttribute("aria-pressed", "true");
-  await expect(mosaic).toHaveCSS("background-color", "rgb(40, 112, 98)");
-  await expect(mosaic).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(sections).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await sections.click();
-  await expect(sections).toHaveCSS("background-color", "rgb(40, 112, 98)");
-  await expect(mosaic).toHaveAttribute("aria-pressed", "false");
+}
+
+test("no line above the first title, one between rows", async ({ page }) => {
   for (const path of ["/art", "/tech", "/contact", "/column/tech", "/privacy-policy", "/it/art"]) {
     await page.goto(path);
     await expect(page.locator("main .row").first()).toHaveCSS("border-top-width", "0px");
