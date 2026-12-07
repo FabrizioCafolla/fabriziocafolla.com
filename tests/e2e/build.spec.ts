@@ -55,6 +55,16 @@ test("every image is responsive, sized and light", () => {
   expect(bad).toEqual([]);
 });
 
+test("every linked icon is a file of the build", () => {
+  const { pages } = checkBuild("dist");
+  const icons = [
+    ...(pages.get("/") ?? "").matchAll(/<link rel="(?:apple-touch-)?icon"[^>]*>/g),
+  ].map(([tag]) => /href="([^"]+)"/.exec(tag)?.[1]);
+  const manifest = JSON.parse(readFileSync("dist/manifest.webmanifest", "utf8"));
+  for (const href of [...icons, ...manifest.icons.map((icon: { src: string }) => icon.src)])
+    expect(href && existsSync(`dist${href}`), href).toBe(true);
+});
+
 test("rights are stated: footer, structured data, mining reservation, training crawlers", () => {
   const { pages } = checkBuild("dist");
   for (const [path, html] of pages) {

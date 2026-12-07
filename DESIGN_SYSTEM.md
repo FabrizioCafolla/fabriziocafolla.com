@@ -32,8 +32,8 @@ Code is monochrome. No corner radius, no shadow.
 
 ## Icon
 
-The portrait, cut around the face, in a circle (`just favicon` writes the files from
-`src/assets/profile.webp`). The iOS icon is square: the system rounds it.
+The portrait. Files: `public/favicon.ico` (16, 32 and 48 px) and, in `public/assets/favicon/`,
+PNG icons of 16, 32, 48 and 96 px and the 180 px iOS icon.
 
 ## Grid and spacing
 

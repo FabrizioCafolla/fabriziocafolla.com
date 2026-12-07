@@ -48,10 +48,16 @@ const {
       )
         document.documentElement.classList.add("reveal");
     </script>
-    {/* The portrait icons, written by `just favicon`. */}
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" href="/assets/favicon/icon-192.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+    {/* /favicon.ico is linked by the base layout (`website.favicon` in app.json). */}
+    {[16, 32, 48, 96].map((size) => (
+      <link
+        rel="icon"
+        type="image/png"
+        href={`/assets/favicon/favicon-${size}x${size}.png`}
+        sizes={`${size}x${size}`}
+      />
+    ))}
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/manifest.webmanifest" />
     {/* Text and data mining rights are reserved (TDM Reservation Protocol). */}
     <meta name="tdm-reservation" content="1" />

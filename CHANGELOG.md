@@ -22,7 +22,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Changed
 
 - New visual identity.
-- The site icon is the portrait.
+- The site icon is the portrait, as `favicon.ico`, PNG icons and the iOS icon.
 - The change of view on the Art page and the column filters are shown as boxes, the chosen one
   filled.
 - No line above the first title of a page.
