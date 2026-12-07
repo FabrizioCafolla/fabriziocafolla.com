@@ -79,53 +79,43 @@ const tipsHtml = tips ? parseTips(tips) : null;
       muted
     />
 
-    {
-      description && (
-        <div class="guide-page__description-wrapper">
-          <p class="guide-page__description">{description}</p>
-        </div>
-      )
-    }
+    {description && (
+      <div class="guide-page__description-wrapper">
+        <p class="guide-page__description">{description}</p>
+      </div>
+    )}
 
     <div class="guide-page__container">
       <GuideMap places={places} />
 
       <nav class="guide-nav" aria-label="Guide sections">
-        {
-          sections.map(({ type, places }) => (
-            <button class="guide-nav__item" data-type={type}>
-              <span class="guide-nav__label">{type}</span>
-              <span class="guide-nav__count">{places.length}</span>
-            </button>
-          ))
-        }
-        {
-          tipsHtml && (
-            <button class="guide-nav__item guide-nav__item--tips" data-type="tips">
-              <span class="guide-nav__label">Tips</span>
-            </button>
-          )
-        }
+        {sections.map(({ type, places }) => (
+          <button class="guide-nav__item" data-type={type}>
+            <span class="guide-nav__label">{type}</span>
+            <span class="guide-nav__count">{places.length}</span>
+          </button>
+        ))}
+        {tipsHtml && (
+          <button class="guide-nav__item guide-nav__item--tips" data-type="tips">
+            <span class="guide-nav__label">Tips</span>
+          </button>
+        )}
         <button class="guide-nav__reset" id="guide-filter-reset" aria-label="Reset filters">
           <span>×</span>
           <span>Reset</span>
         </button>
       </nav>
 
-      {
-        sections.map(({ type, slug, places }) => (
-          <GuideSection id={slug} title={type} places={places} />
-        ))
-      }
+      {sections.map(({ type, slug, places }) => (
+        <GuideSection id={slug} title={type} places={places} />
+      ))}
 
-      {
-        tipsHtml && (
-          <section class="guide-tips" id="tips">
-            <h2 class="guide-tips__title">Tips</h2>
-            <ul class="guide-tips__list" set:html={tipsHtml} />
-          </section>
-        )
-      }
+      {tipsHtml && (
+        <section class="guide-tips" id="tips">
+          <h2 class="guide-tips__title">Tips</h2>
+          <ul class="guide-tips__list" set:html={tipsHtml} />
+        </section>
+      )}
     </div>
   </div>
 </BaseLayout>

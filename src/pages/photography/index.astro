@@ -22,22 +22,22 @@ const photos: Photo[] = photosCollection.flatMap((entry) => entry.data.photos);
     <SectionHeaderStandard title="Photography" subtitle="Moments, places, silence" />
 
     <div class="photography__masonry">
-      {
-        photos.map((photo) => (
-          <PhotoCard
-            title={photo.title}
-            description={photo.description}
-            location={photo.location}
-            date={photo.date}
-            path={photo.path}
-          />
-        ))
-      }
+      {photos.map((photo) => (
+        <PhotoCard
+          title={photo.title}
+          description={photo.description}
+          location={photo.location}
+          date={photo.date}
+          path={photo.path}
+        />
+      ))}
     </div>
   </div>
 
   <dialog class="photo-modal" id="photo-modal" aria-label="Photo viewer">
-    <button class="photo-modal__close" type="button" aria-label="Close">&times;</button>
+    <button class="photo-modal__close" type="button" aria-label="Close">
+      &times;
+    </button>
     <img class="photo-modal__img" src="" alt="" />
   </dialog>
 </BaseLayout>

@@ -47,42 +47,40 @@ const { referralLinks = defaultReferralLinks } = Astro.props;
 <section class="referrals" aria-label="Referral links">
   <p class="referrals__label">Referral Links</p>
   <ul class="referrals__list">
-    {
-      referralLinks.map((referral) => (
-        <li class="referral-item">
-          <div class="referral-item__left">
-            <span class="referral-item__name">{referral.name}</span>
-            <span class="referral-item__desc">{referral.description}</span>
-          </div>
-          <div class="referral-item__right">
-            <span class="referral-item__reward">{referral.reward}</span>
-            {referral.code && (
-              <div class="referral-item__code-wrap">
-                <code class="referral-item__code">{referral.code}</code>
-                <button
-                  class="referral-item__copy"
-                  data-code={referral.code}
-                  aria-label={`Copy code ${referral.code}`}
-                >
-                  <Icon name="fa:copy" />
-                </button>
-              </div>
-            )}
-            {referral.link && (
-              <a
-                href={referral.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="referral-item__link"
-                aria-label={`Open ${referral.name}`}
+    {referralLinks.map((referral) => (
+      <li class="referral-item">
+        <div class="referral-item__left">
+          <span class="referral-item__name">{referral.name}</span>
+          <span class="referral-item__desc">{referral.description}</span>
+        </div>
+        <div class="referral-item__right">
+          <span class="referral-item__reward">{referral.reward}</span>
+          {referral.code && (
+            <div class="referral-item__code-wrap">
+              <code class="referral-item__code">{referral.code}</code>
+              <button
+                class="referral-item__copy"
+                data-code={referral.code}
+                aria-label={`Copy code ${referral.code}`}
               >
-                <Icon name="fa:external-link" />
-              </a>
-            )}
-          </div>
-        </li>
-      ))
-    }
+                <Icon name="fa:copy" />
+              </button>
+            </div>
+          )}
+          {referral.link && (
+            <a
+              href={referral.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="referral-item__link"
+              aria-label={`Open ${referral.name}`}
+            >
+              <Icon name="fa:external-link" />
+            </a>
+          )}
+        </div>
+      </li>
+    ))}
   </ul>
 </section>
 

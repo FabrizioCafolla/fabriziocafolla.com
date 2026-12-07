@@ -27,13 +27,11 @@ const mapPlaces: MapPlace[] = places.filter(
 );
 ---
 
-{
-  mapPlaces.length > 1 && (
-    <div class="guide-map-wrap">
-      <div id="guide-map" class="guide-map-canvas" data-places={JSON.stringify(mapPlaces)} />
-    </div>
-  )
-}
+{mapPlaces.length > 1 && (
+  <div class="guide-map-wrap">
+    <div id="guide-map" class="guide-map-canvas" data-places={JSON.stringify(mapPlaces)} />
+  </div>
+)}
 
 <span id="gm-external-link-icon" style="display:none" aria-hidden="true">
   <Icon name="fa:external-link" />

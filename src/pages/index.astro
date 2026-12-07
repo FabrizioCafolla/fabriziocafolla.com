@@ -201,10 +201,10 @@ const personSchema = {
       <div class="bio-grid">
         <div class="bio-text">
           <p>
-            My name is <strong>Fabrizio Cafolla</strong> and I'm a <strong
-              >DevOps &amp; Platform Engineer</strong
-            >. I design cloud architectures, automate CI/CD pipelines, and build the infrastructure
-            that lets development teams ship reliably and move faster.
+            My name is <strong>Fabrizio Cafolla</strong> and I'm a{" "}
+            <strong>DevOps &amp; Platform Engineer</strong>. I design cloud architectures, automate
+            CI/CD pipelines, and build the infrastructure that lets development teams ship reliably
+            and move faster.
           </p>
           <p>
             I work primarily with <strong>AWS</strong> and <strong>GCP</strong>, managing
@@ -255,32 +255,30 @@ const personSchema = {
           <p class="group-description">Code projects I maintain publicly on GitHub</p>
         </div>
         <div class="projects-grid">
-          {
-            ossProjects.map((project) => (
-              <article class="featured-project-card">
-                <div class="featured-project-content">
-                  <h3 class="featured-project-title">{project.name}</h3>
-                  <p class="featured-project-subtitle">{project.language}</p>
-                  <p class="featured-project-description">{project.description}</p>
+          {ossProjects.map((project) => (
+            <article class="featured-project-card">
+              <div class="featured-project-content">
+                <h3 class="featured-project-title">{project.name}</h3>
+                <p class="featured-project-subtitle">{project.language}</p>
+                <p class="featured-project-description">{project.description}</p>
 
-                  <div class="featured-project-footer">
-                    <div class="featured-project-links">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="project-link-button github-button"
-                        title="View on GitHub"
-                      >
-                        <Icon name="mdi:github" class="link-icon" />
-                        GitHub
-                      </a>
-                    </div>
+                <div class="featured-project-footer">
+                  <div class="featured-project-links">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="project-link-button github-button"
+                      title="View on GitHub"
+                    >
+                      <Icon name="mdi:github" class="link-icon" />
+                      GitHub
+                    </a>
                   </div>
                 </div>
-              </article>
-            ))
-          }
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 
@@ -291,67 +289,65 @@ const personSchema = {
           <p class="group-description">Initiatives and communities I'm actively involved in</p>
         </div>
         <div class="projects-grid">
-          {
-            featuredProjects.map((project) => (
-              <article class="featured-project-card">
-                <div class="featured-project-image-wrapper">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    class="featured-project-image"
-                    loading="lazy"
-                  />
-                </div>
+          {featuredProjects.map((project) => (
+            <article class="featured-project-card">
+              <div class="featured-project-image-wrapper">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  class="featured-project-image"
+                  loading="lazy"
+                />
+              </div>
 
-                <div class="featured-project-content">
-                  <h3 class="featured-project-title">{project.title}</h3>
-                  <p class="featured-project-subtitle">{project.subtitle}</p>
-                  <p class="featured-project-description">{project.description}</p>
+              <div class="featured-project-content">
+                <h3 class="featured-project-title">{project.title}</h3>
+                <p class="featured-project-subtitle">{project.subtitle}</p>
+                <p class="featured-project-description">{project.description}</p>
 
-                  <div class="featured-project-footer">
-                    <div class="featured-project-links">
-                      {project.websiteUrl && (
-                        <a
-                          href={project.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="project-link-button website-button"
-                          title="Visit Website"
-                        >
-                          <Icon name="mdi:web" class="link-icon" />
-                          Website
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="project-link-button github-button"
-                          title="View on GitHub"
-                        >
-                          <Icon name="mdi:github" class="link-icon" />
-                          GitHub
-                        </a>
-                      )}
-                      {project.linkedinUrl && (
-                        <a
-                          href={project.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="project-link-button linkedin-button"
-                          title="View on LinkedIn"
-                        >
-                          <Icon name="mdi:linkedin" class="link-icon" />
-                          LinkedIn
-                        </a>
-                      )}
-                    </div>
+                <div class="featured-project-footer">
+                  <div class="featured-project-links">
+                    {project.websiteUrl && (
+                      <a
+                        href={project.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-button website-button"
+                        title="Visit Website"
+                      >
+                        <Icon name="mdi:web" class="link-icon" />
+                        Website
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-button github-button"
+                        title="View on GitHub"
+                      >
+                        <Icon name="mdi:github" class="link-icon" />
+                        GitHub
+                      </a>
+                    )}
+                    {project.linkedinUrl && (
+                      <a
+                        href={project.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-button linkedin-button"
+                        title="View on LinkedIn"
+                      >
+                        <Icon name="mdi:linkedin" class="link-icon" />
+                        LinkedIn
+                      </a>
+                    )}
                   </div>
                 </div>
-              </article>
-            ))
-          }
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 
@@ -362,89 +358,87 @@ const personSchema = {
           <p class="group-description">Public appearances, conferences, and podcast episodes</p>
         </div>
         <div class="projects-grid">
-          {
-            talksAndPodcasts.map((item) => (
-              <article class="talk-card">
-                <div class="talk-image-wrapper">
-                  <img src={item.image} alt={item.title} class="talk-image" loading="lazy" />
-                  <div class="talk-type-badge">
-                    <Icon
-                      name={item.type === "podcast" ? "mdi:microphone" : "mdi:presentation"}
-                      class="badge-icon"
-                    />
-                    <span>{item.type === "podcast" ? "Podcast" : "Talk"}</span>
-                  </div>
-                  {item.type === "talk" && !isEventPast(item.date) && (
-                    <div class="event-status-badge upcoming">Upcoming</div>
-                  )}
+          {talksAndPodcasts.map((item) => (
+            <article class="talk-card">
+              <div class="talk-image-wrapper">
+                <img src={item.image} alt={item.title} class="talk-image" loading="lazy" />
+                <div class="talk-type-badge">
+                  <Icon
+                    name={item.type === "podcast" ? "mdi:microphone" : "mdi:presentation"}
+                    class="badge-icon"
+                  />
+                  <span>{item.type === "podcast" ? "Podcast" : "Talk"}</span>
                 </div>
+                {item.type === "talk" && !isEventPast(item.date) && (
+                  <div class="event-status-badge upcoming">Upcoming</div>
+                )}
+              </div>
 
-                <div class="talk-content">
-                  <h3 class="talk-title">{item.title}</h3>
-                  <p class="talk-description">{item.description}</p>
+              <div class="talk-content">
+                <h3 class="talk-title">{item.title}</h3>
+                <p class="talk-description">{item.description}</p>
 
-                  <div class="talk-footer">
-                    <div class="talk-date">
-                      <Icon name="mdi:calendar" class="date-icon" />
-                      <span>{formatDate(item.date)}</span>
-                    </div>
+                <div class="talk-footer">
+                  <div class="talk-date">
+                    <Icon name="mdi:calendar" class="date-icon" />
+                    <span>{formatDate(item.date)}</span>
+                  </div>
 
-                    <div class="talk-actions">
-                      {item.type === "podcast" && item.embedUrl && (
-                        <a
-                          href={item.url || item.embedUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="action-button watch-button"
-                        >
-                          <Icon name="mdi:play-circle" class="button-icon" />
-                          Watch
-                        </a>
-                      )}
+                  <div class="talk-actions">
+                    {item.type === "podcast" && item.embedUrl && (
+                      <a
+                        href={item.url || item.embedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="action-button watch-button"
+                      >
+                        <Icon name="mdi:play-circle" class="button-icon" />
+                        Watch
+                      </a>
+                    )}
 
-                      {item.type === "talk" && (
-                        <>
-                          {item.url && (
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="action-button event-button"
-                            >
-                              <Icon name="mdi:calendar-star" class="button-icon" />
-                              Event
-                            </a>
-                          )}
-                          {item.slidesUrl && (
-                            <a
-                              href={item.slidesUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="action-button slides-button"
-                            >
-                              <Icon name="mdi:presentation-play" class="button-icon" />
-                              Slides
-                            </a>
-                          )}
-                          {item.demoUrl && (
-                            <a
-                              href={item.demoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="action-button demo-button"
-                            >
-                              <Icon name="mdi:code-tags" class="button-icon" />
-                              Demo
-                            </a>
-                          )}
-                        </>
-                      )}
-                    </div>
+                    {item.type === "talk" && (
+                      <>
+                        {item.url && (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="action-button event-button"
+                          >
+                            <Icon name="mdi:calendar-star" class="button-icon" />
+                            Event
+                          </a>
+                        )}
+                        {item.slidesUrl && (
+                          <a
+                            href={item.slidesUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="action-button slides-button"
+                          >
+                            <Icon name="mdi:presentation-play" class="button-icon" />
+                            Slides
+                          </a>
+                        )}
+                        {item.demoUrl && (
+                          <a
+                            href={item.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="action-button demo-button"
+                          >
+                            <Icon name="mdi:code-tags" class="button-icon" />
+                            Demo
+                          </a>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
-              </article>
-            ))
-          }
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </div>
