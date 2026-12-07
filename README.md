@@ -13,6 +13,7 @@ just walle-setup   # dependencies and git hooks
 just dev           # http://localhost:4321
 just check         # lint, format, tests and dependency audit
 just test-e2e      # build, then the browser tests
+just test-analytics # cookie check with the analytics service reachable (network)
 ```
 
 ## Content

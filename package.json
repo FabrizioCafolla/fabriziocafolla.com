@@ -14,7 +14,7 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test:unit": "vitest run --project fast",
-    "test:slow": "vitest run --project slow",
+    "test:slow": "vitest run --project slow --no-file-parallelism",
     "prepare": "husky",
     "test": "yarn lint && yarn test:unit",
     "test:e2e": "playwright test"

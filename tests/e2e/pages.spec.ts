@@ -55,18 +55,6 @@ for (const path of PAGES) {
   });
 }
 
-test("html language and reciprocal hreflang", async ({ page }) => {
-  for (const [path, lang] of [
-    ["/art", "en"],
-    ["/it/art", "it"],
-  ]) {
-    await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("lang", new RegExp(`^${lang}`));
-    const links = page.locator('link[rel="alternate"][hreflang]:not([hreflang="x-default"])');
-    await expect(links).toHaveCount(2);
-  }
-});
-
 test("no language selector on an English-only entry, one on a translated page", async ({
   page,
 }) => {
@@ -102,6 +90,8 @@ test("the menu shows the current section and opens by hover, keyboard and tap", 
   await touch.goto(new URL("/art", page.url()).href);
   await touch.locator(".index-menu button").tap();
   await expect(touch.locator(".index-menu li").first()).toHaveCSS("opacity", "1");
+  await touch.locator(".index-menu button").tap();
+  await expect(touch.locator(".index-menu li").first()).toHaveCSS("opacity", "0");
   await context.close();
 });
 
@@ -109,6 +99,15 @@ test("blocks fade in on the first visit only", async ({ page }) => {
   await page.goto("/contact");
   await expect(page.locator("html")).toHaveClass(/reveal/);
   await expect(page.locator("[data-reveal]:not(.in)")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveClass(/reveal/);
+});
+
+test("the art page, with its hidden layouts, also fades in once", async ({ page }) => {
+  await page.goto("/art");
+  const blocks = page.locator("[data-reveal]").filter({ visible: true });
+  for (const block of await blocks.all()) await block.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("seen:/art"))).toBe("1");
   await page.reload();
   await expect(page.locator("html")).not.toHaveClass(/reveal/);
 });
@@ -148,6 +147,50 @@ test("home: intro once per session, no biography, only Michelangelus", async ({ 
   expect(fonts.filter((url) => !url.includes("/Michelangelus-"))).toEqual([]);
 });
 
+test("home: language at the top left, round portrait", async ({ page }) => {
+  await still(page);
+  await page.goto("/");
+  const language = (await page.locator(".language-switcher").boundingBox())!;
+  const portrait = page.locator(".home .me");
+  expect(language.x).toBeLessThan(100);
+  expect(language.y).toBeLessThan((await portrait.boundingBox())!.y);
+  await expect(portrait).toHaveCSS("border-radius", "50%");
+});
+
+test("inner pages: the name, and headings on one third of the width", async ({ page }) => {
+  await still(page);
+  await page.goto("/tech");
+  const name = page.locator(".site-header .name");
+  await expect(name).toHaveAttribute("href", "/");
+  await expect(name).toHaveCSS("font-style", "italic");
+  const [spacing, size] = await name.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [parseFloat(style.letterSpacing), parseFloat(style.fontSize)];
+  });
+  expect(spacing / size).toBeCloseTo(-0.06, 3);
+  const row = page.locator(".row").nth(1);
+  const heading = (await row.locator("> h2").boundingBox())!;
+  const content = (await row.locator("> div").boundingBox())!;
+  expect(content.width / heading.width).toBeCloseTo(2, 1);
+});
+
+test("code is set in IBM Plex Mono, everything else in Michelangelus", async ({ page }) => {
+  const fonts: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") fonts.push(new URL(request.url()).pathname);
+  });
+  await page.goto("/column/tech/terraform-a-deep-dive");
+  await expect(page.locator(".prose code").first()).toHaveCSS("font-family", /IBM Plex Mono/);
+  await page.evaluate(() => document.fonts.ready);
+  const families = await page.evaluate(() =>
+    [...document.fonts]
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family.replace(/["']|-[0-9a-f]{16}.*/g, ""))
+  );
+  expect(new Set(families)).toEqual(new Set(["Michelangelus", "IBM Plex Mono"]));
+  expect(fonts.filter((url) => !/\/Michelangelus-|^\/_astro\/fonts\//.test(url))).toEqual([]);
+});
+
 test("art: the view changes in place; no column without writings", async ({ page }) => {
   await page.goto("/art");
   await page.getByRole("button", { name: "Sections" }).click();
@@ -157,11 +200,44 @@ test("art: the view changes in place; no column without writings", async ({ page
   expect((await page.goto("/column/art"))?.status()).toBe(404);
 });
 
+test("art: two to four columns, no photograph cropped", async ({ page }) => {
+  await still(page);
+  for (const [width, columns] of [
+    [360, 2],
+    [900, 3],
+    [1400, 4],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/art");
+    await expect(
+      page.locator(".mosaic .wall").filter({ visible: true }).locator("> div")
+    ).toHaveCount(columns);
+  }
+  for (const image of await page.locator(".mosaic img").filter({ visible: true }).all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).not.toBe(0);
+    const difference = await image.evaluate(
+      (el: HTMLImageElement) =>
+        el.clientWidth / el.clientHeight - el.naturalWidth / el.naturalHeight
+    );
+    expect(Math.abs(difference)).toBeLessThan(0.02);
+  }
+});
+
+test("article: contents beside the text, cover and reading time", async ({ page }) => {
+  await page.goto("/column/tech/terraform-a-deep-dive");
+  await expect(page.locator(".contents a").first()).toBeVisible();
+  await expect(page.locator(".entry-cover")).toHaveCount(1);
+  await expect(page.locator(".entry-meta")).toContainText(/\d+ min/);
+});
+
 test("column: topic filter and English mark in the Italian list", async ({ page }) => {
   await page.goto("/column/tech");
   const items = page.locator("[data-kind]");
   const all = await items.count();
-  await page.getByRole("button", { name: "On the road" }).click();
+  const topic = page.getByRole("button", { name: "On the road" });
+  await topic.click();
+  await expect(topic).toHaveAttribute("aria-pressed", "true");
   const shown = await items.filter({ visible: true }).count();
   expect(shown).toBeGreaterThan(0);
   expect(shown).toBeLessThan(all);
@@ -173,6 +249,10 @@ test("tech: project order, talks and slides", async ({ page, request }) => {
   await page.goto("/tech");
   await expect(page.locator(".items h3").first()).toContainText("Eventi a Latina");
   await expect(page.getByText("at Cloud Native Days Italy")).toBeVisible();
+  const talk = page.locator("li.dated", { hasText: "at Cloud Native Days Italy" });
+  await expect(talk.locator(".tag")).toHaveText(/talk/i);
+  const podcast = page.locator("li.dated", { hasText: "on Spotify" });
+  await expect(podcast.locator(".tag")).toHaveText(/podcast/i);
   const slides = await page.getByRole("link", { name: "Slides" }).first().getAttribute("href");
   const response = await request.get(slides!);
   expect(response.headers()["content-type"]).toContain("pdf");
@@ -183,6 +263,11 @@ test("contact: copy with confirmation", async ({ page, context }) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Copy" }).click();
   await expect(page.getByRole("status")).toHaveText("Copied");
+  await expect(page.locator(".profile a")).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/fabrizio-cafolla/"
+  );
+  await expect(page.locator("form")).toHaveCount(0);
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "contact@fabriziocafolla.com"
   );
@@ -193,6 +278,8 @@ test("one bilingual 404", async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("404");
     await expect(page.locator('p[lang="it"]')).toBeVisible();
+    await expect(page.locator(".site-header .index-menu a")).toHaveCount(3);
+    await expect(page.locator('main a[href="/"]')).toBeVisible();
   }
 });
 

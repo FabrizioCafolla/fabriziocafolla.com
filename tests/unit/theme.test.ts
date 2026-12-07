@@ -41,5 +41,6 @@ describe("theme", () => {
     expect(theme.typography.fonts.map((font: { name: string }) => font.name)).toEqual([
       "IBM Plex Mono",
     ]);
+    expect(theme.typography.fonts[0].preload).toBe(false);
   });
 });

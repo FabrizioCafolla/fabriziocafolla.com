@@ -1,0 +1,143 @@
+import { chromium } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { checkBuild } from "../helpers/build";
+
+// Published test entries, built into a folder of their own and removed at the end.
+const ROOT = ".test-content/pages";
+const DIST = `${ROOT}/dist`;
+const env = { ...process.env, CONTENT_ROOT: ROOT, CONTENT_DIR: `${ROOT}/content` };
+const run = (command: string, args: string[]) =>
+  execFileSync(command, args, { env, encoding: "utf8", stdio: "pipe" });
+const create = (...args: string[]) => run("node", ["scripts/content/new.mjs", ...args]);
+const edit = (path: string, change: (_text: string) => string) =>
+  writeFileSync(`${ROOT}/content/${path}`, change(readFileSync(`${ROOT}/content/${path}`, "utf8")));
+const publish = (path: string, body?: string) =>
+  edit(path, (text) => {
+    const out = text.replace("draft: true", "draft: false");
+    return body ? out.replace("Text to write.", body) : out;
+  });
+
+const POEM = `The first line of the first stanza,
+and the second one
+and a third.
+
+A second stanza begins here,
+and ends here.`;
+
+let pages: Map<string, string>;
+let problems: string[];
+const html = (path: string) => pages.get(path) ?? "";
+
+beforeAll(() => {
+  rmSync(ROOT, { recursive: true, force: true });
+  mkdirSync(ROOT, { recursive: true });
+  const photo = (name: string) => {
+    copyFileSync("src/assets/photos/sand.jpg", `${ROOT}/${name}.jpg`);
+    return `${ROOT}/${name}.jpg`;
+  };
+  create("photo", photo("first"), "Marocco", "2024");
+  create("project", "walks", "first");
+  create("photo", photo("second"), "Utrecht", "2026", "", "walks");
+  edit("photos/first.yaml", (text) => text.replace("draft:", "project: walks\ndraft:"));
+  create("block", "walks", "pair", "first", "second");
+  create("block", "walks", "text");
+  create("block", "walks", "side", "second");
+  ["photos/first.yaml", "photos/second.yaml", "projects/walks.yaml"].forEach((path) =>
+    publish(path)
+  );
+
+  create("poem", "a-poem");
+  publish("column/en/a-poem.mdx", POEM);
+  create("story", "a-story");
+  publish("column/en/a-story.mdx", "## A part\n\nText.");
+  create("article", "translated");
+  create("translate", "column/translated");
+  publish("column/en/translated.mdx");
+  publish("column/it/translated.mdx");
+  create("article", "english-only");
+  publish("column/en/english-only.mdx");
+  create("article", "unfinished");
+  create("project", "unfinished-project", "first");
+
+  run("yarn", ["astro", "build", "--force", "--outDir", DIST]);
+  ({ pages, problems } = checkBuild(DIST));
+}, 180_000);
+
+afterAll(() => rmSync(".test-content", { recursive: true, force: true }));
+
+describe("a build with published writings and a new project", () => {
+  it("has language, translations, sitemap and social image right on every page", () => {
+    expect(problems).toEqual([]);
+    expect(pages.has("/it/column/tech/translated")).toBe(true);
+    expect(pages.has("/it/column/tech/english-only")).toBe(false);
+    expect(html("/column/tech/translated")).toContain('hreflang="it-IT"');
+  });
+
+  it("leaves drafts out of pages, lists and sitemap", () => {
+    expect([...pages.keys()].filter((path) => path.includes("unfinished"))).toEqual([]);
+    const everything = [...pages.values(), readFileSync(`${DIST}/sitemap-0.xml`, "utf8")];
+    expect(everything.filter((text) => text.includes("unfinished"))).toEqual([]);
+  });
+
+  it("opens the art column with the first writing", () => {
+    expect(pages.has("/column/art")).toBe(true);
+    expect(html("/art")).toContain('href="/column/art"');
+  });
+
+  it("marks what is English only in the Italian lists", () => {
+    expect(pages.has("/it/art/walks")).toBe(false);
+    expect(html("/it/art")).toContain('href="/art/walks"');
+    expect(html("/it/art")).not.toContain('href="/it/art/walks"');
+    expect(html("/it/column/tech")).toContain('href="/column/tech/english-only"');
+    expect(html("/it/column/tech")).toContain('href="/it/column/tech/translated"');
+  });
+
+  it("builds the page of a new project, with its facts and a caption per photograph", () => {
+    const page = html("/art/walks");
+    expect(page).toContain("2 photographs, 2024–2026");
+    expect(page).toContain("Utrecht, Marocco");
+    for (const block of ["b-image", "b-pair", "b-text", "b-side"]) expect(page).toContain(block);
+    expect(page.match(/<figcaption/g)).toHaveLength(4);
+  });
+
+  it("gives a story the article layout without contents or reading time", () => {
+    const story = html("/column/art/a-story");
+    expect(story).toContain("entry-head");
+    expect(story).not.toContain('class="contents"');
+    expect(story).not.toContain("min read");
+  });
+
+  it("shows lines and stanzas of a poem as written, and filters poems", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.route("**/*", (route) => {
+        const path = join(DIST, new URL(route.request().url()).pathname);
+        const file = [path, join(path, "index.html")].find(
+          (candidate) => existsSync(candidate) && statSync(candidate).isFile()
+        );
+        return file ? route.fulfill({ path: resolve(file) }) : route.abort();
+      });
+      await page.goto("http://site.test/column/art/a-poem");
+      expect(await page.locator(".verses").innerText()).toBe(POEM);
+      await page.goto("http://site.test/column/art");
+      await page.getByRole("button", { name: "Poems" }).click();
+      const shown = page.locator("[data-kind]").filter({ visible: true });
+      expect(await shown.count()).toBe(1);
+      expect(await shown.getAttribute("data-kind")).toBe("poem");
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+});

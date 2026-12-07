@@ -84,6 +84,11 @@ test-e2e *args:
     just build
     E2E_PREVIEW=1 E2E_PORT="${E2E_PORT:-4390}" yarn test:e2e {{args}}
 
+# Cookie check with the analytics service reachable (needs the network)
+[group('quality')]
+test-analytics:
+    E2E_ANALYTICS=1 just test-e2e tests/e2e/analytics.spec.ts
+
 # Copy an image into src/assets/photos and write its draft entry
 [group('content')]
 new-photo file place year title="" project="":
