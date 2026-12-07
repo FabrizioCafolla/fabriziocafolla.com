@@ -144,6 +144,11 @@ translate target:
 new-component name:
     node scripts/content/new.mjs component {{ quote(name) }}
 
+# Write the site icons from the portrait
+[group('content')]
+favicon:
+    node scripts/content/favicon.mjs
+
 # Validate every content entry and reference
 [group('content')]
 content-check:

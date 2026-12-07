@@ -161,6 +161,7 @@ only when its translation is complete. Italian lists show untranslated entries i
 ```bash
 just new-page now              # src/content/pages/en/now.mdx, served at /now, linked from nowhere
 just new-component PhotoStrip  # component and its test in src/components/
+just favicon                   # site icons, after changing the portrait
 ```
 
 Without a recipe: talks and podcasts (`src/content/talks/`), community and open source projects

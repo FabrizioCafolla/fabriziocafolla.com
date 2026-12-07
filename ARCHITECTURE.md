@@ -18,7 +18,7 @@ generated social images.
 | `src/configs/`          | site, theme, navigation, interface strings                    |
 | `src/styles/global.css` | site styles                                                   |
 | `src/assets/`           | images the build processes, fonts for social images           |
-| `public/`               | served as is: favicon, fonts, slides                          |
+| `public/`               | served as is: icons, manifest, fonts, slides                  |
 | `scripts/content/`      | the content recipes and their templates                       |
 | `.harness-ai/skills/`   | agent skills; `local/generate-image` also draws the covers    |
 | `tests/`                | `unit/`, `slow/`, `e2e/`                                      |

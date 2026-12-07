@@ -30,6 +30,11 @@ One theme, white. `tests/unit/theme.test.ts` rejects any other colour.
 
 Code is monochrome. No corner radius, no shadow.
 
+## Icon
+
+The portrait, cut around the face, in a circle (`just favicon` writes the files from
+`src/assets/profile.webp`). The iOS icon is square: the system rounds it.
+
 ## Grid and spacing
 
 - Page sides `clamp(18px, 5vw, 72px)` (`--page-x`); column gap `clamp(18px, 4vw, 56px)` (`--gap`).

@@ -17,6 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Changed
 
 - New visual identity.
+- The site icon is the portrait.
 - New article covers, in two colours; shown once, above the text.
 - Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
 - Addresses have no trailing slash.
