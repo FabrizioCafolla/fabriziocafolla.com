@@ -49,6 +49,22 @@ describe("content", () => {
   });
 });
 
+// Emoji only: signs like © or an arrow are text unless written in their emoji form.
+const EMOJI = /[\p{Emoji_Presentation}\u20E3]|\p{Extended_Pictographic}\uFE0F/u;
+
+describe("columns", () => {
+  it("have no emoji", () => {
+    const found = readdirSync(`${root}/column`, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.mdx?$/.test(file))
+      .flatMap((file) =>
+        readFileSync(`${root}/column/${file}`, "utf8")
+          .split("\n")
+          .flatMap((line, i) => (EMOJI.test(line) ? [`column/${file}:${i + 1}: ${line}`] : []))
+      );
+    expect(found).toEqual([]);
+  });
+});
+
 describe("content rules", () => {
   const entry = { image: "a.jpg", place: "Tenerife", year: 2025 };
   const column = { title: "t", description: "d", publishDate: "2026-01-01" };

@@ -28,6 +28,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - No line above the first title of a page.
 - Every block of a page fades in the first time it is seen.
 - New article covers, in two colours; shown once, above the text.
+- No emoji in the articles; `just content-check` rejects them.
 - Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
 - Addresses have no trailing slash.
 - Images are served as AVIF or WebP in several sizes. Their addresses changed: the old
