@@ -187,3 +187,8 @@ just test-analytics  # no cookie with the analytics service reachable (network)
 - [CONTRIBUTING.md](CONTRIBUTING.md): branches, commits, checks
 - [SECURITY.md](SECURITY.md): secrets and reporting
 - [CHANGELOG.md](CHANGELOG.md): changes
+
+## License
+
+The [MIT license](LICENSE) covers the source code only. Photographs, texts and images are all rights
+reserved: no reuse without written permission.

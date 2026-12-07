@@ -15,6 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - Writing columns: `/column/tech`, and `/column/art` for stories and poems once published.
 - `/tech`: projects, talks and slides. `/contact`.
 - Cookie policy; privacy policy and terms in both languages.
+- Terms: all rights reserved on texts, photographs and images, no reuse without written
+  permission.
+- `LICENSE`: MIT covers the source code only.
 
 ### Changed
 
