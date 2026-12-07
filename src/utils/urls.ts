@@ -4,10 +4,11 @@ import type { Lang } from "./labels";
 export const href = (path: string, lang: Lang) =>
   lang === "it" ? `/it${path === "/" ? "" : path}` : path;
 
-export const formatDate = (date: Date, lang: Lang) =>
-  date.toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", {
+/** Short by default; "long" spells the month out, for the date of a legal document. */
+export const formatDate = (date: Date, lang: Lang, month: "short" | "long" = "short") =>
+  date.toLocaleDateString(lang === "it" ? "it-IT" : month === "long" ? "en-US" : "en-GB", {
     day: "numeric",
-    month: "short",
+    month,
     year: "numeric",
     timeZone: "UTC",
   });

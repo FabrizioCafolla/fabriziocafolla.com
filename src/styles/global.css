@@ -58,6 +58,7 @@
       Georgia,
       serif;
     min-height: 100svh;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     padding: clamp(18px, 2.6vw, 30px) var(--page-x) 28px;

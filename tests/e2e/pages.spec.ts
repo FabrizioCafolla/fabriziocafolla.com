@@ -139,6 +139,34 @@ for (const path of ["/art", "/tech", "/it/art", "/it/tech"]) {
   });
 }
 
+for (const [path, notice] of [
+  ["/", "All rights reserved."],
+  ["/it", "Tutti i diritti riservati."],
+]) {
+  test(`${path}: the rights notice is on the first screen`, async ({ page }) => {
+    await still(page);
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      const line = page.getByText(`© ${new Date().getFullYear()} Fabrizio Cafolla. ${notice}`);
+      await expect(line).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
+test("legal documents say when they were last updated", async ({ page }) => {
+  for (const [path, line] of [
+    ["/privacy-policy", "Last updated: December 7, 2026"],
+    ["/it/privacy-policy", "Ultimo aggiornamento: 7 dicembre 2026"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(".prose > .role")).toHaveText(line);
+  }
+});
+
 test("blocks fade in on the first visit only", async ({ page }) => {
   await page.goto("/contact");
   await expect(page.locator("html")).toHaveClass(/reveal/);

@@ -5,6 +5,7 @@ import BodyImage from "../../components/BodyImage.astro";
 import SectionRow from "../../components/SectionRow.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { isPublished } from "../../utils/content";
+import { text } from "../../utils/labels";
 import { formatDate, langOf } from "../../utils/urls";
 
 export async function getStaticPaths() {
@@ -34,7 +35,13 @@ const description = "description" in entry.data ? entry.data.description : undef
 <SiteLayout title={entry.data.title} description={description} translations={translations}>
   <SectionRow>
     <div class="prose" data-reveal>
-      {date && <p class="role">{formatDate(date, lang)}</p>}
+      {date && (
+        <p class="role">
+          {entry.collection === "legal"
+            ? text(lang)("legal.updated", formatDate(date, lang, "long"))
+            : formatDate(date, lang)}
+        </p>
+      )}
       <Content components={{ img: BodyImage }} />
     </div>
   </SectionRow>
