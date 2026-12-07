@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { checkBuild } from "../helpers/build";
 
 test.skip(!process.env.E2E_PREVIEW, "reads the build: run `just test-e2e`");
@@ -27,4 +27,30 @@ test("old addresses: each is a page or redirects to one; the slides are served",
   expect(existsSync("dist/assets/slides/European-OpenSource_open-code-shared-future.pdf")).toBe(
     true
   );
+});
+
+// 500 KB is about a second of download on a mid mobile connection, and above what a 1600 px
+// photograph needs at the quality the build uses: a heavier file was not optimised.
+const MAX_IMAGE = 500 * 1024;
+
+test("every image is responsive, sized and light", () => {
+  const files = readdirSync("dist", { recursive: true, encoding: "utf8" });
+  const heavy = files.filter(
+    (file) =>
+      /\.(avif|webp|jpe?g|png|gif)$/i.test(file) && statSync(`dist/${file}`).size > MAX_IMAGE
+  );
+  expect(heavy).toEqual([]);
+
+  const { pages } = checkBuild("dist");
+  let images = 0;
+  const bad: string[] = [];
+  for (const [path, html] of pages) {
+    for (const [tag] of html.matchAll(/<img\b[^>]*\ssrc="[^"]+"[^>]*>/g)) {
+      images += 1;
+      const missing = ["srcset", "width", "height"].filter((name) => !tag.includes(` ${name}="`));
+      if (missing.length) bad.push(`${path}: no ${missing.join(", ")} in ${tag}`);
+    }
+  }
+  expect(images).toBeGreaterThan(0);
+  expect(bad).toEqual([]);
 });

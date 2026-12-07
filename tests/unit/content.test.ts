@@ -40,7 +40,7 @@ describe("content", () => {
   it("every entry matches its schema and every reference exists", () => {
     const photos = load("photos", photo);
     const projects = load("projects", project);
-    load("column", schemas.columnSchema);
+    load("column", schemas.columnSchema(image));
     load("pages", schemas.pageSchema);
     load("legal", schemas.legalSchema);
     load("talks", schemas.talkSchema);
@@ -72,8 +72,8 @@ describe("content rules", () => {
 
   it("rejects a poem in the tech column", () => {
     const poem = { ...column, column: "tech", kind: "poem" };
-    expect(schemas.columnSchema.safeParse(poem).success).toBe(false);
-    expect(schemas.columnSchema.safeParse({ ...poem, column: "art" }).success).toBe(true);
+    expect(schemas.columnSchema(image).safeParse(poem).success).toBe(false);
+    expect(schemas.columnSchema(image).safeParse({ ...poem, column: "art" }).success).toBe(true);
   });
 
   it("leaves drafts out", () => {

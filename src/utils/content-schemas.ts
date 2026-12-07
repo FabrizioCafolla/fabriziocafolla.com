@@ -53,23 +53,24 @@ export const projectSchema = (reference: Helper) => {
     .strict();
 };
 
-export const columnSchema = z
-  .object({
-    title: z.string().min(1),
-    description: z.string().min(1),
-    column: z.enum(["tech", "art"]),
-    kind: z.enum(["article", "story", "poem"]),
-    topics: z.array(z.string()).default([]),
-    publishDate: z.coerce.date(),
-    author: z.string().optional(),
-    image: z.string().optional(),
-    draft: z.boolean().default(false),
-  })
-  .strict()
-  .refine((entry) => (entry.column === "tech") === (entry.kind === "article"), {
-    message: "the tech column takes articles; the art column takes stories and poems",
-    path: ["kind"],
-  });
+export const columnSchema = (image: () => z.ZodType) =>
+  z
+    .object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      column: z.enum(["tech", "art"]),
+      kind: z.enum(["article", "story", "poem"]),
+      topics: z.array(z.string()).default([]),
+      publishDate: z.coerce.date(),
+      author: z.string().optional(),
+      image: image().optional(),
+      draft: z.boolean().default(false),
+    })
+    .strict()
+    .refine((entry) => (entry.column === "tech") === (entry.kind === "article"), {
+      message: "the tech column takes articles; the art column takes stories and poems",
+      path: ["kind"],
+    });
 
 export const pageSchema = z
   .object({

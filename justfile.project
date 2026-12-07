@@ -89,10 +89,15 @@ test-e2e *args:
 test-analytics:
     E2E_ANALYTICS=1 just test-e2e tests/e2e/analytics.spec.ts
 
-# Copy an image into src/assets/photos and write its draft entry
+# Add a photograph: resized copy without metadata in src/assets/photos, and its draft entry
 [group('content')]
 new-photo file place year title="" project="":
     node scripts/content/new.mjs photo {{ quote(file) }} {{ quote(place) }} {{ quote(year) }} {{ quote(title) }} {{ quote(project) }}
+
+# Add an image to the body or cover of article or page <slug>
+[group('content')]
+new-image slug file:
+    node scripts/content/new.mjs image {{ quote(slug) }} {{ quote(file) }}
 
 # New draft photo project with one image block
 [group('content')]

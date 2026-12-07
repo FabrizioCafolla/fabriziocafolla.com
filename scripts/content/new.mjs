@@ -1,17 +1,11 @@
 // Creates content and components from the templates in ./templates. The same arguments give the
 // same files; every check runs before anything is written. CONTENT_ROOT replaces src/.
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { parseDocument, stringify } from "yaml";
+import { EXTENSIONS, prepareImage } from "./images.mjs";
 
 const ROOT = process.env.CONTENT_ROOT || "src";
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "templates");
@@ -46,6 +40,27 @@ function write(path, content) {
   console.log(`created ${path}`);
 }
 
+/** The name and extension an image file gets in the repository. */
+function imageName(file) {
+  if (!file || !existsSync(file)) fail(`image "${file ?? ""}" not found`);
+  const extension = extname(file).toLowerCase().replace(".jpeg", ".jpg");
+  if (!EXTENSIONS.includes(extension)) fail(`unsupported image ${file}`);
+  const name = basename(file, extname(file))
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  checkSlug(name);
+  return { name, extension };
+}
+
+/** Reads the image before anything is written, so a broken file leaves no trace. */
+async function saveImage(file, target) {
+  const data = await prepareImage(file).toBuffer();
+  write(target, data);
+}
+
 function column(column, kind, slug, date) {
   checkSlug(slug);
   // A slug is unique in the whole column: both columns share the language folders.
@@ -69,26 +84,27 @@ const commands = {
     write(path, render("page.mdx.tpl", { title: titleOf(slug) }));
   },
 
-  photo([file, place, year, title, project]) {
-    if (!file || !existsSync(file)) fail(`image "${file ?? ""}" not found`);
+  async image([slug, file]) {
+    checkSlug(slug);
+    [...idsOf("column"), ...idsOf("pages")].includes(`en/${slug}`) ||
+      fail(`no article or page "${slug}"`);
+    const { name, extension } = imageName(file);
+    const target = join(ROOT, "assets", "posts", slug, `${name}${extension}`);
+    existing(target);
+    await saveImage(file, target);
+    console.log(`in the body: ![describe it](../../../assets/posts/${slug}/${name}${extension})`);
+  },
+
+  async photo([file, place, year, title, project]) {
+    const { name: slug, extension } = imageName(file);
     if (!place) fail("the place is required");
     if (!/^\d{4}$/.test(year ?? "")) fail(`invalid year "${year ?? ""}"`);
-    const extension = extname(file).toLowerCase();
-    if (![".jpg", ".jpeg", ".png", ".webp"].includes(extension)) fail(`unsupported image ${file}`);
-    const slug = basename(file, extname(file))
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    checkSlug(slug);
     if (project) requireId("projects", project);
     const asset = join(ROOT, "assets", "photos", `${slug}${extension}`);
     const entry = join(CONTENT, "photos", `${slug}.yaml`);
     existing(asset);
     existing(entry);
-    mkdirSync(dirname(asset), { recursive: true });
-    copyFileSync(file, asset);
+    await saveImage(file, asset);
     write(
       entry,
       stringify({
@@ -180,7 +196,7 @@ try {
   const date = values.date ?? new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(`invalid date "${date}"`);
   if (!Object.hasOwn(commands, command)) fail(`unknown command "${command ?? ""}"`);
-  commands[command](args, date);
+  await commands[command](args, date);
 } catch (error) {
   console.error(`error: ${error.message}`);
   process.exit(1);

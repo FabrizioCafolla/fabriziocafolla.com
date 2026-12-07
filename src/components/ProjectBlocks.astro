@@ -11,6 +11,8 @@ interface Props extends HTMLAttributes<"div"> {
 
 const { blocks, photo, class: className, ...rest } = Astro.props;
 const lang = langOf(Astro.currentLocale);
+// The first block with a photograph holds the main image of the page.
+const first = blocks.find((block) => block.type !== "text");
 ---
 
 <div class:list={["blocks", className]} {...rest}>
@@ -18,14 +20,22 @@ const lang = langOf(Astro.currentLocale);
     if (block.type === "image")
       return (
         <div class={`b-image size-${block.size} align-${block.align}`} data-reveal>
-          <Photograph photo={photo(block.photo)} sizes="(max-width: 700px) 100vw, 90vw" />
+          <Photograph
+            photo={photo(block.photo)}
+            sizes="(max-width: 700px) 100vw, 90vw"
+            main={block === first}
+          />
         </div>
       );
     if (block.type === "pair")
       return (
         <div class="b-pair" data-reveal>
-          {block.photos.map((ref) => (
-            <Photograph photo={photo(ref)} sizes="(max-width: 700px) 100vw, 45vw" />
+          {block.photos.map((ref, index) => (
+            <Photograph
+              photo={photo(ref)}
+              sizes="(max-width: 700px) 100vw, 45vw"
+              main={block === first && index === 0}
+            />
           ))}
         </div>
       );
@@ -37,7 +47,11 @@ const lang = langOf(Astro.currentLocale);
       );
     return (
       <div class={`b-side side-${block.side}`} data-reveal>
-        <Photograph photo={photo(block.photo)} sizes="(max-width: 700px) 100vw, 55vw" />
+        <Photograph
+          photo={photo(block.photo)}
+          sizes="(max-width: 700px) 100vw, 55vw"
+          main={block === first}
+        />
         {block.text && <p>{pick(block.text, lang)}</p>}
       </div>
     );

@@ -1,0 +1,37 @@
+---
+// An image of an article or a page: its cover, and every `![alt](path)` of its body.
+import { Picture } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+  title?: string;
+  class?: string;
+  /** The main image of the page loads at once; every other one when it gets near. */
+  main?: boolean;
+}
+
+const { src, alt = "", title, class: className, main } = Astro.props;
+if (typeof src === "string")
+  throw new Error(`image "${src}": save it under src/assets/posts/ and use a relative path`);
+// `fsPath`, not `src`: reading `src` would publish the original file too.
+const file = (image: ImageMetadata) => (image as ImageMetadata & { fsPath: string }).fsPath;
+const eager = main || (Astro.locals as { mainImage?: string }).mainImage === file(src);
+// The text column is 68ch wide at most: 1200 px covers it on a double-density screen.
+const width = Math.min(src.width, 1200);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  title={title}
+  class={className}
+  width={width}
+  widths={[...[400, 800].filter((step) => step < width), width]}
+  sizes="(max-width: 700px) 100vw, 640px"
+  formats={["avif", "webp"]}
+  fallbackFormat="jpg"
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  decoding="async"
+/>

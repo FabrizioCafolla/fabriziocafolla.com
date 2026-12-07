@@ -67,6 +67,15 @@ beforeAll(() => {
   publish("column/it/translated.mdx");
   create("article", "english-only");
   publish("column/en/english-only.mdx");
+  // An article with a cover in its frontmatter and a second image in its body.
+  create("article", "illustrated");
+  create("image", "illustrated", photo("cover"));
+  create("image", "illustrated", photo("detail"));
+  const asset = "../../../assets/posts/illustrated";
+  publish("column/en/illustrated.mdx", `![A detail](${asset}/detail.jpg)`);
+  edit("column/en/illustrated.mdx", (text) =>
+    text.replace("draft: false", `image: ${asset}/cover.jpg\ndraft: false`)
+  );
   create("article", "unfinished");
   create("project", "unfinished-project", "first");
 
@@ -109,6 +118,15 @@ describe("a build with published writings and a new project", () => {
     expect(page).toContain("Utrecht, Marocco");
     for (const block of ["b-image", "b-pair", "b-text", "b-side"]) expect(page).toContain(block);
     expect(page.match(/<figcaption/g)).toHaveLength(4);
+  });
+
+  it("optimises the cover and the body images of an article", () => {
+    const images = html("/column/tech/illustrated").match(/<img\b[^>]*>/g) ?? [];
+    expect(images).toHaveLength(2);
+    expect(images[0]).toContain('loading="eager"');
+    expect(images[1]).toContain('loading="lazy"');
+    for (const image of images) expect(image).toMatch(/srcset=.* width="\d+" height="\d+"/);
+    expect(html("/column/tech/illustrated")).toContain('type="image/avif"');
   });
 
   it("gives a story the article layout without contents or reading time", () => {

@@ -76,6 +76,7 @@ const groups = projects.map((item) => {
               src={photo(project.data.cover).data.image}
               alt=""
               width={1200}
+              widths={[600, 900, 1200, 1600]}
               sizes="(max-width: 700px) 100vw, 55vw"
             />
           </a>
@@ -90,7 +91,15 @@ const groups = projects.map((item) => {
             {project.data.intro && <p>{pick(project.data.intro, lang)}</p>}
             <div class="thumbs">
               {photos.slice(0, 4).map((item) => (
-                <Image src={item.data.image} alt="" width={240} height={240} fit="cover" />
+                <Image
+                  src={item.data.image}
+                  alt=""
+                  width={240}
+                  height={240}
+                  fit="cover"
+                  widths={[120, 240, 360]}
+                  sizes="(max-width: 700px) 22vw, 10vw"
+                />
               ))}
             </div>
             <p class="lk">

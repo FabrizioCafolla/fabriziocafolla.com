@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { hasGps } from "../../scripts/content/images.mjs";
 
 let root: string;
 let image: string;
@@ -16,10 +18,17 @@ const run = (...args: string[]) =>
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const tree = () => readdirSync(root, { recursive: true }).sort();
 
-beforeEach(() => {
+/** A picture of the given size that says where it was taken. */
+const picture = (path: string, width = 60, height = 40) =>
+  sharp({ create: { width, height, channels: 3, background: "#888" } })
+    .withExif({ IFD3: { GPSLatitudeRef: "N", GPSLatitude: "41/1 28/1 0/1" } })
+    .jpeg()
+    .toFile(path);
+
+beforeEach(async () => {
   root = mkdtempSync(join(tmpdir(), "content-"));
   image = join(root, "Città Alta.jpg");
-  writeFileSync(image, "image");
+  await picture(image);
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -51,9 +60,13 @@ describe.each([
 describe("photo, project, block, translate, component", () => {
   const photo = () => run("photo", image, "Bergamo", "2026", "Città");
 
-  it("copies the image and writes the entry", () => {
+  it("saves the image resized and without its metadata, and writes the entry", async () => {
+    await picture(image, 4000, 2000);
+    expect(await hasGps(image)).toBe(true);
     photo();
-    expect(read("assets/photos/citta-alta.jpg")).toBe("image");
+    const saved = join(root, "assets/photos/citta-alta.jpg");
+    expect(await sharp(saved).metadata()).toMatchObject({ width: 3000, height: 1500 });
+    expect(await hasGps(saved)).toBe(false);
     expect(read("content/photos/citta-alta.yaml")).toBe(
       "image: ../../assets/photos/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
     );
@@ -65,6 +78,16 @@ describe("photo, project, block, translate, component", () => {
     expect(() => run("photo", image, "Bergamo", "26")).toThrow("invalid year");
     expect(() => run("photo", image, "Bergamo", "2026", "", "nope")).toThrow("does not exist");
     expect(tree()).toEqual(before);
+  });
+
+  it("adds an image to an article, only to one that exists", async () => {
+    expect(() => run("image", "a-slug", image)).toThrow("no article or page");
+    run("article", "a-slug");
+    expect(run("image", "a-slug", image)).toContain(
+      "(../../../assets/posts/a-slug/citta-alta.jpg)"
+    );
+    expect(await hasGps(join(root, "assets/posts/a-slug/citta-alta.jpg"))).toBe(false);
+    expect(() => run("image", "a-slug", image)).toThrow("already exists");
   });
 
   it("creates a project and appends blocks to it", () => {

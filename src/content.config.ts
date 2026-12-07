@@ -26,7 +26,10 @@ export const collections = {
     loader: folder("projects", YAML),
     schema: projectSchema(reference as never),
   }),
-  column: defineCollection({ loader: folder("column", MARKDOWN), schema: columnSchema }),
+  column: defineCollection({
+    loader: folder("column", MARKDOWN),
+    schema: ({ image }) => columnSchema(image),
+  }),
   pages: defineCollection({ loader: folder("pages", MARKDOWN), schema: pageSchema }),
   legal: defineCollection({ loader: folder("legal", MARKDOWN), schema: legalSchema }),
   talks: defineCollection({ loader: folder("talks", YAML), schema: talkSchema }),

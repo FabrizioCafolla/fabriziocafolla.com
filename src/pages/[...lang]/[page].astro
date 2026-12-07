@@ -1,6 +1,7 @@
 ---
 // Standalone pages and legal documents, one per file of their collection.
 import { getCollection, render } from "astro:content";
+import BodyImage from "../../components/BodyImage.astro";
 import SectionRow from "../../components/SectionRow.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { isPublished } from "../../utils/content";
@@ -34,7 +35,7 @@ const description = "description" in entry.data ? entry.data.description : undef
   <SectionRow title={entry.data.title} level="h1">
     <div class="prose">
       {date && <p class="role">{formatDate(date, lang)}</p>}
-      <Content />
+      <Content components={{ img: BodyImage }} />
     </div>
   </SectionRow>
 </SiteLayout>

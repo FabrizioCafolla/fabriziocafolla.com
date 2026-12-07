@@ -10,9 +10,11 @@ import Caption from "./Caption.astro";
 interface Props extends HTMLAttributes<"figure"> {
   photo: Photo;
   sizes: string;
+  /** The main image of the page: loaded at once. */
+  main?: boolean;
 }
 
-const { photo, sizes, class: className, ...rest } = Astro.props;
+const { photo, sizes, main, class: className, ...rest } = Astro.props;
 const { image, title, place, year } = photo.data;
 const alt = `${title ?? text(langOf(Astro.currentLocale))("photo.untitled")}, ${place}, ${year}`;
 const large = await getImage({ src: image, width: Math.min(image.width, 2000), format: "webp" });
@@ -23,9 +25,12 @@ const large = await getImage({ src: image, width: Math.min(image.width, 2000), f
     <Picture
       src={image}
       alt={alt}
+      width={Math.min(image.width, 1600)}
       widths={[400, 800, 1200, 1600].filter((width) => width <= image.width)}
       sizes={sizes}
       formats={["avif", "webp"]}
+      loading={main ? "eager" : "lazy"}
+      fetchpriority={main ? "high" : "auto"}
     />
   </a>
   <figcaption>
