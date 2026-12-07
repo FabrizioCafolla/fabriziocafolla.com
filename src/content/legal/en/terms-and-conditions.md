@@ -1,71 +1,45 @@
 ---
-title: Terms and conditions
+title: "Terms & Conditions"
 date: 2026-12-07
 sourceDate: 2026-12-07
 ---
 
-## 1. Identification and purpose
+This website, fabriziocafolla.com, is managed by Fabrizio Cafolla as a personal blog and portfolio to share articles, projects and professional experiences.
 
-These Terms and Conditions govern access to and use of the site fabriziocafolla.com
-(hereinafter the "Site"), managed by Fabrizio Cafolla (hereinafter the "Owner").
+## 1. Use of the website
 
-The Site has informative and presentation purposes: personal blog and showcase of projects and articles.
+Access to the website is free of charge.
 
-Consulting the Site implies knowledge and full acceptance of these Terms.
+The website must not be used for unlawful purposes, to compromise its security or to interfere with its operation.
 
-## 2. Access to and use of the site
+## 2. Intellectual property
 
-Access to the Site is free of charge.
+Unless otherwise stated, the original content published on this website, including articles, texts, photographs and images, is protected by copyright. All rights are reserved.
 
-It is forbidden to use the Site for unlawful, fraudulent, defamatory or offensive purposes, or in
-such a way as to cause harm to third parties or to the Site itself.
+Reproduction, distribution or modification of my content requires my prior written permission, except where permitted by applicable law or an express licence.
 
-It is forbidden to attempt to breach the security of the Site or to interfere with its correct
-operation.
+Software, source code and materials released under specific licences are governed by their respective licence terms.
 
-## 3. Intellectual property
+Third-party content, trademarks and logos remain the property of their respective rights holders.
 
-Unless otherwise indicated, all content on the Site (texts, articles, images,
-code and any other material) is created by Fabrizio Cafolla and protected by
-copyright.
+## 3. External links
 
-Third-party trademarks and logos that may appear on the Site belong to their respective owners.
+This website may contain links to third-party websites. I have no control over their content or availability. The inclusion of a link does not imply endorsement or affiliation.
 
-All rights in the texts, photographs and images by Fabrizio Cafolla published on the Site are
-reserved. Reusing them, in whole or in part, without the written permission of Fabrizio Cafolla is
-prohibited.
+## 4. Disclaimer
 
-## 4. Third-party links and content
+The content published on this website is provided for informational purposes only and does not constitute professional advice.
 
-The Site may contain links to third-party websites. The Owner has no control
-over those sites and is not responsible for their content or for any damage deriving from their
-use.
+While I aim to provide accurate information, I make no guarantee as to its accuracy, completeness or continued availability.
 
-The inclusion of a link does not imply approval or affiliation. To report problems
-relating to external content, contact the Owner at contact@fabriziocafolla.com.
+Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
 
-## 5. Limitation of liability
+## 5. Applicable law
 
-The Site and its content are provided "as is", without warranties of any kind, express
-or implied.
+These Terms are governed by Italian law, without prejudice to any mandatory provisions of applicable law. Any disputes shall be subject to the jurisdiction of the courts determined by applicable law.
 
-The Owner does not guarantee that the Site is free of errors. Any errors or omissions
-will be corrected as soon as possible.
+## 6. Contact and privacy
 
-To the extent permitted by law, the Owner is not liable for direct, indirect,
-incidental or consequential damages deriving from the use of or the inability to use the Site.
+For enquiries regarding this website or its content, please contact [contact@fabriziocafolla.com](mailto:contact@fabriziocafolla.com).
 
-## 6. Complaints, dispute resolution and jurisdiction
-
-**Governing law and jurisdiction.** Italian law applies to these Terms and to the use of the Site. For any dispute the competent court is that of the place where the Owner has their seat or residence, without prejudice to any other mandatory jurisdiction provided for by law (DA VALIDARE).
-
-For disputes with a consumer, the mandatory jurisdiction of the court of the consumer's place of residence or elected domicile, if located in Italy, remains unaffected (art. 66-bis of the Italian Consumer Code, Codice del Consumo), as does the application of the more favourable mandatory provisions of the law of the EU State of the consumer's habitual residence (DA VALIDARE).
-
-## 7. Changes to the terms and references
-
-These Terms may be changed at any time. The changes will be
-published on this page and will take effect from the date of publication. Continued use of the
-Site after a change implies acceptance of the new Terms.
-
-For the information on the processing of personal data and on cookies, please refer respectively
-to the Privacy Policy and the Cookie Policy of the Site.
+For information about personal data processing and cookies, please refer to the Privacy Policy and Cookie Policy.

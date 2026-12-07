@@ -3,24 +3,26 @@ title: Cookie Policy
 date: 2026-12-07
 ---
 
-## 1. Cosa sono i cookie
+## 1. Cookie e tecnologie simili
 
-I cookie sono piccoli file che i siti salvano sul dispositivo dell'utente. Insieme ad altri strumenti simili (identificatori locali, pixel), possono servire a far funzionare il sito o a raccogliere informazioni sulla navigazione.
+Questo sito web non utilizza cookie pubblicitari, di profilazione o analitici.
 
-## 2. Titolare del trattamento
+Gli eventuali cookie tecnici utilizzati dal sito web sono limitati a quelli strettamente necessari al suo funzionamento e alla sua sicurezza e non richiedono il consenso.
 
-Titolare del trattamento è Fabrizio Cafolla, contattabile a contact@fabriziocafolla.com. I destinatari dei dati trattati tramite i servizi del sito, i diritti dell'interessato e le altre informazioni sul trattamento dei dati personali sono nella Privacy Policy del sito.
+## 2. Statistiche del sito web
 
-## 3. Cookie usati da questo sito
+Questo sito web utilizza TWIPLA, un servizio di analisi dei siti web fornito da Visitor Analytics GmbH (Germania), per raccogliere statistiche sul traffico e migliorare l'esperienza di navigazione.
 
-Il sito utilizza esclusivamente cookie e strumenti **tecnici**, necessari al funzionamento e alla sicurezza del sito. Per questi strumenti non è richiesto il consenso e non è previsto alcun banner.
+TWIPLA è configurato in Maximum Privacy Mode. Secondo il fornitore, in questa configurazione il servizio non utilizza cookie analitici, memorizzazione nel browser o fingerprinting del dispositivo.
 
-Il sito **non** utilizza cookie di profilazione né strumenti di tracciamento a fini pubblicitari.
+Utilizzo statistiche aggregate e non uso il servizio per identificare o profilare i singoli visitatori.
 
-## 4. Statistiche di navigazione
+Ulteriori informazioni sono disponibili nella [documentazione sulla privacy di TWIPLA](https://www.twipla.com/en/consentless) e nella [Privacy Policy](https://fabriziocafolla.com/privacy-policy) del sito web.
 
-Le statistiche sono raccolte con TWIPLA, configurato in modalità anonima e senza cookie, con dati minimizzati e usati a soli fini statistici, non combinati con altri trattamenti né condivisi con terzi. Lo script è caricato da un server di TWIPLA ed eseguito nelle pagine del sito, quindi navigando il browser si collega anche a TWIPLA. Non archiviando nulla sul dispositivo dell'utente, lo strumento è assimilato ai cookie tecnici e non richiede consenso ai sensi dell'art. 122 del Codice Privacy. Il dettaglio è descritto nella Privacy Policy.
+## 3. Gestione dei cookie
 
-## 5. Gestione delle preferenze
+Puoi bloccare o eliminare i cookie tramite le impostazioni del tuo browser. Il blocco dei cookie strettamente necessari può compromettere il funzionamento del sito web.
 
-L'utente può in ogni momento bloccare o eliminare i cookie tramite le impostazioni del proprio browser. Le istruzioni per farlo sono nella guida del browser in uso. La disattivazione dei cookie tecnici può compromettere il funzionamento del sito.
+## 4. Contatti
+
+Per domande sulla presente Cookie Policy, contatta Fabrizio Cafolla all'indirizzo [contact@fabriziocafolla.com](mailto:contact@fabriziocafolla.com).

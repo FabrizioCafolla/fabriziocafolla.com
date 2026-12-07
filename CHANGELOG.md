@@ -31,6 +31,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - No line below the sentence of the Art and Tech pages, now centred.
 - The rights notice of the footer is on the first screen of short pages, the home included.
 - Legal documents open with the date of the last update, in full.
+- New text of the privacy policy, cookie policy and terms, in both languages.
 - Every block of a page fades in the first time it is seen.
 - New article covers, in two colours; shown once, above the text.
 - No emoji in the articles; `just content-check` rejects them.

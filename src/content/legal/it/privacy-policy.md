@@ -3,81 +3,50 @@ title: Privacy Policy
 date: 2026-12-07
 ---
 
-## 1. Premessa
+La presente Privacy Policy descrive come vengono trattati i dati personali in occasione della visita a fabriziocafolla.com, ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR).
 
-Questa informativa descrive il trattamento dei dati personali di chi utilizza il sito fabriziocafolla.com, ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR).
+## 1. Titolare del trattamento
 
-## 2. Titolare del trattamento
+Il titolare del trattamento è Fabrizio Cafolla, contattabile all'indirizzo [contact@fabriziocafolla.com](mailto:contact@fabriziocafolla.com).
 
-Titolare del trattamento dei dati personali raccolti tramite fabriziocafolla.com è **Fabrizio Cafolla**, persona fisica.
+## 2. Trattamento dei dati
 
-Per esercitare i propri diritti o per qualsiasi richiesta relativa al trattamento dei dati, l'interessato può scrivere a contact@fabriziocafolla.com.
+Questo sito web non richiede la registrazione degli utenti né l'invio di dati personali tramite moduli.
 
-## 3. Dati trattati, finalità e basi giuridiche
+**Dati di navigazione.** Amazon Web Services (AWS) e Cloudflare forniscono l'infrastruttura di hosting, distribuzione dei contenuti e DNS del sito web. Tali fornitori possono trattare dati tecnici, inclusi gli indirizzi IP, per garantire il funzionamento e la sicurezza del sito web. I dati tecnici sono conservati secondo le esigenze operative e di sicurezza e le impostazioni di conservazione dei rispettivi servizi.
 
-**Dati tecnici di navigazione.** I fornitori che erogano il sito (hosting, distribuzione dei contenuti, DNS) possono trattare dati tecnici di connessione, come l'indirizzo IP del visitatore, per consegnare le pagine e garantire la sicurezza del sito.
+**Statistiche del sito web.** Questo sito web utilizza TWIPLA, un servizio di analisi dei siti web fornito da Visitor Analytics GmbH (Germania), per misurare il traffico del sito e migliorare l'esperienza di navigazione.
 
-- **Base giuridica**: legittimo interesse del Titolare alla corretta erogazione e sicurezza del sito (art. 6, par. 1, lett. f, GDPR).
-- **Conservazione**: secondo le regole del rispettivo fornitore (periodo per fornitore: DA VALIDARE).
+TWIPLA è configurato in Maximum Privacy Mode e funziona senza cookie analitici. Tratta per breve tempo gli indirizzi IP senza memorizzarli e utilizza un identificativo pseudonimo per misurare le visite. Utilizzo statistiche aggregate e non uso il servizio per identificare o profilare i singoli visitatori.
 
-Il sito non richiede la compilazione di moduli né la creazione di un account e non svolge profilazione: non raccoglie dati personali direttamente dai visitatori. I dati tecnici di navigazione trattati dai fornitori che erogano il sito sono descritti nelle sezioni seguenti.
+I dati analitici sono ospitati in Germania. La conservazione dei dati pseudonimi dipende dalle impostazioni di conservazione applicabili al servizio e dal periodo necessario per l'analisi statistica.
 
-## 4. Statistiche di visita
+Ulteriori informazioni sono disponibili nella [Privacy Policy di TWIPLA](https://www.twipla.com/en/support/legal-data-privacy-certificates/standard-integration/privacy-policy) e nella sua [documentazione sulla Maximum Privacy Mode](https://www.twipla.com/en/consentless).
 
-Questo sito utilizza TWIPLA, fornito da Visitor Analytics GmbH (Germania), per raccogliere in forma **anonima e aggregata** dati statistici sull'utilizzo del sito (numero di visite e di pagine viste e sorgente di provenienza del traffico).
+**Comunicazioni via email.** Se mi contatti via email, le informazioni che fornisci volontariamente sono trattate per rispondere alla tua richiesta e conservate per il tempo necessario a tale finalità, oppure per adempiere obblighi di legge o tutelare diritti in sede legale.
 
-Lo strumento è configurato in modalità di massima protezione: **non installa cookie**, **non utilizza identificatori persistenti** e **non consente di identificare il singolo visitatore**. I dati sono trattati esclusivamente in forma statistica e aggregata, non sono combinati con altri trattamenti né comunicati a terzi per finalità ulteriori.
+Queste attività si basano sui miei legittimi interessi a gestire, proteggere e migliorare il sito web e a gestire la corrispondenza (articolo 6, paragrafo 1, lettera f), GDPR).
 
-- **Finalità**: misurazione del traffico e analisi statistica del sito.
-- **Base giuridica**: legittimo interesse del Titolare a conoscere l'andamento del sito in forma anonima (art. 6, par. 1, lett. f, GDPR). Trattandosi di dati aggregati e anonimi, non è richiesto il consenso ai sensi dell'art. 122 del Codice Privacy.
-- **Conservazione**: dati aggregati, secondo i limiti del piano dello strumento (durata esatta: DA VALIDARE).
+## 3. Destinatari dei dati e trasferimenti internazionali
 
-## 5. Destinatari e responsabili del trattamento
+I dati personali possono essere trattati dai fornitori di servizi indicati sopra, dal mio fornitore del servizio email e dalle autorità competenti ove richiesto dalla legge.
 
-Per le finalità sopra descritte, i dati possono essere trattati da soggetti che agiscono come responsabili del trattamento ai sensi dell'art. 28 GDPR, nominati dal Titolare con apposito accordo, o come autonomi titolari ove previsto dalla legge. I destinatari dei dati sono indicati di seguito.
+Quando i fornitori di servizi trattano dati personali per mio conto, le loro attività sono disciplinate dagli accordi sul trattamento dei dati applicabili.
 
-- **Amazon Web Services (AWS)**, che eroga l'hosting del sito e la distribuzione dei suoi contenuti e può trattare i dati tecnici di connessione dei visitatori (come l'indirizzo IP). AWS tratta i dati per conto del Titolare secondo il proprio accordo sul trattamento dei dati (DPA), che fa parte dei suoi termini di servizio (ruolo: DA VALIDARE). I dati possono essere trattati anche fuori dallo Spazio economico europeo: in questo caso il trasferimento si fonda sulle clausole contrattuali standard incorporate nel DPA (vedi sezione sui trasferimenti).
+I trasferimenti al di fuori dello Spazio economico europeo sono soggetti alle decisioni di adeguatezza applicabili o a garanzie adeguate, incluse le clausole contrattuali tipo della Commissione europea. Ulteriori informazioni e copie delle garanzie applicabili possono essere richieste via email.
 
-- **Cloudflare**, che gestisce il DNS del dominio del sito e, quando il traffico transita dai suoi server, può trattare l'indirizzo IP dei visitatori. Cloudflare tratta i dati come responsabile del trattamento, sulla base del proprio accordo sul trattamento dei dati (DPA). Il trattamento avviene in data center distribuiti geograficamente; per i trasferimenti verso Paesi terzi valgono le garanzie descritte nella sezione sui trasferimenti.
+## 4. Cookie
 
-- **TWIPLA**, servizio di statistiche di visita fornito da Visitor Analytics GmbH (Germania), descritto nella sezione sulle statistiche. TWIPLA opera come responsabile del trattamento sulla base del proprio accordo sul trattamento dei dati; secondo quanto dichiarato dal fornitore, i dati sono ospitati in data center situati in Germania.
+Questo sito web non utilizza cookie pubblicitari o di profilazione. Ulteriori informazioni sui cookie e sulle tecnologie simili sono disponibili nella Cookie Policy.
 
-Sono inoltre destinatari le autorità e gli organi pubblici, nei casi previsti dalla legge. I dati non sono diffusi né ceduti a terzi per finalità diverse da quelle indicate nella presente informativa.
+## 5. I tuoi diritti
 
-## 6. Trasferimenti verso Paesi terzi
+Alle condizioni previste dal GDPR, hai il diritto di accedere ai tuoi dati personali, di ottenerne la rettifica o la cancellazione e di richiedere la limitazione del trattamento.
 
-Alcuni dei fornitori indicati possono trattare dati fuori dallo Spazio economico europeo, in particolare negli Stati Uniti. Il trasferimento si fonda su una decisione di adeguatezza della Commissione Europea (ad esempio il EU-US Data Privacy Framework, per i fornitori che vi aderiscono) oppure, in mancanza, sulle clausole contrattuali standard adottate dalla Commissione, incorporate negli accordi sul trattamento dei dati stipulati con i fornitori, ai sensi del capo V del GDPR. Puoi chiederne copia scrivendo a contact@fabriziocafolla.com.
+**Diritto di opposizione.** Puoi opporti al trattamento basato sui legittimi interessi per motivi connessi alla tua situazione particolare.
 
-Per TWIPLA l'eventuale trasferimento di dati verso Paesi terzi e la relativa base giuridica: DA VALIDARE.
+Non tengo una banca dati di visitatori del sito identificabili. Qualora non sia in grado di identificare un interessato, si applica l'articolo 11 del GDPR.
 
-## 7. Cookie
+Per esercitare i tuoi diritti, scrivi a [contact@fabriziocafolla.com](mailto:contact@fabriziocafolla.com).
 
-Le informazioni sui cookie e sugli strumenti analoghi utilizzati dal sito, compreso il comportamento dei servizi di terze parti richiamati in questa informativa, sono nella Cookie Policy del sito.
-
-## 8. Diritti dell'interessato
-
-In relazione ai dati trattati, l'interessato può esercitare in qualsiasi momento i diritti previsti dagli artt. 15-22 del GDPR:
-
-- accesso ai propri dati personali;
-- rettifica dei dati inesatti o integrazione di quelli incompleti;
-- cancellazione dei dati nei casi previsti;
-- limitazione del trattamento;
-- portabilità dei dati trattati sulla base del consenso o del contratto;
-- opposizione al trattamento fondato sul legittimo interesse;
-- revoca del consenso, ove il trattamento si fondi su di esso, senza pregiudicare la liceità del trattamento effettuato prima della revoca.
-
-Per esercitare tali diritti l'interessato può scrivere al Titolare a contact@fabriziocafolla.com. Il Titolare risponde senza ritardo ingiustificato e comunque entro i termini di legge.
-
-**Reclamo.** L'interessato ha diritto di proporre reclamo all'Autorità Garante per la protezione dei dati personali (www.garanteprivacy.it) qualora ritenga che il trattamento violi la normativa applicabile.
-
-## 9. Modalità del trattamento e sicurezza
-
-**Modalità del trattamento.** I dati sono trattati con strumenti informatici e telematici, e in via residuale su supporto cartaceo, per il tempo strettamente necessario a conseguire le finalità per cui sono raccolti e nel rispetto dei principi di liceità, correttezza, minimizzazione e limitazione della conservazione.
-
-**Misure di sicurezza.** Il Titolare adotta misure tecniche e organizzative adeguate a proteggere i dati da accessi non autorizzati, perdita, distruzione o divulgazione, tenuto conto dello stato dell'arte, dei costi e della natura, dell'oggetto e delle finalità del trattamento, nonché dei rischi per i diritti e le libertà degli interessati.
-
-L'accesso ai dati è limitato al personale autorizzato e ai responsabili del trattamento, nei limiti delle rispettive competenze.
-
-## 10. Modifiche
-
-Questa informativa può essere aggiornata. Le modifiche vengono pubblicate su questa pagina e valgono dalla data di pubblicazione.
+Hai inoltre il diritto di proporre reclamo a un'autorità di controllo competente, incluso il Garante per la protezione dei dati personali ([www.garanteprivacy.it](https://www.garanteprivacy.it/)).

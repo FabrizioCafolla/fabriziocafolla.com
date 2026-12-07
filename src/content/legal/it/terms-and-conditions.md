@@ -1,70 +1,44 @@
 ---
-title: Termini e condizioni
+title: Termini e Condizioni
 date: 2026-12-07
 ---
 
-## 1. Identificazione e scopo
+Questo sito web, fabriziocafolla.com, è gestito da Fabrizio Cafolla come blog personale e portfolio per condividere articoli, progetti ed esperienze professionali.
 
-I presenti Termini e Condizioni regolano l'accesso e l'utilizzo del sito fabriziocafolla.com
-(di seguito il «Sito»), gestito da Fabrizio Cafolla (di seguito il «Titolare»).
+## 1. Utilizzo del sito web
 
-Il Sito ha finalità informative e di presentazione: blog personale e vetrina dei progetti e degli articoli.
+L'accesso al sito web è gratuito.
 
-La consultazione del Sito comporta la conoscenza e l'accettazione integrale dei presenti Termini.
+Il sito web non deve essere utilizzato per scopi illeciti, per comprometterne la sicurezza o per interferire con il suo funzionamento.
 
-## 2. Accesso e uso del sito
+## 2. Proprietà intellettuale
 
-L'accesso al Sito è gratuito.
+Salvo diversa indicazione, i contenuti originali pubblicati su questo sito web, inclusi articoli, testi, fotografie e immagini, sono protetti dal diritto d'autore. Tutti i diritti sono riservati.
 
-È vietato utilizzare il Sito per scopi illeciti, fraudolenti, diffamatori, offensivi, o in modo
-tale da arrecare danno a terzi o al Sito stesso.
+La riproduzione, la distribuzione o la modifica dei miei contenuti richiede il mio previo consenso scritto, salvo quanto consentito dalla legge applicabile o da una licenza espressa.
 
-È vietato tentare di violare la sicurezza del Sito o interferire con il suo corretto
-funzionamento.
+Il software, il codice sorgente e i materiali rilasciati con licenze specifiche sono disciplinati dai termini delle rispettive licenze.
 
-## 3. Proprietà intellettuale
+I contenuti, i marchi e i loghi di terzi restano di proprietà dei rispettivi titolari dei diritti.
 
-Salvo ove diversamente indicato, tutti i contenuti presenti sul Sito (testi, articoli, immagini,
-codice e ogni altro materiale) sono creati da Fabrizio Cafolla e protetti dal diritto
-d'autore.
+## 3. Link esterni
 
-Marchi e loghi di terzi eventualmente presenti sul Sito appartengono ai rispettivi proprietari.
+Questo sito web può contenere link a siti web di terzi. Non ho alcun controllo sui loro contenuti o sulla loro disponibilità. L'inserimento di un link non implica approvazione o affiliazione.
 
-Tutti i diritti sui testi, sulle fotografie e sulle immagini di Fabrizio Cafolla pubblicati sul
-Sito sono riservati. Ne è vietato il riuso, in tutto o in parte, senza il permesso scritto di
-Fabrizio Cafolla.
+## 4. Esclusione di responsabilità
 
-## 4. Link e contenuti di terze parti
+I contenuti pubblicati su questo sito web sono forniti esclusivamente a scopo informativo e non costituiscono consulenza professionale.
 
-Il Sito può contenere collegamenti a siti web di terze parti. Il Titolare non ha alcun controllo
-su tali siti e non è responsabile dei loro contenuti né di eventuali danni derivanti dal loro
-utilizzo.
+Pur mirando a fornire informazioni accurate, non fornisco alcuna garanzia circa la loro accuratezza, completezza o continua disponibilità.
 
-L'inclusione di un collegamento non implica approvazione o affiliazione. Per segnalare problemi
-relativi a contenuti esterni, contattare il Titolare tramite contact@fabriziocafolla.com.
+Nulla nei presenti Termini esclude o limita la responsabilità laddove tale esclusione o limitazione sia vietata dalla legge applicabile.
 
-## 5. Limitazione di responsabilità
+## 5. Legge applicabile
 
-Il Sito e i suoi contenuti sono forniti "così come sono", senza garanzie di alcun tipo, esplicite
-o implicite.
+I presenti Termini sono disciplinati dalla legge italiana, fatte salve le eventuali disposizioni inderogabili della legge applicabile. Le eventuali controversie sono soggette alla giurisdizione dei giudici individuati dalla legge applicabile.
 
-Il Titolare non garantisce che il Sito sia privo di errori. Eventuali errori od omissioni
-verranno corretti non appena possibile.
+## 6. Contatti e privacy
 
-Nei limiti consentiti dalla legge, il Titolare non è responsabile per danni diretti, indiretti,
-incidentali o consequenziali derivanti dall'uso o dall'impossibilità di utilizzare il Sito.
+Per richieste relative a questo sito web o ai suoi contenuti, scrivi a [contact@fabriziocafolla.com](mailto:contact@fabriziocafolla.com).
 
-## 6. Reclami, risoluzione delle controversie e foro
-
-**Legge applicabile e foro.** Ai presenti Termini e all'uso del Sito si applica la legge italiana. Per ogni controversia è competente il foro del luogo in cui il Titolare ha sede o residenza, fatta salva ogni diversa competenza inderogabile prevista dalla legge (DA VALIDARE).
-
-Per le controversie con il consumatore resta ferma la competenza inderogabile del foro del luogo di residenza o di domicilio elettivo del consumatore, se ubicato in Italia (art. 66-bis Cod. Cons.), e l'applicazione delle disposizioni inderogabili più favorevoli della legge dello Stato UE di residenza abituale del consumatore (DA VALIDARE).
-
-## 7. Modifiche ai termini e rimandi
-
-I presenti Termini possono essere modificati in qualsiasi momento. Le modifiche saranno
-pubblicate su questa pagina e avranno effetto dalla data di pubblicazione. L'uso continuato del
-Sito dopo una modifica implica l'accettazione dei nuovi Termini.
-
-Per l'informativa sul trattamento dei dati personali e sui cookie, si rimanda rispettivamente
-alla Privacy Policy e alla Cookie Policy del Sito.
+Per informazioni sul trattamento dei dati personali e sui cookie, consulta la Privacy Policy e la Cookie Policy.
