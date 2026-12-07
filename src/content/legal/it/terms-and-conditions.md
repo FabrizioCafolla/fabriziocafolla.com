@@ -30,6 +30,10 @@ d'autore.
 
 Marchi e loghi di terzi eventualmente presenti sul Sito appartengono ai rispettivi proprietari.
 
+Tutti i diritti sui testi, sulle fotografie e sulle immagini di Fabrizio Cafolla pubblicati sul
+Sito sono riservati. Ne è vietato il riuso, in tutto o in parte, senza il permesso scritto di
+Fabrizio Cafolla.
+
 ## 4. Link e contenuti di terze parti
 
 Il Sito può contenere collegamenti a siti web di terze parti. Il Titolare non ha alcun controllo

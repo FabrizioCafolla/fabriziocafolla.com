@@ -31,6 +31,10 @@ copyright.
 
 Third-party trademarks and logos that may appear on the Site belong to their respective owners.
 
+All rights in the texts, photographs and images by Fabrizio Cafolla published on the Site are
+reserved. Reusing them, in whole or in part, without the written permission of Fabrizio Cafolla is
+prohibited.
+
 ## 4. Third-party links and content
 
 The Site may contain links to third-party websites. The Owner has no control
