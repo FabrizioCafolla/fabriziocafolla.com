@@ -73,12 +73,63 @@ check-offline:
 audit:
     yarn npm audit --all --recursive --severity high
 
-# check-offline, then the audit
+# check-offline, the slow tests, then the audit
 [group('quality')]
-check: check-offline audit
+check: check-offline && audit
+    yarn test:slow
 
 # Build, then run the browser tests against the build
 [group('quality')]
 test-e2e *args:
     just build
     E2E_PREVIEW=1 E2E_PORT="${E2E_PORT:-4390}" yarn test:e2e {{args}}
+
+# Copy an image into src/assets/photos and write its draft entry
+[group('content')]
+new-photo file place year title="" project="":
+    node scripts/content/new.mjs photo {{ quote(file) }} {{ quote(place) }} {{ quote(year) }} {{ quote(title) }} {{ quote(project) }}
+
+# New draft photo project with one image block
+[group('content')]
+new-project slug photo="":
+    node scripts/content/new.mjs project {{ quote(slug) }} {{ quote(photo) }}
+
+# Append a block (image, pair, text, side) to a project
+[group('content')]
+add-block project type *photos:
+    node scripts/content/new.mjs block {{ quote(project) }} {{ quote(type) }} {{ photos }}
+
+# New draft tech article (options: --date YYYY-MM-DD)
+[group('content')]
+new-article slug *options:
+    node scripts/content/new.mjs article {{ quote(slug) }} {{ options }}
+
+# New draft story (options: --date YYYY-MM-DD)
+[group('content')]
+new-story slug *options:
+    node scripts/content/new.mjs story {{ quote(slug) }} {{ options }}
+
+# New draft poem (options: --date YYYY-MM-DD)
+[group('content')]
+new-poem slug *options:
+    node scripts/content/new.mjs poem {{ quote(slug) }} {{ options }}
+
+# New draft standalone page in English
+[group('content')]
+new-page slug:
+    node scripts/content/new.mjs page {{ quote(slug) }}
+
+# Italian version of column/<slug>, pages/<slug> or projects/<slug>
+[group('content')]
+translate target:
+    node scripts/content/new.mjs translate {{ quote(target) }}
+
+# New site component with typed props and its test
+[group('content')]
+new-component name:
+    node scripts/content/new.mjs component {{ quote(name) }}
+
+# Validate every content entry and reference
+[group('content')]
+content-check:
+    yarn vitest run --project fast tests/unit/content.test.ts

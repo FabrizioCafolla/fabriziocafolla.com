@@ -10,7 +10,9 @@ import {
   techProjectSchema,
 } from "./utils/content-schemas";
 
-const folder = (name: string, pattern: string) => glob({ base: `./src/content/${name}`, pattern });
+// CONTENT_DIR points the build at another content folder; the recipe tests use it.
+const root = process.env.CONTENT_DIR ?? "./src/content";
+const folder = (name: string, pattern: string) => glob({ base: `${root}/${name}`, pattern });
 const YAML = "**/*.{yaml,yml}";
 const MARKDOWN = "**/*.{md,mdx}";
 

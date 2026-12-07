@@ -1,0 +1,187 @@
+// Creates content and components from the templates in ./templates. The same arguments give the
+// same files; every check runs before anything is written. CONTENT_ROOT replaces src/.
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { parseDocument, stringify } from "yaml";
+
+const ROOT = process.env.CONTENT_ROOT || "src";
+const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "templates");
+const CONTENT = join(ROOT, "content");
+const BLOCK_PHOTOS = { image: 1, pair: 2, text: 0, side: 1 };
+
+const fail = (message) => {
+  throw new Error(message);
+};
+const checkSlug = (slug) =>
+  /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug ?? "") ||
+  fail(`invalid slug "${slug ?? ""}": use lowercase words separated by "-"`);
+const titleOf = (slug) => slug.charAt(0).toUpperCase() + slug.slice(1).replaceAll("-", " ");
+const render = (template, values) =>
+  readFileSync(join(TEMPLATES, template), "utf8").replace(
+    /\{\{(\w+)\}\}/g,
+    (_, key) => values[key]
+  );
+
+const files = (folder) => (existsSync(folder) ? readdirSync(folder, { recursive: true }) : []);
+const idsOf = (collection) =>
+  files(join(CONTENT, collection))
+    .filter((file) => /\.(ya?ml|mdx?)$/.test(file))
+    .map((file) => file.replace(/\.[^.]+$/, ""));
+const existing = (path) => existsSync(path) && fail(`${path} already exists`);
+const requireId = (collection, id) =>
+  idsOf(collection).includes(id) || fail(`${collection}: "${id}" does not exist`);
+
+function write(path, content) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+  console.log(`created ${path}`);
+}
+
+function column(column, kind, slug, date) {
+  checkSlug(slug);
+  // A slug is unique in the whole column: both columns share the language folders.
+  idsOf("column").some((id) => id.split("/")[1] === slug) &&
+    fail(`column: "${slug}" already exists`);
+  write(
+    join(CONTENT, "column", "en", `${slug}.mdx`),
+    render("column.mdx.tpl", { title: titleOf(slug), column, kind, date })
+  );
+}
+
+const commands = {
+  article: ([slug], date) => column("tech", "article", slug, date),
+  story: ([slug], date) => column("art", "story", slug, date),
+  poem: ([slug], date) => column("art", "poem", slug, date),
+
+  page([slug]) {
+    checkSlug(slug);
+    const path = join(CONTENT, "pages", "en", `${slug}.mdx`);
+    existing(path);
+    write(path, render("page.mdx.tpl", { title: titleOf(slug) }));
+  },
+
+  photo([file, place, year, title, project]) {
+    if (!file || !existsSync(file)) fail(`image "${file ?? ""}" not found`);
+    if (!place) fail("the place is required");
+    if (!/^\d{4}$/.test(year ?? "")) fail(`invalid year "${year ?? ""}"`);
+    const extension = extname(file).toLowerCase();
+    if (![".jpg", ".jpeg", ".png", ".webp"].includes(extension)) fail(`unsupported image ${file}`);
+    const slug = basename(file, extname(file))
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    checkSlug(slug);
+    if (project) requireId("projects", project);
+    const asset = join(ROOT, "assets", "photos", `${slug}${extension}`);
+    const entry = join(CONTENT, "photos", `${slug}.yaml`);
+    existing(asset);
+    existing(entry);
+    mkdirSync(dirname(asset), { recursive: true });
+    copyFileSync(file, asset);
+    write(
+      entry,
+      stringify({
+        image: `../../assets/photos/${slug}${extension}`,
+        ...(title && { title }),
+        place,
+        year: Number(year),
+        ...(project && { project }),
+        draft: true,
+      })
+    );
+  },
+
+  project([slug, photo]) {
+    checkSlug(slug);
+    const path = join(CONTENT, "projects", `${slug}.yaml`);
+    existing(path);
+    const first = photo || idsOf("photos").sort()[0] || fail("add a photograph first");
+    requireId("photos", first);
+    write(path, render("project.yaml.tpl", { title: titleOf(slug), photo: first }));
+  },
+
+  block([project, type, ...photos]) {
+    requireId("projects", project);
+    if (!(type in BLOCK_PHOTOS))
+      fail(`unknown block "${type ?? ""}": ${Object.keys(BLOCK_PHOTOS)}`);
+    if (photos.length !== BLOCK_PHOTOS[type])
+      fail(`a "${type}" block takes ${BLOCK_PHOTOS[type]} photograph(s)`);
+    photos.forEach((photo) => requireId("photos", photo));
+    const block = { type };
+    if (type === "pair") block.photos = photos;
+    if (type === "image" || type === "side") block.photo = photos[0];
+    if (type === "text") block.text = { en: "Text to write" };
+    const path = join(CONTENT, "projects", `${project}.yaml`);
+    const document = parseDocument(readFileSync(path, "utf8"));
+    document.addIn(["blocks"], document.createNode(block));
+    writeFileSync(path, document.toString({ lineWidth: 0 }));
+    console.log(`added a "${type}" block to ${path}`);
+  },
+
+  translate([target]) {
+    const [collection, slug] = (target ?? "").split("/");
+    checkSlug(slug);
+    if (collection === "projects") {
+      requireId("projects", slug);
+      const path = join(CONTENT, "projects", `${slug}.yaml`);
+      const text = readFileSync(path, "utf8");
+      // Commented lines: the project gets its Italian page only once they are filled and uncommented.
+      const out = text.replace(/^(\s*)en: (.*)\n(?!\s*(# )?it:)/gm, "$1en: $2\n$1# it: $2\n");
+      if (out === text) fail(`${path} has nothing left to translate`);
+      writeFileSync(path, out);
+      console.log(`added the Italian lines to ${path}: translate and uncomment them`);
+      return;
+    }
+    if (collection !== "column" && collection !== "pages")
+      fail('use "column/<slug>", "pages/<slug>" or "projects/<slug>"');
+    requireId(collection, `en/${slug}`);
+    const source = files(join(CONTENT, collection, "en")).find((file) =>
+      new RegExp(`^${slug}\\.mdx?$`).test(file)
+    );
+    const path = join(CONTENT, collection, "it", source);
+    existing(path);
+    const english = readFileSync(join(CONTENT, collection, "en", source), "utf8");
+    const [, head, ...body] = english.split(/^---$/m);
+    const draft = `${head.replace(/^draft:.*\n/m, "")}draft: true\n`;
+    write(path, ["", draft, ...body].join("---"));
+  },
+
+  component([name]) {
+    if (!/^[A-Z][A-Za-z0-9]*$/.test(name ?? ""))
+      fail(`invalid name "${name ?? ""}": use PascalCase`);
+    const folder = join(ROOT, "components");
+    const path = join(folder, `${name}.astro`);
+    const test = join(folder, `${name}.test.ts`);
+    existing(path);
+    existing(test);
+    const values = { name, kebab: name.replace(/(?<!^)([A-Z])/g, "-$1").toLowerCase() };
+    write(path, render("component.astro.tpl", values));
+    write(test, render("component.test.ts.tpl", values));
+  },
+};
+
+try {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { date: { type: "string" } },
+  });
+  const [command, ...args] = positionals;
+  const date = values.date ?? new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(`invalid date "${date}"`);
+  if (!Object.hasOwn(commands, command)) fail(`unknown command "${command ?? ""}"`);
+  commands[command](args, date);
+} catch (error) {
+  console.error(`error: ${error.message}`);
+  process.exit(1);
+}

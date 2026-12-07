@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 
 // `image` and `reference` are Astro's schema helpers, passed in so the schemas load without Astro.
-type Helper = (name?: string) => z.ZodType;
+type Helper = (_name: string) => z.ZodType;
 
 /** A text in each language; Italian is optional. */
 export const localized = z.object({ en: z.string().min(1), it: z.string().min(1).optional() });
@@ -14,6 +14,7 @@ export const photoSchema = (image: () => z.ZodType, reference: Helper) =>
       place: z.string().min(1),
       year: z.number().int(),
       project: reference("projects").optional(),
+      draft: z.boolean().default(false),
     })
     .strict();
 

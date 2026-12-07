@@ -1,0 +1,110 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+let root: string;
+let image: string;
+
+const run = (...args: string[]) =>
+  execFileSync("node", ["scripts/content/new.mjs", ...args], {
+    env: { ...process.env, CONTENT_ROOT: root },
+    encoding: "utf8",
+    stdio: "pipe",
+  });
+const read = (path: string) => readFileSync(join(root, path), "utf8");
+const tree = () => readdirSync(root, { recursive: true }).sort();
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), "content-"));
+  image = join(root, "Città Alta.jpg");
+  writeFileSync(image, "image");
+});
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+describe.each([
+  ["article", "content/column/en/a-slug.mdx", "kind: article"],
+  ["story", "content/column/en/a-slug.mdx", "kind: story"],
+  ["poem", "content/column/en/a-slug.mdx", "kind: poem"],
+  ["page", "content/pages/en/a-slug.mdx", 'title: "A slug"'],
+])("%s", (command, path, expected) => {
+  it("creates a draft, the same for the same arguments, once", () => {
+    run(command, "a-slug", "--date", "2026-01-02");
+    const first = read(path);
+    expect(first).toContain(expected);
+    expect(first).toContain("draft: true");
+    expect(() => run(command, "a-slug")).toThrow("already exists");
+    expect(read(path)).toBe(first);
+    rmSync(join(root, path));
+    run(command, "a-slug", "--date", "2026-01-02");
+    expect(read(path)).toBe(first);
+  });
+
+  it("writes nothing on an invalid slug", () => {
+    const before = tree();
+    expect(() => run(command, "Not A Slug")).toThrow("invalid slug");
+    expect(tree()).toEqual(before);
+  });
+});
+
+describe("photo, project, block, translate, component", () => {
+  const photo = () => run("photo", image, "Bergamo", "2026", "Città");
+
+  it("copies the image and writes the entry", () => {
+    photo();
+    expect(read("assets/photos/citta-alta.jpg")).toBe("image");
+    expect(read("content/photos/citta-alta.yaml")).toBe(
+      "image: ../../assets/photos/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
+    );
+    expect(photo).toThrow("already exists");
+  });
+
+  it("writes nothing for a bad year or an unknown project", () => {
+    const before = tree();
+    expect(() => run("photo", image, "Bergamo", "26")).toThrow("invalid year");
+    expect(() => run("photo", image, "Bergamo", "2026", "", "nope")).toThrow("does not exist");
+    expect(tree()).toEqual(before);
+  });
+
+  it("creates a project and appends blocks to it", () => {
+    photo();
+    run("project", "walks");
+    run("block", "walks", "pair", "citta-alta", "citta-alta");
+    run("block", "walks", "text");
+    const project = read("content/projects/walks.yaml");
+    expect(project).toContain("cover: citta-alta");
+    expect(project).toContain("type: pair");
+    expect(project).toContain("Text to write");
+    expect(() => run("project", "walks")).toThrow("already exists");
+    expect(() => run("block", "walks", "image", "nope")).toThrow("does not exist");
+    expect(() => run("block", "walks", "pair", "citta-alta")).toThrow("takes 2");
+    expect(read("content/projects/walks.yaml")).toBe(project);
+  });
+
+  it("translates an entry without touching the English one", () => {
+    run("article", "a-slug", "--date", "2026-01-02");
+    const english = read("content/column/en/a-slug.mdx");
+    run("translate", "column/a-slug");
+    expect(read("content/column/it/a-slug.mdx")).toBe(english);
+    expect(read("content/column/en/a-slug.mdx")).toBe(english);
+    expect(() => run("translate", "column/a-slug")).toThrow("already exists");
+    expect(() => run("translate", "column/missing")).toThrow("does not exist");
+  });
+
+  it("adds commented Italian lines to a project, once", () => {
+    photo();
+    run("project", "walks");
+    run("translate", "projects/walks");
+    expect(read("content/projects/walks.yaml")).toContain('  # it: "Walks"');
+    expect(() => run("translate", "projects/walks")).toThrow("nothing left");
+  });
+
+  it("creates a component with its test and refuses an existing name", () => {
+    run("component", "PhotoStrip");
+    expect(read("components/PhotoStrip.astro")).toContain('"photo-strip"');
+    expect(existsSync(join(root, "components/PhotoStrip.test.ts"))).toBe(true);
+    expect(() => run("component", "PhotoStrip")).toThrow("already exists");
+    expect(() => run("component", "photo")).toThrow("invalid name");
+  });
+});

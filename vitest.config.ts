@@ -14,6 +14,8 @@ export default getViteConfig({
           include: ["tests/unit/**/*.test.{ts,mjs}", "src/components/**/*.test.ts"],
         },
       },
+      // Builds the site: run by `just check`, not by the pre-commit.
+      { extends: true, test: { name: "slow", include: ["tests/slow/**/*.test.ts"] } },
     ],
   },
 });
