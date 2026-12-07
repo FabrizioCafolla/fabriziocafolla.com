@@ -116,7 +116,12 @@ for (const width of [1440, 800, 390, 320]) {
     expect(list.x + list.width).toBeLessThanOrEqual(button.x + 1);
     expect(Math.abs(list.y + list.height - button.y - button.height)).toBeLessThan(2);
     expect(list.x).toBeGreaterThanOrEqual(0);
-    const title = await box("h1");
+    // The words of the title, not its box, which spans the whole column.
+    const title = await page.locator("h1").evaluate((h1) => {
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      return range.getBoundingClientRect().toJSON();
+    });
     const apart = list.x >= title.x + title.width || list.y >= title.y + title.height;
     if (!apart) await expect(page.locator("h1")).toHaveCSS("opacity", "0");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
