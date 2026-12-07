@@ -217,11 +217,27 @@
     }
   }
 
-  /* The sentence under the title of a page, centred like the title. */
+  /* The sentence under the title of a page: a small centred quotation. */
   .lead.page-lead {
     margin: 0 auto clamp(40px, 6vw, 88px);
+    max-width: 36ch;
+    padding-inline: 12px;
+    font-style: italic;
+    font-size: clamp(21px, 1.9vw, 27px);
+    line-height: 1.35;
+    color: var(--ink);
     text-align: center;
     text-wrap: balance;
+  }
+
+  .page-lead::before {
+    content: "“";
+    color: var(--accent);
+  }
+
+  .page-lead::after {
+    content: "”";
+    color: var(--accent);
   }
 
   .h {

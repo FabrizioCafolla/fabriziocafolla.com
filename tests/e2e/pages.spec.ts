@@ -126,15 +126,35 @@ for (const width of [1440, 800, 390, 320]) {
 }
 
 for (const path of ["/art", "/tech", "/it/art", "/it/tech"]) {
-  test(`${path}: the sentence under the title is centred`, async ({ page }) => {
+  test(`${path}: the sentence under the title is a centred quotation`, async ({ page }) => {
     await still(page);
-    for (const width of [1440, 390]) {
-      await page.setViewportSize({ width, height: 800 });
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
       await page.goto(path);
-      const lead = (await page.locator(".page-lead").boundingBox())!;
+      const sentence = page.locator(".page-lead");
+      const lead = (await sentence.boundingBox())!;
       const main = await page.evaluate(() => document.documentElement.clientWidth);
       expect(Math.abs(lead.x + lead.width / 2 - main / 2)).toBeLessThan(1);
-      await expect(page.locator(".page-lead")).toHaveCSS("text-align", "center");
+      await expect(sentence).toHaveCSS("text-align", "center");
+      await expect(sentence).toHaveCSS("font-style", "italic");
+      const [open, close, line] = await sentence.evaluate((el) => [
+        getComputedStyle(el, "::before").content,
+        getComputedStyle(el, "::after").content,
+        parseFloat(getComputedStyle(el).lineHeight),
+      ]);
+      expect([open, close]).toEqual(['"“"', '"”"']);
+      if (width === 1440 && path.endsWith("/art"))
+        expect(Math.round(lead.height / (line as number))).toBeLessThanOrEqual(2);
+      // What follows starts on the first screen.
+      const next = (await page
+        .locator(".page-lead ~ *")
+        .filter({ visible: true })
+        .first()
+        .boundingBox())!;
+      expect(next.y).toBeLessThan(height);
     }
   });
 }

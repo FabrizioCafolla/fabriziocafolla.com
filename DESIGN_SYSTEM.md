@@ -42,7 +42,8 @@ PNG icons of 16, 32, 48 and 96 px and the 180 px iOS icon.
   the first.
 - Every page but the home has its title, the only `h1`, in the middle of the header; the home's
   is for screen readers.
-- The sentence under the title of Art and Tech is centred, its lines balanced, with no line below it.
+- The sentence under the title of Art and Tech is a quotation: italic `clamp(21px, 1.9vw, 27px)`,
+  `36ch` at most, centred, lines balanced, quote marks in the accent colour, no line below it.
 - One column up to 700px.
 - Photographs keep their shape; the mosaic has two, three or four columns by available width.
 

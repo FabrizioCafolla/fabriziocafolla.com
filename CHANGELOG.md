@@ -26,6 +26,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - The change of view on the Art page and the column filters are shown as boxes, the chosen one
   filled.
 - No line above the first title of a page.
+- The sentence under the title of Art and Tech is a small italic quotation.
 - The header shows the title of the page, its only `h1`, and a "Menu" button that opens Home and
   the sections leftwards.
 - No line below the sentence of the Art and Tech pages, now centred.
