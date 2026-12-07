@@ -58,6 +58,7 @@ playwright-report/
 # written by `harnessai sync`; only .harness-ai/skills/local/ is source
 .agents/
 .claude/agents/
+.claude/settings.local.json
 .claude/skills/*
 !.claude/skills/@walle
 .harness-ai/agents/
