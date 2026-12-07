@@ -18,7 +18,9 @@ if (typeof src === "string")
 const file = (image: ImageMetadata) => (image as ImageMetadata & { fsPath: string }).fsPath;
 const eager = main || (Astro.locals as { mainImage?: string }).mainImage === file(src);
 // The text column is 68ch wide at most: 1200 px covers it on a double-density screen.
-const width = Math.min(src.width, 1200);
+// A cover is drawn in two colours with a fine grain, which compresses badly: smaller and
+// stronger compression than a photograph, to stay light.
+const width = Math.min(src.width, main ? 800 : 1200);
 ---
 
 <Picture
@@ -28,6 +30,7 @@ const width = Math.min(src.width, 1200);
   class={className}
   width={width}
   widths={[...[400, 800].filter((step) => step < width), width]}
+  quality={main ? 70 : undefined}
   sizes="(max-width: 700px) 100vw, 640px"
   formats={["avif", "webp"]}
   fallbackFormat="jpg"

@@ -97,7 +97,8 @@ just cover my-article ~/Pictures/source.jpg   # needs uv
 Draws the image in two colours, teal and white, with the `generate-image` skill
 (`.harness-ai/skills/local/generate-image/`) and saves
 `src/assets/posts/my-article/cover.png`. Remove an existing `cover.png` first. Look at the result
-against `evals/VISUAL_RUBRIC.md` of the skill; its `SKILL.md` explains the parameters. Agents get
+against `evals/VISUAL_RUBRIC.md` of the skill. A third argument replaces the rendering parameters
+(JSON, explained in its `SKILL.md`). Agents get
 the skill with `harnessai sync`.
 
 ### Photo project

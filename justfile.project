@@ -99,10 +99,10 @@ new-photo file place year title="" project="":
 new-image slug file:
     node scripts/content/new.mjs image {{ quote(slug) }} {{ quote(file) }}
 
-# Two-colour cover of article <slug> from an image (needs uv)
+# Two-colour cover of article <slug> from an image (needs uv; params: JSON for duotone.py)
 [group('content')]
-cover slug file:
-    node scripts/content/new.mjs cover {{ quote(slug) }} {{ quote(file) }}
+cover slug file params="":
+    node scripts/content/new.mjs cover {{ quote(slug) }} {{ quote(file) }} {{ quote(params) }}
 
 # New draft photo project with one image block
 [group('content')]

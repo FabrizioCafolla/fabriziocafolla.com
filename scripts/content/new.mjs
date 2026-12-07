@@ -14,12 +14,15 @@ import { tmpdir } from "node:os";
 import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import sharp from "sharp";
 import { parseDocument, stringify } from "yaml";
 import { EXTENSIONS, prepareImage } from "./images.mjs";
 
 const ROOT = process.env.CONTENT_ROOT || "src";
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "templates");
 const CONTENT = join(ROOT, "content");
+// Grain and shadows that match the covers already published.
+const COVER_PARAMS = JSON.stringify({ grain_scale: 1, black: 0.1 });
 // The skill that draws the covers: its script and its pinned Python packages.
 const COVER_SKILL = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -105,22 +108,27 @@ const commands = {
     write(path, render("page.mdx.tpl", { title: titleOf(slug) }));
   },
 
-  async cover([slug, file]) {
+  async cover([slug, file, params]) {
     requireEntry(slug);
     imageName(file);
     const target = join(ROOT, "assets", "posts", slug, "cover.png");
     existing(target);
     const temporary = mkdtempSync(join(tmpdir(), "cover-"));
     try {
-      // Resized before the two colours are applied: resizing after would blend them.
+      // Resized before the two colours are applied: resizing after would blend them. A long side
+      // of 1600 to 2048 px keeps the grain the same size on every cover.
       const source = join(temporary, "source.png");
-      await prepareImage(file).png().toFile(source);
+      const upright = await prepareImage(file).png().toBuffer();
+      const { width, height } = await sharp(upright).metadata();
+      const side = Math.min(Math.max(width, height, 1600), 2048);
+      await sharp(upright).resize({ width: side, height: side, fit: "inside" }).toFile(source);
       mkdirSync(dirname(target), { recursive: true });
       execFileSync(
         "uv",
         [
           ...["run", "--no-project", "--with-requirements", join(COVER_SKILL, "requirements.txt")],
           ...["python", join(COVER_SKILL, "scripts", "duotone.py"), "render", source, target],
+          ...["--params", params || COVER_PARAMS],
         ],
         { stdio: "inherit" }
       );

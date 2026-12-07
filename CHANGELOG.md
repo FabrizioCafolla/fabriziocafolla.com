@@ -17,6 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Changed
 
 - New visual identity.
+- New article covers, in two colours; shown once, above the text.
 - Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
 - Addresses have no trailing slash.
 - Images are served as AVIF or WebP in several sizes. Their addresses changed: the old
