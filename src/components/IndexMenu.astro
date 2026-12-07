@@ -96,12 +96,20 @@ const others = all.filter((item) => item !== section);
       transition-delay: calc(var(--i) * 70ms);
     }
 
-    .collapsed:hover li,
     .collapsed.open li,
     .collapsed:has(a:focus-visible, button:focus-visible) li {
       opacity: 1;
       transform: none;
       pointer-events: auto;
+    }
+
+    /* Touch screens keep :hover after a tap, which would hold the menu open. */
+    @media (hover: hover) {
+      .collapsed:hover li {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
