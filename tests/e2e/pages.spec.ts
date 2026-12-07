@@ -147,6 +147,7 @@ for (const [path, notice] of [
     await still(page);
     for (const [width, height] of [
       [1440, 900],
+      [1440, 760],
       [390, 844],
     ]) {
       await page.setViewportSize({ width, height });
