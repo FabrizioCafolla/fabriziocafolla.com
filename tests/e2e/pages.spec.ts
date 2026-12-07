@@ -71,22 +71,24 @@ test("no language selector on an English-only entry, one on a translated page", 
   await expect(page).toHaveURL(/\/it\/art\/?$/);
 });
 
-test("the menu shows the current section and opens by hover, keyboard and tap", async ({
-  page,
-  browser,
-}) => {
+test("MENU opens by hover, keyboard and tap, and leads home too", async ({ page, browser }) => {
   await page.goto("/art");
-  const other = page.locator(".index-menu li").first();
-  await expect(other).toHaveCSS("opacity", "0");
-  await page.locator(".index-menu").hover();
-  await expect(other).toHaveCSS("opacity", "1");
+  const first = page.locator(".index-menu li").first();
+  const button = page.locator(".index-menu button");
+  await expect(button).toHaveText("Menu");
+  await expect(button).toHaveCSS("text-transform", "uppercase");
+  await expect(first).toHaveCSS("opacity", "0");
+  await button.hover();
+  await expect(first).toHaveCSS("opacity", "1");
+  await expect(page.locator(".index-menu a")).toHaveText(["Home", "Art", "Tech", "Contact"]);
+  await expect(page.locator('.index-menu a[aria-current="true"]')).toHaveText("Art");
 
   await page.reload();
   await page.mouse.move(0, 600);
-  await page.locator(".index-menu a").first().focus();
+  await button.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
-  await expect(other).toHaveCSS("opacity", "1");
+  await expect(first).toHaveCSS("opacity", "1");
 
   const context = await browser.newContext({
     hasTouch: true,
@@ -100,6 +102,42 @@ test("the menu shows the current section and opens by hover, keyboard and tap", 
   await expect(touch.locator(".index-menu li").first()).toHaveCSS("opacity", "0");
   await context.close();
 });
+
+// The list opens leftwards on the line of the button; what it would run over gives way.
+for (const width of [1440, 800, 390]) {
+  test(`the open menu at ${width}px, beside a long title`, async ({ page }) => {
+    await still(page);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/column/tech/terraform-from-zero-to-best-practices");
+    await page.locator(".index-menu button").click();
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const list = await box(".index-menu ul");
+    const button = await box(".index-menu button");
+    expect(list.x + list.width).toBeLessThanOrEqual(button.x + 1);
+    expect(Math.abs(list.y + list.height - button.y - button.height)).toBeLessThan(2);
+    expect(list.x).toBeGreaterThanOrEqual(0);
+    const title = await box("h1");
+    const apart = list.x >= title.x + title.width || list.y >= title.y + title.height;
+    if (!apart) await expect(page.locator("h1")).toHaveCSS("opacity", "0");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width
+    );
+  });
+}
+
+for (const path of ["/art", "/tech", "/it/art", "/it/tech"]) {
+  test(`${path}: the sentence under the title is centred`, async ({ page }) => {
+    await still(page);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const lead = (await page.locator(".page-lead").boundingBox())!;
+      const main = await page.evaluate(() => document.documentElement.clientWidth);
+      expect(Math.abs(lead.x + lead.width / 2 - main / 2)).toBeLessThan(1);
+      await expect(page.locator(".page-lead")).toHaveCSS("text-align", "center");
+    }
+  });
+}
 
 test("blocks fade in on the first visit only", async ({ page }) => {
   await page.goto("/contact");
@@ -164,17 +202,12 @@ test("home: language at the top left, round portrait", async ({ page }) => {
   await expect(portrait).toHaveCSS("border-radius", "50%");
 });
 
-test("inner pages: the name, and headings on one third of the width", async ({ page }) => {
+test("inner pages: the title in the bar, headings on one third of the width", async ({ page }) => {
   await still(page);
   await page.goto("/tech");
-  const name = page.locator(".site-header .name");
-  await expect(name).toHaveAttribute("href", "/");
-  await expect(name).toHaveCSS("font-style", "italic");
-  const [spacing, size] = await name.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return [parseFloat(style.letterSpacing), parseFloat(style.fontSize)];
-  });
-  expect(spacing / size).toBeCloseTo(-0.06, 3);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator(".site-header h1")).toHaveText("Tech");
+  await expect(page.locator(".site-header h1")).toHaveCSS("font-style", "italic");
   const row = page.locator(".row").nth(1);
   const heading = (await row.locator("> h2").boundingBox())!;
   const content = (await row.locator("> div").boundingBox())!;
@@ -330,7 +363,7 @@ test("one bilingual 404", async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.locator("h1")).toHaveText("404");
     await expect(page.locator('p[lang="it"]')).toBeVisible();
-    await expect(page.locator(".site-header .index-menu a")).toHaveCount(3);
+    await expect(page.locator(".site-header .index-menu a")).toHaveCount(4);
     await expect(page.locator('main a[href="/"]')).toBeVisible();
   }
 });

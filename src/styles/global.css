@@ -209,6 +209,20 @@
     display: block;
   }
 
+  /* A row without a heading keeps its content on the two thirds. */
+  @media (min-width: 701px) {
+    .row > div:only-child {
+      grid-column: 2;
+    }
+  }
+
+  /* The sentence under the title of a page, centred like the title. */
+  .lead.page-lead {
+    margin: 0 auto clamp(40px, 6vw, 88px);
+    text-align: center;
+    text-wrap: balance;
+  }
+
   .h {
     font-style: italic;
     font-size: clamp(28px, 3.2vw, 42px);

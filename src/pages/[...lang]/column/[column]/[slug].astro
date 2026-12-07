@@ -65,7 +65,6 @@ const back = {
           {formatDate(publishDate, lang)}
         </time>
       </p>
-      <h1 data-reveal>{title}</h1>
       <div class="verses" data-reveal>
         <Content components={{ img: BodyImage }} />
       </div>
@@ -88,10 +87,7 @@ const back = {
             <span>{t("entry.minutes", calculateReadingTime(entry.body ?? "").minutes)}</span>
           )}
         </p>
-        <div>
-          <h1>{title}</h1>
-          <p class="lead">{description}</p>
-        </div>
+        <p class="lead">{description}</p>
       </header>
       <div class="entry-body">
         <div>
@@ -162,15 +158,6 @@ const back = {
       font-style: italic;
     }
 
-    .entry-head h1 {
-      font-size: clamp(32px, 4.2vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-      margin-bottom: 16px;
-      text-wrap: balance;
-      overflow-wrap: break-word;
-    }
-
     .contents {
       position: sticky;
       top: 20px;
@@ -219,12 +206,6 @@ const back = {
 
     .poem .entry-meta {
       justify-items: center;
-    }
-
-    .poem h1 {
-      font-style: italic;
-      font-size: clamp(36px, 5vw, 64px);
-      line-height: 1.05;
     }
 
     /* Line breaks and stanzas stay as written. */

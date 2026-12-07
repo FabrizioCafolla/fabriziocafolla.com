@@ -1,24 +1,21 @@
 ---
 import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro";
 import type { HTMLAttributes } from "astro/types";
-import { text } from "../utils/labels";
-import { href, langOf } from "../utils/urls";
 import IndexMenu, { type Section } from "./IndexMenu.astro";
 
 interface Props extends HTMLAttributes<"header"> {
+  /** The title of the page: its only h1. */
+  title: string;
   section?: Section;
   /** Language codes in which the page exists. */
   translations?: string[];
 }
 
-const { section, translations = [], class: className, ...rest } = Astro.props;
-const lang = langOf(Astro.currentLocale);
+const { title, section, translations = [], class: className, ...rest } = Astro.props;
 ---
 
 <header class:list={["site-header", className]} {...rest}>
-  <a class="name" href={href("/", lang)} aria-label={`Fabrizio Cafolla, ${text(lang)("home.nav")}`}>
-    Fabrizio Cafolla
-  </a>
+  <h1 class="page-title">{title}</h1>
   <LanguageSwitcher translations={translations} class="lang" />
   <IndexMenu section={section} />
 </header>
@@ -27,19 +24,22 @@ const lang = langOf(Astro.currentLocale);
   @layer site {
     .site-header {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      grid-template-areas: "lang name menu";
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas: "lang title menu";
       align-items: baseline;
       gap: 16px;
       margin-bottom: clamp(40px, 6vw, 88px);
     }
 
-    .site-header .name {
-      grid-area: name;
+    .site-header .page-title {
+      grid-area: title;
+      text-align: center;
       font-style: italic;
       font-size: clamp(24px, 2.6vw, 32px);
-      line-height: 1;
-      letter-spacing: var(--name-spacing);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     .site-header .lang {
@@ -49,6 +49,21 @@ const lang = langOf(Astro.currentLocale);
     .site-header .index-menu {
       grid-area: menu;
       justify-self: end;
+    }
+
+    .site-header .page-title,
+    .site-header .lang {
+      transition: opacity 0.3s ease;
+    }
+
+    .site-header:has(.index-menu.open, .index-menu :focus-visible) .covered {
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      .site-header:has(.index-menu:hover) .covered {
+        opacity: 0;
+      }
     }
 
     .language-switcher {
@@ -81,12 +96,8 @@ const lang = langOf(Astro.currentLocale);
       .site-header {
         grid-template-columns: auto minmax(0, 1fr);
         grid-template-areas:
-          "name name"
+          "title title"
           "lang menu";
-      }
-
-      .site-header .name {
-        justify-self: center;
       }
     }
   }

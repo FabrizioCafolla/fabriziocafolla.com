@@ -40,6 +40,9 @@ PNG icons of 16, 32, 48 and 96 px and the 180 px iOS icon.
 - Page sides `clamp(18px, 5vw, 72px)` (`--page-x`); column gap `clamp(18px, 4vw, 56px)` (`--gap`).
 - `.row`: one third for the heading, two thirds for the content; a line between rows, none above
   the first.
+- Every page but the home has its title, the only `h1`, in the middle of the header; the home's
+  is for screen readers.
+- The sentence under the title of Art and Tech is centred, its lines balanced, with no line below it.
 - One column up to 700px.
 - Photographs keep their shape; the mosaic has two, three or four columns by available width.
 
@@ -61,7 +64,7 @@ Focus: 1px `--accent` outline, 4px offset.
 - First visit of the session on the home: the name, 2.7s, then the page.
 - Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen.
 - Every block of a page carries `data-reveal`, from the header to the footer; not applied in print.
-- Menu items of inner pages slide in, 70ms apart.
+- The items of the header menu slide in, 70ms apart.
 - Mosaic: caption fades in and the photograph grows to 1.025 on hover. Captions always show on
   touch screens.
 - Page changes cross-fade where the browser supports view transitions.
@@ -69,17 +72,17 @@ Focus: 1px `--accent` outline, 4px offset.
 
 ## Components
 
-| Component       | What                                                        |
-| --------------- | ----------------------------------------------------------- |
-| `SiteHeader`    | language, name, menu                                        |
-| `IndexMenu`     | Art, Tech, Contact; inside a section it opens from its name |
-| `SiteFooter`    | footer and legal links                                      |
-| `SectionRow`    | heading and content on the `.row` grid                      |
-| `Photograph`    | a photograph with caption, linked to its large version      |
-| `PhotoMosaic`   | staggered columns of photographs                            |
-| `ProjectBlocks` | the blocks of a project: image, pair, text, side            |
-| `Caption`       | title, place, year                                          |
-| `ColumnList`    | dated list of writings                                      |
-| `ColumnFilters` | filter by kind or topic                                     |
-| `KindMark`      | the `.tag` mark                                             |
-| `BodyImage`     | an image of an article or page                              |
+| Component       | What                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `SiteHeader`    | language, page title, menu                                                                                             |
+| `IndexMenu`     | "Menu": Home, Art, Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
+| `SiteFooter`    | footer and legal links                                                                                                 |
+| `SectionRow`    | heading, if any, and content on the `.row` grid                                                                        |
+| `Photograph`    | a photograph with caption, linked to its large version                                                                 |
+| `PhotoMosaic`   | staggered columns of photographs                                                                                       |
+| `ProjectBlocks` | the blocks of a project: image, pair, text, side                                                                       |
+| `Caption`       | title, place, year                                                                                                     |
+| `ColumnList`    | dated list of writings                                                                                                 |
+| `ColumnFilters` | filter by kind or topic                                                                                                |
+| `KindMark`      | the `.tag` mark                                                                                                        |
+| `BodyImage`     | an image of an article or page                                                                                         |

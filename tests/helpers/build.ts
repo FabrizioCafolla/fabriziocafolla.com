@@ -11,8 +11,8 @@ const SLASHED = new RegExp(
 );
 
 /**
- * Checks every page of a build: language, translations, sitemap, social image and one address
- * per page.
+ * Checks every page of a build: language, one h1, translations, sitemap, social image and one
+ * address per page.
  * Returns the pages, the redirects and what is wrong with the pages.
  */
 export function checkBuild(dist: string) {
@@ -50,6 +50,7 @@ export function checkBuild(dist: string) {
     const italian = path === "/it" || path.startsWith("/it/");
     const lang = italian ? "it-IT" : "en-GB";
     check(html.includes(`<html lang="${lang}"`), path, `html lang is not ${lang}`);
+    check(all(html, /<h1[\s>]/g).length === 1, path, "not exactly one h1");
 
     const images = all(
       html,

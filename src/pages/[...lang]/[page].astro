@@ -32,7 +32,7 @@ const description = "description" in entry.data ? entry.data.description : undef
 ---
 
 <SiteLayout title={entry.data.title} description={description} translations={translations}>
-  <SectionRow title={entry.data.title} level="h1">
+  <SectionRow>
     <div class="prose" data-reveal>
       {date && <p class="role">{formatDate(date, lang)}</p>}
       <Content components={{ img: BodyImage }} />

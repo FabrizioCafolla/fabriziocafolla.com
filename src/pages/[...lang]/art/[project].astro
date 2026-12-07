@@ -36,7 +36,6 @@ const intro = pick(project.data.intro, lang);
   og={["projects", project.id]}
 >
   <header class="project-head" data-reveal>
-    <h1>{title}</h1>
     <div>
       {intro && <p class="lead">{intro}</p>}
       <p class="facts">
@@ -63,12 +62,8 @@ const intro = pick(project.data.intro, lang);
       margin-bottom: clamp(48px, 7vw, 96px);
     }
 
-    h1 {
-      font-style: italic;
-      font-size: clamp(44px, 6.5vw, 96px);
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      overflow-wrap: break-word;
+    .project-head > div {
+      grid-column: 2;
     }
 
     .facts {
@@ -88,6 +83,10 @@ const intro = pick(project.data.intro, lang);
     @media (max-width: 700px) {
       .project-head {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .project-head > div {
+        grid-column: auto;
       }
     }
   }

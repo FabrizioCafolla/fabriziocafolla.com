@@ -72,7 +72,9 @@ const {
     <slot name="head" />
   </Fragment>
   <Fragment slot="navbar">
-    {header && <SiteHeader section={section} translations={translations} data-reveal />}
+    {header && (
+      <SiteHeader title={title} section={section} translations={translations} data-reveal />
+    )}
   </Fragment>
   <slot />
 </BaseLayout>

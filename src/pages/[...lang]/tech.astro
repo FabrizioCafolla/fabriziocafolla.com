@@ -31,13 +31,11 @@ const groups = [
 ---
 
 <SiteLayout title={t("tech.title")} section="tech">
-  <SectionRow title={t("tech.title")} level="h1">
-    {texts[lang].tech && (
-      <p class="lead" data-reveal>
-        {texts[lang].tech}
-      </p>
-    )}
-  </SectionRow>
+  {texts[lang].tech && (
+    <p class="lead page-lead" data-reveal>
+      {texts[lang].tech}
+    </p>
+  )}
 
   {groups.map(([group, title]) => (
     <SectionRow title={title}>

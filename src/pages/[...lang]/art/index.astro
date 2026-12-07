@@ -27,13 +27,11 @@ const groups = projects.map((item) => {
 
 <SiteLayout title={t("art.title")} section="art">
   <PhotoCredits photos={groups.flatMap((group) => group.photos)} />
-  <SectionRow title={t("art.title")} level="h1">
-    {texts[lang].art && (
-      <p class="lead" data-reveal>
-        {texts[lang].art}
-      </p>
-    )}
-  </SectionRow>
+  {texts[lang].art && (
+    <p class="lead page-lead" data-reveal>
+      {texts[lang].art}
+    </p>
+  )}
 
   <section class="row block gallery">
     <div class="gallery-head" data-reveal>

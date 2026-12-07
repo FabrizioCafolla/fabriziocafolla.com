@@ -6,7 +6,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 {/* One page for both languages: the static host serves it for every unknown address. */}
 <SiteLayout title="404" translations={[]}>
   <div class="not-found" data-reveal>
-    <h1>404</h1>
     <p>{labels.en["notFound.message"]}</p>
     <p lang="it">{labels.it["notFound.message"]}</p>
     <p class="lk">
@@ -23,14 +22,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
       text-align: center;
       gap: 12px;
       padding-block: clamp(32px, 8vw, 96px);
-    }
-
-    h1 {
-      font-style: italic;
-      font-size: clamp(64px, 12vw, 160px);
-      line-height: 1;
-      color: var(--accent);
-      margin-bottom: 0.25em;
     }
 
     p {
