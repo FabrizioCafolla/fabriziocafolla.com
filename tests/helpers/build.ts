@@ -4,9 +4,15 @@ import { join } from "node:path";
 const SITE = "https://fabriziocafolla.com";
 const all = (text: string, pattern: RegExp) => [...text.matchAll(pattern)];
 const pathOf = (url: string) => url.replace(SITE, "") || "/";
+// A site URL ending in "/" (the home aside) in a link, a meta tag, a redirect or the sitemap.
+const SLASHED = new RegExp(
+  `(?:href="|content="(?:0;url=)?|<loc>)((?:${SITE})?/(?!/)[^"<?#]*/)(?=["<?#])`,
+  "g"
+);
 
 /**
- * Checks every page of a build: language, translations, sitemap and social image.
+ * Checks every page of a build: language, translations, sitemap, social image and one address
+ * per page.
  * Returns the pages, the redirects and what is wrong with the pages.
  */
 export function checkBuild(dist: string) {
@@ -80,6 +86,10 @@ export function checkBuild(dist: string) {
   });
   const expected = [...pages.keys()].filter((path) => path !== "/404").sort();
   check(String(listed.sort()) === String(expected), "sitemap", `lists ${listed.join(" ")}`);
+
+  for (const [path, text] of [...built, ["sitemap", sitemap]]) {
+    for (const [, url] of all(text, SLASHED)) check(false, path, `trailing slash: ${url}`);
+  }
 
   return { pages, redirects, problems };
 }
