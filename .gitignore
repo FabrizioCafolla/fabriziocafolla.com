@@ -73,3 +73,7 @@ pnpm-debug.log*
 .claude/skills/wikictl-mcp/
 .claude/settings.local.json
 # [END] Harness AI
+
+# test output
+test-results/
+playwright-report/

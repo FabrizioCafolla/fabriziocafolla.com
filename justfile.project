@@ -60,3 +60,25 @@ build:
     just yarn install
     just yarn build
 # [walle:END]
+
+# Lint, formatting and unit tests (no network)
+[group('quality')]
+check-offline:
+    yarn lint
+    yarn format
+    yarn test:unit
+
+# Dependency audit
+[group('quality')]
+audit:
+    yarn npm audit --all --recursive --severity high
+
+# check-offline, then the audit
+[group('quality')]
+check: check-offline audit
+
+# Build, then run the browser tests against the build
+[group('quality')]
+test-e2e *args:
+    just build
+    E2E_PREVIEW=1 E2E_PORT="${E2E_PORT:-4390}" yarn test:e2e {{args}}
