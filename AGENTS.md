@@ -142,17 +142,9 @@ Do not edit files inside `@walle/` directories, and do not edit the content betw
 
 ## harness-ai
 
-[harness-ai](https://github.com/FabrizioCafolla/harness-ai) is a devcontainer feature that assembles AI skills, agents, and hooks into the workspace at container startup. It reads content from one or two repositories, injects per-tool frontmatter, and writes output to tool-specific paths.
+[harness-ai](https://github.com/FabrizioCafolla/harness-ai) is a devcontainer feature that assembles AI skills, agents, and hooks into the workspace at container startup. It merges content from the bundled defaults, any number of named content repos, and a workspace-local source, injects per-tool frontmatter, and writes output to tool-specific paths.
 
 **Generated files must never be edited directly.** On the next scaffold run (`harnessai sync` on container start, or `harnessai install`) they are fully regenerated — any manual change is lost. To change a skill or agent: edit the source in the content repo, not the output. Hooks are also harness-managed: customize them via the content repo override.
-
-### Token-saving harness
-
-harness-ai can provision three token-saving layers, each acting at a different point:
-
-- **RTK** (`install.rtk`, default on) — a `PreToolUse` hook that transparently rewrites Bash commands (`git status` → `rtk git status`) to compress *tool output* before it enters context. Automatic, no action needed.
-- **Caveman** (`caveman` skill, default-on behavior via `behavior.caveman`) — compresses *Claude's own output* into terse responses. When `behavior.caveman: true` and the skill is installed, harness-ai injects a default-mode instruction into AGENTS.md so caveman applies from the first message of every session — no `/caveman` invocation needed. Stop with "stop caveman"; disable the default entirely with `behavior.caveman: false`.
-- **Headroom** (`install.headroom`, installed by default) — compresses the *request payload* at the API boundary. Installed but **not a hook and not auto-active**: it is the possible solution for very large contexts / RAG that RTK does not cover. Activate per-session with `headroom wrap <cli>` (e.g. `headroom wrap claude`, `headroom wrap opencode`; it starts a proxy and routes the session through it). While active it overlaps RTK on the input side — prefer one or the other rather than stacking both.
 
 ### Memory layer (wikictl)
 
@@ -160,7 +152,7 @@ harness-ai can provision three token-saving layers, each acting at a different p
 
 ### Setup
 
-Structured config — `tools`, install toggles, the content repo — lives in the workspace's `.harness-ai/config.yaml`, the single source of truth. The devcontainer feature ships with no options at all.
+Structured config — `tools`, install toggles, content repos — lives in the workspace's `.harness-ai/config.yaml`, the single source of truth. The devcontainer feature ships with no options at all.
 
 **Devcontainer** (`devcontainer.json`):
 
@@ -180,10 +172,13 @@ install:
   openspec: true
 behavior:
   caveman: true
-contentRepo:
-  url: https://github.com/your-org/your-private-skills-repo
-  ref: main
+contentRepos:
+  - name: your-private-skills-repo
+    url: https://github.com/your-org/your-private-skills-repo
+    ref: main
 ```
+
+The old singular `contentRepo: {url, ref}` still works (sugar for a one-entry `contentRepos` list, name derived from the URL) with a deprecation warning — see [Content repos](https://github.com/FabrizioCafolla/harness-ai#content-repos).
 
 **CLI** (`cli.sh`) — for use outside a devcontainer:
 
@@ -194,69 +189,15 @@ GITHUB_TOKEN=$(gh auth token) bash cli.sh install \
   --content-repo https://github.com/your-org/your-private-skills-repo
 ```
 
-### Assembly model
-
-At runtime `harness.py` merges two sources — private repo wins on key conflicts:
-
-1. **harness-ai** (public) — bundled `content/skills/`, `content/agents/`, `config/`
-2. **Content repo** (private, optional) — skills, agents, and optional hooks/mcp overrides
-
-**Two deployment modes:**
-
-- **copy-once** — file created on first run, skipped if it already exists (preserves user edits): `settings.json`, `settings.local.json`, `opencode.json`, `.mcp.json`
-- **always-managed** — file overwritten on every scaffold run: skills, agents, `AGENTS.md`, `.gitignore`, hooks (`config/claude/hooks.json` → `.claude/settings.json["hooks"]`, `config/opencode/rtk-plugin.ts` → `.opencode/plugins/rtk.ts`)
-
-### What gets deployed
-
-| Output path                      | Source                          | Mode           |
-| -------------------------------- | -------------------------------- | -------------- |
-| `.mcp.json`                      | `config/mcp.json`               | copy-once      |
-| `.claude/settings.json["hooks"]` | `config/claude/hooks.json`      | always-managed |
-| `.claude/settings.json`          | `config/claude/settings.json`   | copy-once      |
-| `.opencode/plugins/rtk.ts`       | `config/opencode/rtk-plugin.ts` | always-managed |
-| `opencode.json`                  | `config/opencode.json`          | copy-once      |
-
-### Private content repositories
-
-| Repository                                                                    | Purpose                                                                                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| [scaffold-ai-private](https://github.com/FabrizioCafolla/scaffold-ai-private) | Personal `advisor-*` skills and agents for Fabrizio Cafolla — voice, decision patterns, communication style |
-
-The private repo can also override config templates by placing files at:
-
-| Private repo path    | Overrides                       |
-| --------------------- | -------------------------------- |
-| `mcp.json`           | `config/mcp.json`               |
-| `hooks/claude.json`  | `config/claude/hooks.json`      |
-| `hooks/opencode.ts`  | `config/opencode/rtk-plugin.ts` |
-
-### Skill taxonomy
-
-Skills are organized by category and subcategory. Every entry in `metadata.yml` carries `category` and `subcategory` fields.
-
-| Category        | Subcategory                    | Typical prefix                   |
-| --------------- | ------------------------------ | -------------------------------- |
-| `engineering`   | `architecture-and-platform`    | `developer-*`, `advisor-*`       |
-| `engineering`   | `build-and-quality`            | `developer-*`                    |
-| `engineering`   | `technical-documentation`      | `advisor-*`                      |
-| `engineering`   | `operations-and-reliability`   | `advisor-*`                      |
-| `communication` | `professional-communication`   | `advisor-*`                      |
-| `communication` | `editorial-and-content`        | `advisor-*`                      |
-| `communication` | `presence-and-ux-writing`      | `advisor-*`                      |
-| `reasoning`     | `ideation-and-problem-framing` | `advisor-*`                      |
-| `reasoning`     | `research-and-study`           | `advisor-*`                      |
-| `reasoning`     | `teaching-and-speaking`        | `advisor-*`                      |
-| `delivery`      | `review-and-improvement`       | `advisor-*`                      |
-| `meta`          | `skills-and-agents`            | `skill-creator`, `agent-creator` |
-
 ### Installed skills
 
 - `agent-creator`
-- `skill-creator`
+- `caveman`
 - `developer-diagnosing-bugs`
 - `developer-docker`
 - `developer-framework-astro`
 - `developer-github-actions`
+- `developer-github-cli`
 - `developer-go`
 - `developer-javascript`
 - `developer-kubernetes`
@@ -266,13 +207,13 @@ Skills are organized by category and subcategory. Every entry in `metadata.yml` 
 - `developer-tdd`
 - `developer-terraform`
 - `developer-typescript`
-- `caveman`
-- `developer-github-cli`
+- `generate-image`
+- `skill-creator`
 - `wikictl`
-- `wikictl-read`
 - `wikictl-create`
 - `wikictl-edit`
 - `wikictl-mcp`
+- `wikictl-read`
 
 ### Installed agents
 
