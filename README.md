@@ -6,54 +6,170 @@ and Italian. Static [Astro](https://astro.build) site on the
 
 Live: [fabriziocafolla.com](https://fabriziocafolla.com/)
 
-## Development
+## Run it
+
+Node 24 and `just`.
 
 ```bash
 just walle-setup   # dependencies and git hooks
 just dev           # http://localhost:4321
-just check         # lint, format, tests and dependency audit
-just test-e2e      # build, then the browser tests
-just test-analytics # cookie check with the analytics service reachable (network)
 ```
 
-## Content
+## Add content
 
-Everything on the site is a file under `src/content/`.
+Everything on the site is a file under `src/content/`. The recipes create the files; fill in the
+text, then publish.
 
-| Folder           | What                                                              |
-| ---------------- | ----------------------------------------------------------------- |
-| `photos/`        | one YAML per photograph; the image is in `src/assets/photos/`     |
-| `projects/`      | photo projects, built from `image`, `pair`, `text`, `side` blocks |
-| `column/<lang>/` | tech articles, stories and poems                                  |
-| `pages/<lang>/`  | standalone pages                                                  |
-| `legal/<lang>/`  | legal documents                                                   |
-| `talks/`         | talks and podcasts                                                |
-| `tech-projects/` | community and open source projects                                |
+New entries are drafts (`draft: true`). Drafts are built nowhere, `just dev` included: set
+`draft: false` to see and publish an entry. Merging into `main` deploys the site.
 
-Create entries with the recipes (`just --list`, group `content`):
+Slugs are lowercase words separated by `-`. Check the files with `just content-check`.
+
+### Tech article
 
 ```bash
-just new-photo ~/dune.jpg "Marocco" 2024 "Dune"   # title and project are optional
-just new-project walks                            # a project with one image block
-just add-block walks pair teide teide-night       # image | pair | text | side
-just new-article my-article                       # also new-story, new-poem; --date YYYY-MM-DD
-just new-page now
-just translate column/my-article                  # also pages/<slug>, projects/<slug>
-just new-component PhotoStrip
-just content-check
+just new-article my-article              # --date YYYY-MM-DD; default today
 ```
 
-New entries are drafts: set `draft: false` (or remove the line) to publish them. A photograph with
-no `project` belongs to "Life".
+Creates `src/content/column/en/my-article.mdx`.
 
-### Translations
+| Field            | Value                                       |
+| ---------------- | ------------------------------------------- |
+| `title`          | title                                       |
+| `description`    | one or two sentences, shown under the title |
+| `column`, `kind` | `tech`, `article`: leave as created         |
+| `publishDate`    | `YYYY-MM-DD`; lists are newest first        |
+| `topics`         | optional list, e.g. `[AWS, Terraform]`      |
+| `author`         | optional; default Fabrizio Cafolla          |
+| `image`          | optional cover, see [Images](#images)       |
 
-English is served without a prefix, Italian under `/it/` with the same paths. An Italian page
-exists only when its translation does: `column/it/<slug>.mdx` for an entry, an `it` value next to
-every `en` text for a project. Interface strings are in `src/configs/labels.json`.
+Shown at `/column/tech/my-article`, listed in `/column/tech` and on `/tech`.
 
-## Layout
+### Story or poem
 
-`src/@walle/` is managed by `just walle-update`: do not edit it. Site code lives in
-`src/pages/`, `src/layouts/`, `src/components/`, `src/utils/`, `src/configs/` and
-`src/styles/global.css`.
+```bash
+just new-story my-story
+just new-poem my-poem
+```
+
+Creates `src/content/column/en/<slug>.mdx` with `column: art` and `kind: story` or `poem`. Same
+fields as an article. A slug is unique across both columns. A poem keeps its line breaks and
+stanzas as written.
+
+Shown at `/column/art/<slug>`, listed in `/column/art` and on `/art`. The art column and its links
+exist only when at least one story or poem is published.
+
+### Body
+
+Articles, stories, poems and pages are MDX:
+
+- Markdown: headings, lists, links, `>` quotes, tables, fenced code with a language.
+- HTML and MDX: for example `<details>`.
+- Images: see below.
+
+In an article, `##` and `###` headings make the contents list.
+
+### Images
+
+```bash
+just new-image my-article ~/Pictures/diagram.png   # an existing article or page
+```
+
+Saves a copy in `src/assets/posts/my-article/`, at most 3000 px a side and without metadata, and
+prints the line to paste:
+
+```md
+![describe it](../../../assets/posts/my-article/diagram.png)
+```
+
+The cover is the same path in the frontmatter: `image: ../../../assets/posts/my-article/cover.jpg`.
+It shows above the text of an article, unless the body already contains it.
+
+JPEG, PNG and WebP. The build makes the sizes and formats; do not put images in `public/` or link
+them from another site.
+
+### Photo project
+
+```bash
+just new-photo ~/Pictures/ridge.jpg "Tenerife" 2024
+just new-project walks ridge             # the photograph is its cover and first block
+just add-block walks pair ridge dune     # image, pair (2 photos), text (none), side (1)
+```
+
+Creates `src/content/projects/walks.yaml`.
+
+| Field    | Value                                         |
+| -------- | --------------------------------------------- |
+| `title`  | `en`, optional `it`                           |
+| `intro`  | optional, `en` and `it`                       |
+| `cover`  | a photograph: its file name without extension |
+| `blocks` | the page, in order                            |
+| `order`  | optional number; lower comes first            |
+
+Block options: `image` takes `size` (`s`, `m`, `l`, `full`) and `align` (`left`, `center`,
+`right`); `side` takes `text` and `side` (`left`, `right`); `text` blocks have a `text` with `en`
+and `it`.
+
+Shown at `/art/walks` and on `/art`. A published project can only use published photographs,
+otherwise the build stops.
+
+### Photographs, in a project or in Life
+
+```bash
+just new-photo ~/Pictures/dune.jpg "Marocco" 2024 "Dune" walks   # in the project "walks"
+just new-photo ~/Pictures/street.jpg "Milano" 2025               # no title, in Life
+just add-block life image street                                  # show it on the Life page
+```
+
+Arguments: file, place, year, then optionally title and project. Creates
+`src/content/photos/<file name>.yaml` and the image in `src/assets/photos/`, at most 3000 px a side
+and without metadata (camera, GPS position). Fields: `image`, `title`, `place`, `year`, `project`,
+`order`.
+
+A photograph without `project` belongs to Life. It appears with its project on `/art`; it appears
+on the project page only where a block uses it.
+
+### Italian
+
+```bash
+just translate column/my-article   # also pages/<slug>
+just translate projects/walks
+```
+
+For an entry or a page this creates the `it/` file, a copy of the English one, as a draft:
+translate it and set `draft: false`. For a project it adds commented `# it:` lines: translate and
+uncomment them all.
+
+English is served without a prefix, Italian under `/it` with the same paths. An Italian page exists
+only when its translation is complete. Italian lists show untranslated entries in English, marked.
+
+### Other
+
+```bash
+just new-page now              # src/content/pages/en/now.mdx, served at /now, linked from nowhere
+just new-component PhotoStrip  # component and its test in src/components/
+```
+
+Without a recipe: talks and podcasts (`src/content/talks/`), community and open source projects
+(`src/content/tech-projects/`), legal documents (`src/content/legal/<lang>/`). Copy an existing
+file; the schemas are in `src/utils/content-schemas.ts`. Interface strings are in
+`src/configs/labels.json`.
+
+## Checks
+
+```bash
+just check-offline   # lint, format, unit tests (also the pre-push hook)
+just check           # check-offline, slow tests (they build the site), dependency audit
+just test-e2e        # build, then browser and build tests
+just test-analytics  # no cookie with the analytics service reachable (network)
+```
+
+`just --list` shows every recipe.
+
+## Documentation
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): structure, content model, build, delivery, tests
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): type, colour, grid, motion, components
+- [CONTRIBUTING.md](CONTRIBUTING.md): branches, commits, checks
+- [SECURITY.md](SECURITY.md): secrets and reporting
+- [CHANGELOG.md](CHANGELOG.md): changes

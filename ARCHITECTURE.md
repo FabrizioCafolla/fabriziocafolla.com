@@ -1,0 +1,96 @@
+# Architecture
+
+A static Astro site: files in the repository become HTML at build time. No server, no database, no
+cookies. Walle provides the base layout, head and SEO tags, sitemap, language routing and the
+generated social images.
+
+## Folders
+
+| Path                    | Contents                                                      |
+| ----------------------- | ------------------------------------------------------------- |
+| `src/@walle/`           | Walle design system; managed by `just walle-update`, no edits |
+| `src/pages/`            | routes                                                        |
+| `src/layouts/`          | `SiteLayout.astro`                                            |
+| `src/components/`       | site components                                               |
+| `src/content/`          | content, one file per entry                                   |
+| `src/content.config.ts` | collections                                                   |
+| `src/utils/`            | schemas, lists, URLs, labels, social image template           |
+| `src/configs/`          | site, theme, navigation, interface strings                    |
+| `src/styles/global.css` | site styles                                                   |
+| `src/assets/`           | images the build processes, fonts for social images           |
+| `public/`               | served as is: favicon, fonts, slides                          |
+| `scripts/content/`      | the content recipes and their templates                       |
+| `tests/`                | `unit/`, `slow/`, `e2e/`                                      |
+
+`customer.generated.json` holds the site identity; it is generated, do not edit it.
+
+## Content model
+
+| Collection     | Files                  | Page                         |
+| -------------- | ---------------------- | ---------------------------- |
+| `photos`       | `photos/*.yaml`        | shown in projects            |
+| `projects`     | `projects/*.yaml`      | `/art/<id>`                  |
+| `column`       | `column/<lang>/*.mdx`  | `/column/<tech or art>/<id>` |
+| `pages`        | `pages/<lang>/*.mdx`   | `/<id>`                      |
+| `legal`        | `legal/<lang>/*.md`    | `/<id>`                      |
+| `talks`        | `talks/*.yaml`         | listed on `/tech`            |
+| `techProjects` | `tech-projects/*.yaml` | listed on `/tech`            |
+
+- Schemas: `src/utils/content-schemas.ts`. Unknown fields fail the build.
+- Drafts are dropped in `src/utils/collections.ts`, so no page, list or sitemap shows them.
+- A reference to a missing or draft photograph or project stops the build.
+- Photographs without a project belong to the project `life`.
+- `src/content/guides/` is kept but not loaded.
+- `CONTENT_DIR` and `CONTENT_ROOT` point the build and the recipes at another folder (tests).
+
+## Languages and addresses
+
+- English has no prefix; Italian is under `/it`, with the same paths.
+- An Italian page, its `hreflang` and the language selector exist only when the translation does.
+- One address per page, without a trailing slash (`trailingSlash: "never"`), `/it` included. The
+  home is `/`.
+- Old addresses are static redirect pages, declared in `astro.redirects` of
+  `src/configs/app.json` and kept out of the sitemap. `tests/fixtures/old-urls.txt` lists the
+  addresses that must keep working.
+
+## Build and images
+
+`just build` writes `dist/`. Pages are `<path>/index.html`; the 404 is one bilingual `404.html`.
+Social images are PNG files generated under `/og/`.
+
+Images:
+
+- Sources are in `src/assets/photos/` and `src/assets/posts/<slug>/`, at most 3000 px a side and
+  without GPS data (`scripts/content/images.mjs`).
+- `Photograph.astro` (photographs) and `BodyImage.astro` (covers and body images) emit AVIF and
+  WebP with a fallback, several widths, `width` and `height`.
+- Images load lazily, except the main one of a page: the portrait, an article cover, the first
+  photograph of a project.
+- A body image given as a URL or a `public/` path stops the build.
+- No published image file is larger than 500 KB (build test).
+
+## Delivery
+
+`.github/workflows/deploy.yml` builds on every push to `main` and syncs `dist/` to a private S3
+bucket, with GitHub OIDC credentials. CloudFront serves it, behind Cloudflare.
+
+| Path        | `Cache-Control`             |
+| ----------- | --------------------------- |
+| `/_astro/*` | one year, immutable         |
+| `/assets/*` | 12 hours                    |
+| the rest    | revalidate on every request |
+
+A CloudFront function serves `<path>/index.html` for `<path>`, answers `<path>/` with a 301 to
+`<path>`, and rejects other host names. Missing files get `404.html`. The infrastructure is not in
+this repository.
+
+## Tests
+
+| Where        | Run by           | Covers                                                                                                              |
+| ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit` | `yarn test:unit` | schemas, lists, labels, theme, legal, recipes, source images                                                        |
+| `tests/slow` | `yarn test:slow` | builds with test entries made by the recipes                                                                        |
+| `tests/e2e`  | `just test-e2e`  | the build (addresses, languages, sitemap, images) and pages in a browser: accessibility, layout, motion, no cookies |
+
+Component tests sit next to their component. The pre-commit hook runs lint, format and unit tests;
+the pre-push hook runs `just check-offline`. CI runs lint.

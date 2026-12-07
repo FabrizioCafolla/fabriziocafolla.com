@@ -1,0 +1,77 @@
+# Design system
+
+Values live in `src/configs/theme.json` and `src/styles/global.css` (layer `site`).
+
+## Type
+
+- Michelangelus for everything: regular, italic, bold; fallback Georgia, serif. Files in
+  `public/assets/fonts/`.
+- IBM Plex Mono for code only.
+- Body 18px/1.55. Article text `clamp(17px, 1.5vw, 19px)`/1.65, at most 68ch.
+- Headings weight 400. Section headings italic, `clamp(28px, 3.2vw, 42px)`.
+- Labels and action links: 13px uppercase, letter spacing 0.07em.
+
+## Colour
+
+One theme, white. `tests/unit/theme.test.ts` rejects any other colour.
+
+| Variable        | Value     | Role                               | Contrast on white |
+| --------------- | --------- | ---------------------------------- | ----------------- |
+| `--ground`      | `#ffffff` | background                         |                   |
+| `--ink`         | `#09100f` | text, headings                     | 19.2:1            |
+| `--service`     | `#4a4a4a` | secondary text                     | 8.9:1             |
+| `--accent-text` | `#287062` | accent text: hover, current, marks | 5.9:1             |
+| `--mute`        | `#6b6b6b` | dates, captions                    | 5.3:1             |
+| `--soft`        | `#767676` | unselected choices                 | 4.5:1             |
+| `--accent`      | `#2e8b7a` | rules, borders, focus; never text  | 4.1:1             |
+| `--underline`   | `#cfcfcf` | link underlines                    | decorative        |
+| `--line`        | `#e8e8e8` | separators                         | decorative        |
+| `--code-ground` | `#f3f3f3` | code background                    |                   |
+
+Code is monochrome. No corner radius, no shadow.
+
+## Grid and spacing
+
+- Page sides `clamp(18px, 5vw, 72px)` (`--page-x`); column gap `clamp(18px, 4vw, 56px)` (`--gap`).
+- `.row`: one third for the heading, two thirds for the content, separated by a line.
+- One column up to 700px.
+- Photographs keep their shape; the mosaic has two, three or four columns by available width.
+
+## Links and marks
+
+| Class      | Use                        | Look                                                           |
+| ---------- | -------------------------- | -------------------------------------------------------------- |
+| `a`        | any link                   | text colour; accent on hover                                   |
+| `.prose a` | link in text               | underline `--underline`, accent on hover                       |
+| `.lk`      | action links               | uppercase, underlined; hover and focus: accent, italic         |
+| `.sel`     | language, views, filters   | grey uppercase, 44px target; current: accent italic, underline |
+| `.tag`     | kind of writing, "English" | uppercase in an accent border                                  |
+
+Focus: 1px `--accent` outline, 4px offset.
+
+## Motion
+
+- First visit of the session on the home: the name, 2.7s, then the page.
+- Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen.
+- Menu items of inner pages slide in, 70ms apart.
+- Mosaic: caption fades in and the photograph grows to 1.025 on hover. Captions always show on
+  touch screens.
+- Page changes cross-fade where the browser supports view transitions.
+- With reduced motion there is no animation. Without JavaScript everything is visible.
+
+## Components
+
+| Component       | What                                                        |
+| --------------- | ----------------------------------------------------------- |
+| `SiteHeader`    | language, name, menu                                        |
+| `IndexMenu`     | Art, Tech, Contact; inside a section it opens from its name |
+| `SiteFooter`    | footer and legal links                                      |
+| `SectionRow`    | heading and content on the `.row` grid                      |
+| `Photograph`    | a photograph with caption, linked to its large version      |
+| `PhotoMosaic`   | staggered columns of photographs                            |
+| `ProjectBlocks` | the blocks of a project: image, pair, text, side            |
+| `Caption`       | title, place, year                                          |
+| `ColumnList`    | dated list of writings                                      |
+| `ColumnFilters` | filter by kind or topic                                     |
+| `KindMark`      | the `.tag` mark                                             |
+| `BodyImage`     | an image of an article or page                              |

@@ -19,3 +19,6 @@ AGENTS.md
 .harness-walle
 .harness-coding
 .claude/skills/@walle
+
+# agent skills are kept as their author wrote them
+.harness-ai

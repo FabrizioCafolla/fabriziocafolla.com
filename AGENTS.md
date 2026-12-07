@@ -3,13 +3,17 @@
 ## Project-specific context
 
 Fabrizio Cafolla personal website: photographs, photo projects, writing and tech work, in English
-(no prefix) and Italian (`/it/`, same paths). Read `README.md` first.
+(no prefix) and Italian (`/it`, same paths). Read `README.md` (content and recipes) and
+`ARCHITECTURE.md` first; `DESIGN_SYSTEM.md` before touching styles.
 
 - Content is data under `src/content/`; create it with the `just` recipes of group `content`, never
-  by copying files. New entries are drafts.
+  by copying files where a recipe exists. New entries are drafts.
+- Images enter through `just new-photo` and `just new-image`; never put content images in `public/`.
 - Never invent page copy: the texts are written by the owner.
 - Every text on screen comes from content or from `src/configs/`, never from a component.
+- Addresses have no trailing slash. A changed address needs a redirect.
 - The travel guides in `src/content/guides/` are kept but not built.
+- Every change gets a line in `CHANGELOG.md`.
 
 ---
 

@@ -1,0 +1,28 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change gets a line.
+
+## Unreleased
+
+### Added
+
+- Italian version of the site under `/it`, with the same paths as English. Articles are in English
+  until translated.
+- Art: photographs and photo projects (`/art`, `/art/life`).
+- Writing columns: `/column/tech`, and `/column/art` for stories and poems once published.
+- `/tech`: projects, talks and slides. `/contact`.
+- Cookie policy; privacy policy and terms in both languages.
+
+### Changed
+
+- New visual identity.
+- Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
+- Addresses have no trailing slash.
+- Images are served as AVIF or WebP in several sizes. Their addresses changed: the old
+  `/assets/img/posts/...` files are gone.
+
+### Removed
+
+- `/blog`, `/blog/tech`, `/blog/on-the-road` and the travel guides: they redirect to
+  `/column/tech`.
+- `/photography`: redirects to `/art`.
