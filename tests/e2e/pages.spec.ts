@@ -227,7 +227,8 @@ test("art: two to four columns, no photograph cropped", async ({ page }) => {
 test("article: contents beside the text, cover and reading time", async ({ page }) => {
   await page.goto("/column/tech/terraform-a-deep-dive");
   await expect(page.locator(".contents a").first()).toBeVisible();
-  await expect(page.locator(".entry-cover")).toHaveCount(1);
+  // This body opens with its cover: it shows once, not repeated in the header.
+  await expect(page.locator('main img[src*="preview"]')).toHaveCount(1);
   await expect(page.locator(".entry-meta")).toContainText(/\d+ min/);
 });
 

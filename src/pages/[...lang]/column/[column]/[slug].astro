@@ -103,7 +103,10 @@ const back = {
         </div>
         <div>
           <article class="prose">
-            {kind === "article" && image && <img class="entry-cover" src={image} alt="" />}
+            {/* Many bodies already open with their cover: it is not shown twice. */}
+            {kind === "article" && image && !entry.body?.includes(image) && (
+              <img class="entry-cover" src={image} alt="" />
+            )}
             <Content />
           </article>
           <p class="lk entry-back">

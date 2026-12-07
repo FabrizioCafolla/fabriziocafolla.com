@@ -47,7 +47,7 @@ const groups = [
           .map(({ data }) => (
             <li data-reveal>
               <h3>
-                {data.name}
+                {data.name}{" "}
                 <span class="role">{data.role ? t(roles[data.role]) : data.language}</span>
               </h3>
               <p>{pick(data.description, lang)}</p>
