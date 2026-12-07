@@ -1,53 +1,40 @@
 ---
-/**
- * Branded 404. Served by CloudFront via the shared cloudfront module's custom_error_response
- * (403/404 to /404.html with a 404 status). See the site's Terraform stack. Builds to dist/404.html.
- * With enable_domain_allowlist on for this site, a blocked Host also returns 403 and therefore
- * renders this page, which is fine for a static site.
- * noindex so search engines don't index the error page, follow so link equity still flows.
- */
-import { BaseLayout } from "@walle/layouts";
-import { SectionHeaderStandard } from "@walle/components";
-
-const sections = [
-  { name: "Home", url: "/" },
-  { name: "Blog", url: "/blog" },
-  { name: "Photography", url: "/photography" },
-];
+import labels from "../configs/labels.json";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<BaseLayout
-  headerTitle="Page not found"
-  headerDescription="The page you are looking for does not exist or has moved. Head back to the homepage or browse the blog."
-  headerRobots="noindex, follow"
->
-  <SectionHeaderStandard
-    title="Page not found"
-    subtitle="The page you were looking for does not exist or has moved."
-  />
-
-  <section class="container page-text not-found">
-    <p>Try one of these instead:</p>
-    <ul class="not-found-links">
-      {sections.map((s) => (
-        <li>
-          <a href={s.url}>{s.name}</a>
-        </li>
-      ))}
-    </ul>
-  </section>
-</BaseLayout>
+{/* One page for both languages: the static host serves it for every unknown address. */}
+<SiteLayout title="404" translations={[]}>
+  <div class="not-found">
+    <h1>404</h1>
+    <p>{labels.en["notFound.message"]}</p>
+    <p lang="it">{labels.it["notFound.message"]}</p>
+    <p class="lk">
+      <a href="/">{labels.en["home.nav"]}</a>
+    </p>
+  </div>
+</SiteLayout>
 
 <style>
-  .not-found {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .not-found-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    list-style: none;
-    padding: 0;
+  @layer site {
+    .not-found {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 12px;
+      padding-block: clamp(32px, 8vw, 96px);
+    }
+
+    h1 {
+      font-style: italic;
+      font-size: clamp(64px, 12vw, 160px);
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0;
+      color: var(--mute);
+    }
   }
 </style>

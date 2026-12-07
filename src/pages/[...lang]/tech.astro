@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import ColumnList from "../../components/ColumnList.astro";
+import KindMark from "../../components/KindMark.astro";
+import SectionRow from "../../components/SectionRow.astro";
+import texts from "../../configs/texts.json";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getColumnEntries } from "../../utils/collections";
+import { listEntries } from "../../utils/content";
+import { type LabelKey, text } from "../../utils/labels";
+import { formatDate, href, langOf, langParams, pick } from "../../utils/urls";
+
+export const getStaticPaths = langParams;
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const projects = (await getCollection("techProjects")).sort((a, b) => a.data.order - b.data.order);
+const talks = (await getCollection("talks")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const articles = listEntries(await getColumnEntries(), "tech", lang).slice(0, 6);
+const roles = { founder: "tech.founder", "community-manager": "tech.communityManager" } as const;
+const links = (values: Record<string, string | undefined>) =>
+  Object.entries(values)
+    .filter((entry): entry is [string, string] => Boolean(entry[1]))
+    .map(([key, url]) => ({ url, label: t(`tech.${key}` as LabelKey) }));
+const groups = [
+  ["community", t("tech.community")],
+  ["open-source", t("tech.openSource")],
+] as const;
+---
+
+<SiteLayout title={t("tech.title")} section="tech">
+  <SectionRow title={t("tech.title")} level="h1">
+    {texts[lang].tech && (
+      <p class="lead" data-reveal>
+        {texts[lang].tech}
+      </p>
+    )}
+  </SectionRow>
+
+  {groups.map(([group, title]) => (
+    <SectionRow title={title}>
+      <ul class="items">
+        {projects
+          .filter((project) => project.data.group === group)
+          .map(({ data }) => (
+            <li data-reveal>
+              <h3>
+                {data.name}
+                <span class="role">{data.role ? t(roles[data.role]) : data.language}</span>
+              </h3>
+              <p>{pick(data.description, lang)}</p>
+              <div class="lk">
+                {links(data.links).map(({ url, label }) => (
+                  <a href={url} rel="noopener" target="_blank">
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+      </ul>
+    </SectionRow>
+  ))}
+
+  <SectionRow title={t("tech.talks")}>
+    <ul class="items">
+      {talks.map(({ data }) => (
+        <li class="dated" data-reveal>
+          <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          <div>
+            <h3>
+              {data.title}
+              <KindMark label={t(`mark.${data.type}`)} />
+            </h3>
+            <span class="role">
+              {t(data.type === "podcast" ? "tech.on" : "tech.at")} {data.venue}
+            </span>
+            <div class="lk">
+              {links(data.links).map(({ url, label }) => (
+                <a href={url} rel="noopener" target="_blank">
+                  {label}
+                </a>
+              ))}
+              {data.slides && <a href={data.slides}>{t("tech.slides")}</a>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </SectionRow>
+
+  <SectionRow title={t("tech.articles")}>
+    <ColumnList items={articles} />
+    <p class="lk">
+      <a href={href("/column/tech", lang)}>{t("column.allArticles")}</a>
+    </p>
+  </SectionRow>
+</SiteLayout>

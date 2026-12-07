@@ -13,6 +13,7 @@ export const photoSchema = (image: () => z.ZodType, reference: Helper) =>
       title: z.string().min(1).optional(),
       place: z.string().min(1),
       year: z.number().int(),
+      order: z.number().int().default(0),
       project: reference("projects").optional(),
       draft: z.boolean().default(false),
     })

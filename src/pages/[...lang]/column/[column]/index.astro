@@ -1,0 +1,38 @@
+---
+import ColumnFilters from "../../../../components/ColumnFilters.astro";
+import ColumnList from "../../../../components/ColumnList.astro";
+import SectionRow from "../../../../components/SectionRow.astro";
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+import { getColumnEntries } from "../../../../utils/collections";
+import { listEntries } from "../../../../utils/content";
+import { type LabelKey, text } from "../../../../utils/labels";
+import { langOf } from "../../../../utils/urls";
+
+export async function getStaticPaths() {
+  const entries = await getColumnEntries();
+  // A column with nothing published has no page.
+  return (["tech", "art"] as const)
+    .filter((column) => entries.some((entry) => entry.data.column === column))
+    .flatMap((column) => [undefined, "it"].map((lang) => ({ params: { lang, column } })));
+}
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const column = Astro.params.column as "tech" | "art";
+const items = listEntries(await getColumnEntries(), column, lang);
+const topics = [...new Set(items.flatMap((item) => item.entry.data.topics))];
+const filters =
+  column === "art"
+    ? [
+        { value: "story", label: t("column.stories") },
+        { value: "poem", label: t("column.poems") },
+      ]
+    : topics.map((topic) => ({ value: topic, label: t(`topic.${topic}` as LabelKey) ?? topic }));
+---
+
+<SiteLayout title={t(`column.${column}`)} section={column}>
+  <SectionRow title={t(`column.${column}`)} level="h1">
+    <ColumnFilters filters={filters} />
+    <ColumnList items={items} level="h2" />
+  </SectionRow>
+</SiteLayout>

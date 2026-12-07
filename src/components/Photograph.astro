@@ -1,0 +1,70 @@
+---
+// A photograph at its own shape, linked to its large version.
+import { getImage, Picture } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+import type { Photo } from "../utils/collections";
+import { text } from "../utils/labels";
+import { langOf } from "../utils/urls";
+import Caption from "./Caption.astro";
+
+interface Props extends HTMLAttributes<"figure"> {
+  photo: Photo;
+  sizes: string;
+}
+
+const { photo, sizes, class: className, ...rest } = Astro.props;
+const { image, title, place, year } = photo.data;
+const alt = `${title ?? text(langOf(Astro.currentLocale))("photo.untitled")}, ${place}, ${year}`;
+const large = await getImage({ src: image, width: Math.min(image.width, 2000), format: "webp" });
+---
+
+<figure class:list={["photograph", className]} {...rest}>
+  <a href={large.src} data-photo={photo.id}>
+    <Picture
+      src={image}
+      alt={alt}
+      widths={[400, 800, 1200, 1600].filter((width) => width <= image.width)}
+      sizes={sizes}
+      formats={["avif", "webp"]}
+    />
+  </a>
+  <figcaption>
+    <Caption title={title} place={place} year={year} />
+  </figcaption>
+</figure>
+
+<style is:global>
+  @layer site {
+    .photograph {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .photograph a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .photograph img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 16px;
+      font-size: 15px;
+      color: var(--mute);
+    }
+
+    .caption i {
+      color: var(--ink);
+      font-size: 18px;
+    }
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+// Staggered columns of photographs, none cropped. The columns are computed at build time for each
+// width, and CSS shows the matching set.
+import type { HTMLAttributes } from "astro/types";
+import type { Photo } from "../utils/collections";
+import { distribute } from "../utils/content";
+import Photograph from "./Photograph.astro";
+
+interface Props extends HTMLAttributes<"div"> {
+  photos: Photo[];
+}
+
+const { photos, class: className, ...rest } = Astro.props;
+const items = photos.map((photo) => ({
+  photo,
+  width: photo.data.image.width,
+  height: photo.data.image.height,
+}));
+---
+
+<div class:list={["mosaic", className]} {...rest}>
+  {[2, 3, 4].map((count) => (
+    <div class={`wall wall-${count}`}>
+      {distribute(items, count).map((column) => (
+        <div>
+          {column.map(({ photo }) => (
+            <Photograph photo={photo} sizes={`${Math.round(100 / count)}vw`} data-reveal />
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  @layer site {
+    .mosaic {
+      container-type: inline-size;
+    }
+
+    .mosaic .wall {
+      display: none;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .mosaic .wall > div {
+      display: grid;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mosaic .wall-2 {
+      display: flex;
+    }
+
+    @container (min-width: 621px) {
+      .mosaic .wall-2 {
+        display: none;
+      }
+
+      .mosaic .wall-3 {
+        display: flex;
+      }
+    }
+
+    @container (min-width: 1001px) {
+      .mosaic .wall-3 {
+        display: none;
+      }
+
+      .mosaic .wall-4 {
+        display: flex;
+      }
+    }
+
+    /* The caption sits on the photograph, shown on hover and always on touch screens. */
+    .mosaic .photograph {
+      position: relative;
+    }
+
+    .mosaic figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 40px 12px 10px;
+      background: linear-gradient(transparent, rgb(0 0 0 / 0.5));
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .mosaic .caption,
+    .mosaic .caption i {
+      display: block;
+      color: var(--ground);
+    }
+
+    .mosaic .photograph:hover figcaption,
+    .mosaic .photograph:focus-within figcaption {
+      opacity: 1;
+    }
+
+    .mosaic .photograph a {
+      overflow: hidden;
+    }
+
+    .mosaic .photograph img {
+      transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .mosaic .photograph:hover img {
+      transform: scale(1.025);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mosaic .photograph img {
+        transition: none;
+      }
+    }
+
+    @media (hover: none) {
+      .mosaic figcaption {
+        opacity: 1;
+      }
+    }
+  }
+</style>

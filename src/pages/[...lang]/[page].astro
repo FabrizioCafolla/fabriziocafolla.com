@@ -1,0 +1,40 @@
+---
+// Standalone pages and legal documents, one per file of their collection.
+import { getCollection, render } from "astro:content";
+import SectionRow from "../../components/SectionRow.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { isPublished } from "../../utils/content";
+import { formatDate, langOf } from "../../utils/urls";
+
+export async function getStaticPaths() {
+  const entries = [
+    ...(await getCollection("pages")).filter(isPublished),
+    ...(await getCollection("legal")),
+  ];
+  return entries.map((entry) => {
+    const [code, page] = entry.id.split("/");
+    const translations = ["en", "it"].filter((other) =>
+      entries.some((e) => e.id === `${other}/${page}`)
+    );
+    return {
+      params: { lang: code === "en" ? undefined : code, page },
+      props: { entry, translations },
+    };
+  });
+}
+
+const { entry, translations } = Astro.props;
+const lang = langOf(Astro.params.lang);
+const { Content } = await render(entry);
+const date = "date" in entry.data ? entry.data.date : undefined;
+const description = "description" in entry.data ? entry.data.description : undefined;
+---
+
+<SiteLayout title={entry.data.title} description={description} translations={translations}>
+  <SectionRow title={entry.data.title} level="h1">
+    <div class="prose">
+      {date && <p class="role">{formatDate(date, lang)}</p>}
+      <Content />
+    </div>
+  </SectionRow>
+</SiteLayout>

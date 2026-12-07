@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { langOf } from "../utils/urls";
+
+interface Props extends HTMLAttributes<"span"> {
+  title?: string;
+  place: string;
+  year: number;
+}
+
+const { title, place, year, class: className, ...rest } = Astro.props;
+const t = text(langOf(Astro.currentLocale));
+---
+
+<span class:list={["caption", className]} {...rest}>
+  <i>{title ?? t("photo.untitled")}</i>
+  <span>
+    {place}, {year}
+  </span>
+</span>

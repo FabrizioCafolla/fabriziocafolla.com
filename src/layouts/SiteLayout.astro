@@ -1,0 +1,58 @@
+---
+import { BaseLayout } from "@walle/layouts";
+import { ogImageUrl } from "@walle/og/url";
+import type { Section } from "../components/IndexMenu.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: Section;
+  /** Language codes in which the page exists. */
+  translations?: string[];
+  /** "<collection>/<id>" of the entry whose social image the page uses. */
+  og?: [string, string];
+  publishedTime?: Date;
+  /** The home page has no header. */
+  header?: boolean;
+}
+
+const {
+  title,
+  description,
+  section,
+  translations = ["en", "it"],
+  og,
+  publishedTime,
+  header = true,
+} = Astro.props;
+---
+
+<BaseLayout
+  headerTitle={title}
+  headerDescription={description}
+  headerTranslations={translations}
+  headerEntryOgImage={og ? ogImageUrl(...og) : undefined}
+  headerPublishedTime={publishedTime}
+>
+  <Fragment slot="head">
+    {/* Set before the first paint: blocks start hidden only where they will fade in. */}
+    <script is:inline>
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window &&
+        !sessionStorage.getItem("seen:" + location.pathname)
+      )
+        document.documentElement.classList.add("reveal");
+    </script>
+    <slot name="head" />
+  </Fragment>
+  <Fragment slot="navbar">
+    {header && <SiteHeader section={section} translations={translations} data-reveal />}
+  </Fragment>
+  <slot />
+</BaseLayout>
+
+<script>
+  import "../utils/reveal";
+</script>

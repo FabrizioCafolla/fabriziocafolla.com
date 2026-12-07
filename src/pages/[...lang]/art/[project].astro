@@ -1,0 +1,90 @@
+---
+import ProjectBlocks from "../../../components/ProjectBlocks.astro";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { getGallery } from "../../../utils/collections";
+import { hasItalian } from "../../../utils/content";
+import { text } from "../../../utils/labels";
+import { href, langOf, pick } from "../../../utils/urls";
+
+export async function getStaticPaths() {
+  const { projects } = await getGallery();
+  return projects.flatMap(({ project }) => {
+    const translations = hasItalian(project.data as never) ? ["en", "it"] : ["en"];
+    return translations.map((code) => ({
+      params: { lang: code === "en" ? undefined : code, project: project.id },
+      props: { translations },
+    }));
+  });
+}
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const { photo, projects } = await getGallery();
+const { project, facts } = projects.find((item) => item.project.id === Astro.params.project)!;
+const title = pick(project.data.title, lang)!;
+const intro = pick(project.data.intro, lang);
+---
+
+<SiteLayout
+  title={title}
+  description={intro}
+  section="art"
+  translations={Astro.props.translations}
+  og={["projects", project.id]}
+>
+  <header class="project-head" data-reveal>
+    <h1>{title}</h1>
+    <div>
+      {intro && <p class="lead">{intro}</p>}
+      <p class="facts">
+        <span>
+          {t(facts.count === 1 ? "photo.one" : "photo.many", facts.count)}, {facts.years}
+        </span>
+        <span>{facts.places.join(", ")}</span>
+      </p>
+    </div>
+  </header>
+  <ProjectBlocks blocks={project.data.blocks} photo={photo} />
+  <p class="lk project-back">
+    <a href={href("/art", lang)}>{t("art.allProjects")}</a>
+  </p>
+</SiteLayout>
+
+<style>
+  @layer site {
+    .project-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap);
+      margin-bottom: clamp(48px, 7vw, 96px);
+    }
+
+    h1 {
+      font-style: italic;
+      font-size: clamp(44px, 6.5vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+
+    .facts {
+      display: grid;
+      gap: 4px;
+      margin: 18px 0 0;
+      color: var(--mute);
+      font-size: 16px;
+    }
+
+    .project-back {
+      margin-top: clamp(56px, 8vw, 112px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 700px) {
+      .project-head {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>

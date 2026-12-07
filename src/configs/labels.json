@@ -57,7 +57,10 @@
     "contact.linkedin": "LinkedIn",
     "contact.copy": "Copy",
     "contact.copied": "Copied",
-    "home.nav": "Home"
+    "home.nav": "Home",
+    "entry.minutes": "{n} min read",
+    "entry.contents": "Contents",
+    "notFound.message": "This page does not exist, or it has moved."
   },
   "it": {
     "menu.art": "Arte",
@@ -117,6 +120,9 @@
     "contact.linkedin": "LinkedIn",
     "contact.copy": "Copia",
     "contact.copied": "Copiato",
-    "home.nav": "Home"
+    "home.nav": "Home",
+    "entry.minutes": "{n} min di lettura",
+    "entry.contents": "Indice",
+    "notFound.message": "Questa pagina non esiste, o si è spostata."
   }
 }

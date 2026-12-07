@@ -1,0 +1,106 @@
+---
+import SectionRow from "../../components/SectionRow.astro";
+import texts from "../../configs/texts.json";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { text } from "../../utils/labels";
+import { langOf, langParams } from "../../utils/urls";
+
+export const getStaticPaths = langParams;
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const email = "contact@fabriziocafolla.com";
+---
+
+<SiteLayout title={t("contact.title")} section="contact">
+  <SectionRow title={t("contact.title")} level="h1" class="contact">
+    {texts[lang].contact && (
+      <p class="lead" data-reveal>
+        {texts[lang].contact}
+      </p>
+    )}
+    <div data-reveal>
+      <p class="up label">{t("contact.email")}</p>
+      <p class="mail">
+        <a href={`mailto:${email}`}>{email}</a>
+      </p>
+      <p class="lk">
+        <button type="button" data-copy={email}>
+          {t("contact.copy")}
+        </button>
+      </p>
+    </div>
+    <div data-reveal>
+      <p class="up label">{t("contact.linkedin")}</p>
+      <p class="profile">
+        <a href="https://www.linkedin.com/in/fabrizio-cafolla/" rel="noopener" target="_blank">
+          fabrizio-cafolla
+        </a>
+      </p>
+    </div>
+  </SectionRow>
+  <p role="status" data-copied={t("contact.copied")}></p>
+</SiteLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const status = document.querySelector<HTMLElement>("[data-copied]")!;
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.dataset.copy!);
+    status.textContent = status.dataset.copied!;
+    setTimeout(() => (status.textContent = ""), 1500);
+  });
+</script>
+
+<style>
+  @layer site {
+    .label {
+      color: var(--soft);
+      margin: clamp(28px, 4vw, 48px) 0 10px;
+    }
+
+    .mail,
+    .profile {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .mail {
+      font-size: clamp(28px, 4.6vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .profile {
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 38px);
+    }
+
+    .mail a,
+    .profile a {
+      border-bottom: 1px solid var(--underline);
+    }
+
+    .mail a:hover,
+    .profile a:hover {
+      border-color: var(--accent);
+    }
+
+    [role="status"] {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--ground);
+      font-size: 15px;
+    }
+
+    [role="status"]:empty {
+      display: none;
+    }
+  }
+</style>

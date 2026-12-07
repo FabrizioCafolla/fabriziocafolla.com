@@ -1,0 +1,206 @@
+---
+import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro";
+import StructuredData from "@walle/components/features/StructuredData.astro";
+import { Image } from "astro:assets";
+import profile from "../../assets/profile.webp";
+import texts from "../../configs/texts.json";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { text } from "../../utils/labels";
+import { href, langOf, langParams } from "../../utils/urls";
+
+export const getStaticPaths = langParams;
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const sentence = texts[lang].home;
+const description =
+  "Fabrizio Cafolla is a DevOps & Platform Engineer specializing in cloud architecture (AWS, GCP), CI/CD automation, and infrastructure as code with Terraform. Founder of European OpenSource and Italia Open-Source. Community Manager at Latina in Tech.";
+const person = {
+  "@type": "Person",
+  name: "Fabrizio Cafolla",
+  jobTitle: "DevOps & Platform Engineer",
+  description,
+  url: new URL("/", Astro.site).href,
+  image: new URL(profile.src, Astro.site).href,
+  sameAs: [
+    "https://www.linkedin.com/in/fabrizio-cafolla/",
+    "https://github.com/FabrizioCafolla",
+    "https://sessionize.com/fabrizio-cafolla/",
+  ],
+};
+---
+
+<SiteLayout title={t("home.nav")} description={description} header={false}>
+  <StructuredData data={person} />
+  <div class="intro" aria-hidden="true">
+    <span>Fabrizio Cafolla</span>
+  </div>
+  <div class="home">
+    <LanguageSwitcher translations={["en", "it"]} />
+    <h1 class="visually-hidden">Fabrizio Cafolla</h1>
+    <div class="hero">
+      <div class:list={["cols", { alone: !sentence }]} data-reveal>
+        <Image
+          class="me"
+          src={profile}
+          alt="Fabrizio Cafolla"
+          width={640}
+          height={640}
+          loading="eager"
+        />
+        {sentence && <p>{sentence}</p>}
+      </div>
+      <nav class="home-menu" aria-label={t("menu.nav")} data-reveal>
+        {(["art", "tech", "contact"] as const).map((section) => (
+          <a href={href(`/${section}`, lang)}>{t(`menu.${section}`)}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</SiteLayout>
+
+{/* The name shows once per session, before the page; never with reduced motion or without JavaScript. */}
+<script is:inline>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) {
+    sessionStorage.setItem("intro", "1");
+    document.querySelector(".intro").classList.add("play");
+  }
+</script>
+
+<style is:global>
+  @layer site {
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .home {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .home .hero {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(36px, 5vw, 64px);
+      padding-block: clamp(40px, 6vw, 80px);
+    }
+
+    .home .cols {
+      width: min(100%, 1040px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap);
+      align-items: center;
+    }
+
+    .home .cols.alone {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+    }
+
+    .home .me {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .home .cols p {
+      margin: 0;
+      font-size: clamp(18px, 1.8vw, 22px);
+      max-width: 46ch;
+    }
+
+    .home-menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(22px, 5vw, 56px);
+      font-size: clamp(15px, 1.5vw, 19px);
+    }
+
+    .home-menu a {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: -0.06em;
+      padding: 10px 0 4px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .home-menu a:hover,
+    .home-menu a:focus-visible {
+      color: var(--accent-text);
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--ground);
+      font-style: italic;
+      font-size: clamp(36px, 6vw, 84px);
+      letter-spacing: var(--name-spacing);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .intro.play {
+      animation: intro-ground 2.7s ease forwards;
+    }
+
+    .intro.play span {
+      animation: intro-name 2.7s ease forwards;
+    }
+
+    @keyframes intro-ground {
+      0%,
+      72% {
+        opacity: 1;
+        visibility: visible;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes intro-name {
+      0% {
+        opacity: 0;
+        filter: blur(4px);
+        transform: translateY(8px);
+      }
+      24%,
+      60% {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+      78%,
+      100% {
+        opacity: 0;
+        filter: blur(3px);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .home .cols:not(.alone) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      }
+    }
+  }
+</style>

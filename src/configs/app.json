@@ -4,7 +4,6 @@
     "title": "Fabrizio Cafolla",
     "description": "DevOps & Platform Engineer specializing in secure, scalable cloud solutions and CI/CD automation. Open-source advocate. Founder of European OpenSource and Italia Open-Source.",
     "favicon": "/assets/favicon/favicon.svg",
-    "image": "/assets/img/logo/standard.svg",
     "robots": "index, follow",
     "language": "en-GB"
   },
@@ -44,6 +43,35 @@
           }
         }
       }
+    }
+  },
+  "components": {
+    "navbar": "./src/components/SiteHeader.astro",
+    "footer": "./src/components/SiteFooter.astro"
+  },
+  "seo": {
+    "ogImage": {
+      "enabled": true,
+      "collections": ["column", "projects"],
+      "templates": {
+        "default": "./src/utils/og-template.ts",
+        "column": "./src/utils/og-template.ts",
+        "projects": "./src/utils/og-template.ts"
+      },
+      "fonts": [
+        {
+          "name": "Michelangelus",
+          "path": "./src/assets/og-fonts/Michelangelus-Regular.woff",
+          "weight": 400,
+          "style": "normal"
+        },
+        {
+          "name": "Michelangelus",
+          "path": "./src/assets/og-fonts/Michelangelus-Italic.woff",
+          "weight": 400,
+          "style": "italic"
+        }
+      ]
     }
   }
 }

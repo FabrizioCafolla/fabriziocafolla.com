@@ -1,0 +1,113 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { href, langOf } from "../utils/urls";
+
+export type Section = "art" | "tech" | "contact";
+
+interface Props extends HTMLAttributes<"nav"> {
+  /** The current section: the only item shown until the menu is opened. Absent: all shown. */
+  section?: Section;
+}
+
+const { section, class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = text(lang);
+const all: Section[] = ["art", "tech", "contact"];
+const others = all.filter((item) => item !== section);
+---
+
+<nav
+  class:list={["index-menu", { collapsed: section }, className]}
+  aria-label={t("menu.nav")}
+  {...rest}
+>
+  <ul>
+    {others.map((item, index) => (
+      <li style={`--i:${others.length - 1 - index}`}>
+        <a href={href(`/${item}`, lang)}>{t(`menu.${item}`)}</a>
+      </li>
+    ))}
+  </ul>
+  {section && (
+    <button type="button" class="current" aria-expanded="false">
+      {t(`menu.${section}`)}
+    </button>
+  )}
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".index-menu.collapsed").forEach((menu) => {
+    const button = menu.querySelector("button")!;
+    const set = (open: boolean) => {
+      menu.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => set(!menu.classList.contains("open")));
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") set(false);
+    });
+  });
+</script>
+
+<style>
+  @layer site {
+    .index-menu,
+    .index-menu ul {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(16px, 2.6vw, 36px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .index-menu {
+      font-size: clamp(14px, 1.3vw, 16px);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    a,
+    .current {
+      display: inline-block;
+      padding: 10px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: -0.06em;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover,
+    a:focus-visible,
+    .current {
+      color: var(--accent-text);
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    .collapsed li {
+      opacity: 0;
+      transform: translateX(10px);
+      pointer-events: none;
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(var(--i) * 70ms);
+    }
+
+    .collapsed:hover li,
+    .collapsed.open li,
+    .collapsed:has(a:focus-visible, button:focus-visible) li {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .collapsed li {
+        transition: none;
+      }
+    }
+  }
+</style>

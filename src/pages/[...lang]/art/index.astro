@@ -1,0 +1,227 @@
+---
+import { getImage, Image } from "astro:assets";
+import ColumnList from "../../../components/ColumnList.astro";
+import PhotoMosaic from "../../../components/PhotoMosaic.astro";
+import SectionRow from "../../../components/SectionRow.astro";
+import texts from "../../../configs/texts.json";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { getColumnEntries, getGallery } from "../../../utils/collections";
+import { hasItalian, listEntries } from "../../../utils/content";
+import { text } from "../../../utils/labels";
+import { href, langOf, langParams, pick } from "../../../utils/urls";
+
+export const getStaticPaths = langParams;
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const { photo, projects } = await getGallery();
+const writings = listEntries(await getColumnEntries(), "art", lang).slice(0, 4);
+const count = (n: number) => t(n === 1 ? "photo.one" : "photo.many", n);
+const groups = projects.map((item) => {
+  const translated = hasItalian(item.project.data as never);
+  const target = lang === "it" && translated ? "it" : "en";
+  return { ...item, target, url: href(`/art/${item.project.id}`, target) };
+});
+---
+
+<SiteLayout title={t("art.title")} section="art">
+  <SectionRow title={t("art.title")} level="h1">
+    {texts[lang].art && (
+      <p class="lead" data-reveal>
+        {texts[lang].art}
+      </p>
+    )}
+  </SectionRow>
+
+  <section class="row block gallery">
+    <div class="gallery-head" data-reveal>
+      <h2 class="h">{t("art.photographs")}</h2>
+      <div class="views up" role="group" aria-label={t("art.photographs")}>
+        <button type="button" class="sel" data-view="mosaic" aria-pressed="true">
+          {t("art.mosaic")}
+        </button>
+        <button type="button" class="sel" data-view="sections" aria-pressed="false">
+          {t("art.sections")}
+        </button>
+      </div>
+    </div>
+
+    <div data-panel="mosaic">
+      {groups.map(({ project, photos, facts, url, target }) => (
+        <section class="project-group">
+          <header>
+            <div>
+              <h3>
+                <a href={url}>{pick(project.data.title, lang)}</a>
+              </h3>
+              {target !== lang && <span class="tag">{t("mark.english")}</span>}
+              <span class="project-meta">
+                {count(facts.count)}, {facts.years}
+              </span>
+            </div>
+            <p class="lk">
+              <a href={url}>{t("art.viewProject")}</a>
+            </p>
+          </header>
+          <PhotoMosaic photos={photos} />
+        </section>
+      ))}
+    </div>
+
+    <div data-panel="sections" class="project-sections" hidden>
+      {groups.map(({ project, photos, facts, url, target }) => (
+        <article>
+          <a class="cover" href={url} aria-label={pick(project.data.title, lang)}>
+            <Image
+              src={photo(project.data.cover).data.image}
+              alt=""
+              width={1200}
+              sizes="(max-width: 700px) 100vw, 55vw"
+            />
+          </a>
+          <div>
+            <h3>
+              {pick(project.data.title, lang)}
+              {target !== lang && <span class="tag">{t("mark.english")}</span>}
+            </h3>
+            <span class="project-meta">
+              {count(facts.count)}, {facts.years}
+            </span>
+            {project.data.intro && <p>{pick(project.data.intro, lang)}</p>}
+            <div class="thumbs">
+              {photos.slice(0, 4).map((item) => (
+                <Image src={item.data.image} alt="" width={240} height={240} fit="cover" />
+              ))}
+            </div>
+            <p class="lk">
+              <a href={url}>{t("art.viewProject")}</a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {writings.length > 0 && (
+    <SectionRow title={t("art.column")}>
+      <ColumnList items={writings} />
+      <p class="lk">
+        <a href={href("/column/art", lang)}>{t("column.allWritings")}</a>
+      </p>
+    </SectionRow>
+  )}
+</SiteLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-view]")];
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      document.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== button.dataset.view;
+        panel.querySelectorAll("[data-reveal]").forEach((block) => block.classList.add("in"));
+      });
+    })
+  );
+</script>
+
+<style is:global>
+  @layer site {
+    .gallery-head,
+    .project-group > header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: clamp(20px, 3vw, 36px);
+    }
+
+    .views {
+      display: flex;
+      gap: 16px;
+    }
+
+    .project-group + .project-group {
+      margin-top: clamp(48px, 7vw, 96px);
+    }
+
+    .project-group h3 {
+      display: inline;
+      margin-right: 14px;
+      font-style: italic;
+      font-size: clamp(24px, 2.4vw, 32px);
+    }
+
+    .project-group .lk,
+    .project-group .project-meta {
+      margin: 0;
+    }
+
+    .project-meta {
+      color: var(--mute);
+      font-size: 16px;
+    }
+
+    .project-sections article {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--gap);
+      align-items: end;
+      padding-block: clamp(28px, 4vw, 52px);
+      border-top: 1px solid var(--line);
+    }
+
+    .project-sections[hidden] {
+      display: none;
+    }
+
+    .project-sections article:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .project-sections article:nth-child(even) .cover {
+      order: 2;
+    }
+
+    .project-sections .cover img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .project-sections h3 {
+      font-style: italic;
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+
+    .project-sections .project-meta {
+      display: block;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .thumbs img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    @media (max-width: 700px) {
+      .project-sections article {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .project-sections article:nth-child(even) .cover {
+        order: 0;
+      }
+    }
+  }
+</style>

@@ -1,30 +1,12 @@
 {
+  "$schema": "../../schemas/footer.schema.json",
+  "items": [],
   "logo": {
     "title": "Fabrizio Cafolla",
     "url": "/",
     "cssClasses": "logo-text-footer",
-    "license": "All Rights Reserved"
-  },
-  "items": [
-    {
-      "name": "Privacy Policy",
-      "url": "/privacy-policy"
-    },
-    {
-      "name": "Terms & Conditions",
-      "url": "/terms-and-conditions"
-    },
-    {
-      "name": "My Links",
-      "url": "https://linktr.ee/fabriziocafolla"
-    },
-    {
-      "icon": "fa:linkedin",
-      "url": "https://www.linkedin.com/in/fabrizio-cafolla/"
-    },
-    {
-      "icon": "fa:github",
-      "url": "https://github.com/FabrizioCafolla"
-    }
-  ]
+    "license": "All Rights Reserved",
+    "src": "/assets/favicon/favicon.svg",
+    "alt": "Fabrizio Cafolla"
+  }
 }

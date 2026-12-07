@@ -1,76 +1,400 @@
-@layer site {
-  body {
-    color: var(--gray-darker);
-    line-height: 1.75;
-  }
+@font-face {
+  font-family: "Michelangelus";
+  src: url("/assets/fonts/Michelangelus-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-  /* Plain text pages (privacy, terms, 404): base typography with roomy paragraphs. */
-  .page-text p {
-    margin-bottom: var(--space-xl);
-  }
+@font-face {
+  font-family: "Michelangelus";
+  src: url("/assets/fonts/Michelangelus-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 
-  /* Narrow screens keep the wider text gutter the page headers always had. */
-  @media (max-width: 640px) {
-    .section-wrapper {
-      --wrapper-gutter: var(--space-lg);
-    }
-  }
+@font-face {
+  font-family: "Michelangelus";
+  src: url("/assets/fonts/Michelangelus-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-  /* Navbar: flush with the page, no border or shadow. */
-  .site-header {
-    --navbar-border: transparent;
-    --navbar-shadow: none;
-  }
+/* Page change: a plain cross fade, where the browser supports it. */
+@view-transition {
+  navigation: auto;
+}
 
-  /* Footer: white, no top border, circular social icons. */
-  footer {
-    --footer-bg: var(--white);
-    --footer-border: transparent;
-    --social-icon-radius: 50%;
-  }
-
-  /* Footer social icons: no background. */
-  .social-links a,
-  .social-links a:hover {
-    background-color: transparent;
-  }
-
-  .social-links a:hover {
-    color: var(--primary);
-  }
-
-  /* Text wordmark used in the footer. */
-  .logo-text-footer {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    margin: 0;
-    padding: 0;
-    color: var(--primary);
-  }
-
-  /* Flat, architectural corners on media and code. */
-  img:not(.bio-photo) {
-    border-radius: var(--radius-sm);
-  }
-
-  img.bio-photo,
-  .bio-photo-wrap img {
-    border-radius: 50%;
-  }
-
-  pre {
-    border-radius: var(--radius-md);
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
 
-/* Light headings by default. Added to walle's own base layer, not to `site`, so component
-   headings (card titles, section titles) keep the weight their component sets. */
-@layer walle.base {
+@layer site {
+  :root {
+    --ground: #ffffff;
+    --ink: #09100f;
+    --accent: #2e8b7a;
+    --accent-text: #287062;
+    --service: #4a4a4a;
+    --mute: #6b6b6b;
+    --soft: #767676;
+    --underline: #cfcfcf;
+    --line: #e8e8e8;
+    --code-ground: #f3f3f3;
+    --page-x: clamp(18px, 5vw, 72px);
+    --gap: clamp(18px, 4vw, 56px);
+    --name-spacing: -0.06em;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font:
+      400 18px/1.55 Michelangelus,
+      Georgia,
+      serif;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.6vw, 30px) var(--page-x) 28px;
+    overflow-x: clip;
+  }
+
+  main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  ::selection {
+    background: var(--accent-text);
+    color: var(--ground);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent-text);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+  }
+
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     font-weight: 400;
-    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0 0 1em;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Uppercase labels; the negative margin compensates the spacing of the last letter. */
+  .up,
+  .lk {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* Selectors: language, views, filters. */
+  .sel {
+    display: inline-block;
+    color: var(--soft);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 12px 0 4px;
+    border-bottom: 1px solid transparent;
+    margin-right: -0.07em;
+    min-width: 44px;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  .sel:hover {
+    color: var(--ink);
+  }
+
+  .sel[aria-pressed="true"],
+  .sel[aria-current] {
+    color: var(--accent-text);
+    font-style: italic;
+    border-bottom-color: var(--accent);
+  }
+
+  /* Action links and text commands. */
+  .lk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+  }
+
+  .lk > * {
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-size: 13px;
+    padding: 6px 0 2px;
+    border-bottom: 1px solid var(--underline);
+    margin-right: -0.07em;
+  }
+
+  .lk > :hover,
+  .lk > :focus-visible {
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-style: italic;
+  }
+
+  .tag {
+    display: inline-block;
+    vertical-align: 0.3em;
+    margin-left: 10px;
+    font:
+      400 13px/1 Michelangelus,
+      Georgia,
+      serif;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+    padding: 4px 7px 3px;
+    white-space: nowrap;
+  }
+
+  /* One third for the section heading, two thirds for its content. */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--gap);
+    padding-block: clamp(28px, 4vw, 52px);
+    border-top: 1px solid var(--line);
+  }
+
+  .row > * {
+    min-width: 0;
+  }
+
+  .row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .row.block {
+    display: block;
+  }
+
+  .h {
+    font-style: italic;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .items > li {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .items > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .items h3,
+  .items .entry-title {
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .items p {
+    margin: 6px 0 0;
+    color: var(--service);
+    font-size: 16px;
+    max-width: 60ch;
+  }
+
+  .role {
+    font-style: italic;
+    color: var(--mute);
+    font-size: 16px;
+  }
+
+  .dated {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  .dated time {
+    font-style: italic;
+    color: var(--mute);
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  a.dated:hover .entry-title,
+  a.dated:focus-visible .entry-title {
+    color: var(--accent-text);
+    font-style: italic;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  .prose {
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.65;
+    max-width: 68ch;
+    overflow-wrap: break-word;
+  }
+
+  .prose h2 {
+    font-style: italic;
+    font-size: clamp(26px, 2.8vw, 34px);
+    line-height: 1.15;
+    margin: 2em 0 0.5em;
+  }
+
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
+  .prose h3 {
+    font-size: clamp(21px, 2vw, 25px);
+    line-height: 1.2;
+    margin: 1.6em 0 0.4em;
+  }
+
+  .prose ul,
+  .prose ol {
+    margin: 0 0 1em;
+  }
+
+  .prose a {
+    border-bottom: 1px solid var(--underline);
+  }
+
+  .prose a:hover {
+    border-color: var(--accent);
+  }
+
+  .prose code {
+    font-size: 14px;
+    background: var(--code-ground);
+    padding: 1px 5px;
+  }
+
+  /* Code is monochrome: the highlighter's colours are dropped. */
+  .prose pre,
+  .prose pre span {
+    color: var(--ink) !important;
+    background: var(--code-ground) !important;
+  }
+
+  .prose pre {
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 0 0 1.4em;
+    line-height: 1.5;
+  }
+
+  .prose pre code {
+    padding: 0;
+    overflow-wrap: normal;
+  }
+
+  .prose blockquote {
+    margin: 1.4em 0;
+    padding: 0 0 0 1.4em;
+    border: 0;
+    font-style: italic;
+    font-size: 1.12em;
+    color: var(--service);
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .prose th,
+  .prose td {
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+  }
+
+  .prose iframe {
+    max-width: 100%;
+  }
+
+  /* Blocks fade in the first time a page is seen; the class is set by the layout script. */
+  .reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 700px) {
+    .row,
+    .dated {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dated {
+      gap: 2px;
+    }
   }
 }

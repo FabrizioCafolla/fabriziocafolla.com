@@ -1,0 +1,93 @@
+---
+import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro";
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { href, langOf } from "../utils/urls";
+import IndexMenu, { type Section } from "./IndexMenu.astro";
+
+interface Props extends HTMLAttributes<"header"> {
+  section?: Section;
+  /** Language codes in which the page exists. */
+  translations?: string[];
+}
+
+const { section, translations = [], class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+---
+
+<header class:list={["site-header", className]} {...rest}>
+  <a class="name" href={href("/", lang)} aria-label={`Fabrizio Cafolla, ${text(lang)("home.nav")}`}>
+    Fabrizio Cafolla
+  </a>
+  <LanguageSwitcher translations={translations} class="lang" />
+  <IndexMenu section={section} />
+</header>
+
+<style is:global>
+  @layer site {
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-areas: "lang name menu";
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: clamp(40px, 6vw, 88px);
+    }
+
+    .site-header .name {
+      grid-area: name;
+      font-style: italic;
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1;
+      letter-spacing: var(--name-spacing);
+    }
+
+    .site-header .lang {
+      grid-area: lang;
+    }
+
+    .site-header .index-menu {
+      grid-area: menu;
+      justify-self: end;
+    }
+
+    .language-switcher {
+      font-size: 13px;
+      --language-switcher-gap: 14px;
+    }
+
+    .language-switcher a,
+    .language-switcher a:hover {
+      color: var(--soft);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 12px 2px 4px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .language-switcher a:hover {
+      color: var(--ink);
+    }
+
+    .language-switcher a[aria-current="true"] {
+      color: var(--accent-text);
+      font-weight: 400;
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .site-header {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "name name"
+          "lang menu";
+      }
+
+      .site-header .name {
+        justify-self: center;
+      }
+    }
+  }
+</style>
