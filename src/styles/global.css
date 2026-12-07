@@ -304,6 +304,12 @@
     margin-top: 0;
   }
 
+  /* Body copy has one size and colour: no highlighted first paragraph. */
+  .prose p:first-of-type {
+    font-size: inherit;
+    color: inherit;
+  }
+
   .prose h3 {
     font-size: clamp(21px, 2vw, 25px);
     line-height: 1.2;
