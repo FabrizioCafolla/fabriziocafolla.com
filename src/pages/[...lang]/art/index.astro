@@ -39,10 +39,10 @@ const groups = projects.map((item) => {
     <div class="gallery-head" data-reveal>
       <h2 class="h">{t("art.photographs")}</h2>
       <div class="views up" role="group" aria-label={t("art.photographs")}>
-        <button type="button" class="sel" data-view="mosaic" aria-pressed="true">
+        <button type="button" class="view" data-view="mosaic" aria-pressed="true">
           {t("art.mosaic")}
         </button>
-        <button type="button" class="sel" data-view="sections" aria-pressed="false">
+        <button type="button" class="view" data-view="sections" aria-pressed="false">
           {t("art.sections")}
         </button>
       </div>
@@ -51,7 +51,7 @@ const groups = projects.map((item) => {
     <div data-panel="mosaic">
       {groups.map(({ project, photos, facts, url, target }) => (
         <section class="project-group">
-          <header>
+          <header data-reveal>
             <div>
               <h3>
                 <a href={url}>{pick(project.data.title, lang)}</a>
@@ -72,7 +72,7 @@ const groups = projects.map((item) => {
 
     <div data-panel="sections" class="project-sections" hidden>
       {groups.map(({ project, photos, facts, url, target }) => (
-        <article>
+        <article data-reveal>
           <a class="cover" href={url} aria-label={pick(project.data.title, lang)}>
             <Image
               src={photo(project.data.cover).data.image}
@@ -116,7 +116,7 @@ const groups = projects.map((item) => {
   {writings.length > 0 && (
     <SectionRow title={t("art.column")}>
       <ColumnList items={writings} />
-      <p class="lk">
+      <p class="lk" data-reveal>
         <a href={href("/column/art", lang)}>{t("column.allWritings")}</a>
       </p>
     </SectionRow>
@@ -150,7 +150,30 @@ const groups = projects.map((item) => {
 
     .views {
       display: flex;
-      gap: 16px;
+      gap: 8px;
+    }
+
+    /* A view looks like a mark in a box, filled for the one shown. */
+    .view {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+    }
+
+    .view:hover,
+    .view:focus-visible {
+      font-style: italic;
+    }
+
+    .view[aria-pressed="true"] {
+      background: var(--accent-text);
+      border-color: var(--accent-text);
+      color: var(--ground);
     }
 
     .project-group + .project-group {

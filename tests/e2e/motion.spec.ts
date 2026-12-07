@@ -1,0 +1,150 @@
+import { expect, type Page, test as base } from "@playwright/test";
+
+// The fade in of the blocks, on every kind of page.
+const test = base.extend({
+  context: async ({ context }, use) => {
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => route.abort());
+    await use(context);
+  },
+});
+
+const PAGES = [
+  "/",
+  "/art",
+  "/art/life",
+  "/tech",
+  "/contact",
+  "/column/tech",
+  "/column/tech/terraform-a-deep-dive",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/cookie-policy",
+  "/it",
+  "/it/art",
+  "/it/art/life",
+  "/it/tech",
+  "/it/contact",
+  "/it/column/tech",
+  "/it/privacy-policy",
+  "/inesistente",
+];
+
+/** Visible text and pictures that no fading block contains. */
+const outside = (page: Page) =>
+  page.evaluate(() =>
+    [...document.body.querySelectorAll<HTMLElement>("*")]
+      .filter(
+        (el) =>
+          (el.matches("img, iframe, video") ||
+            [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())) &&
+          el.checkVisibility({ visibilityProperty: true }) &&
+          // Not page content: the intro, the skip link, text for screen readers only.
+          !el.closest(
+            "script, style, noscript, dialog, .intro, .skip-link, .visually-hidden, [role='status']"
+          ) &&
+          !el.closest("[data-reveal]")
+      )
+      .map(
+        (el) =>
+          `${el.tagName.toLowerCase()}.${el.className}: ${el.textContent!.trim().slice(0, 30)}`
+      )
+  );
+
+const hidden = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("[data-reveal]")]
+      .filter((el) => el.checkVisibility() && getComputedStyle(el).opacity !== "1")
+      .map((el) => `${el.tagName.toLowerCase()}.${el.className}`)
+  );
+
+async function scrollThrough(page: Page) {
+  const height = page.viewportSize()!.height;
+  for (let y = 0; ; y += height / 2) {
+    const end = await page.evaluate((top) => {
+      scrollTo({ top, behavior: "instant" });
+      return top >= document.documentElement.scrollHeight - innerHeight;
+    }, y);
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 30)))
+    );
+    if (end) return;
+  }
+}
+
+for (const path of PAGES) {
+  test(`${path}: every block fades in, and none stays hidden`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveClass(/reveal/);
+    expect(await outside(page)).toEqual([]);
+    await scrollThrough(page);
+    await expect.poll(() => hidden(page)).toEqual([]);
+  });
+}
+
+test("with reduced motion nothing animates", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of PAGES) {
+    await page.goto(path);
+    expect(await hidden(page), path).toEqual([]);
+    const moving = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("body *")]
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          const lasts = (value: string) => value.split(",").some((time) => parseFloat(time) > 0.01);
+          return (
+            lasts(style.transitionDuration) ||
+            (style.animationName !== "none" && lasts(style.animationDuration))
+          );
+        })
+        .map((el) => `${el.tagName.toLowerCase()}.${el.className}`)
+    );
+    expect([...new Set(moving)], path).toEqual([]);
+  }
+});
+
+test("without JavaScript everything is visible", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  for (const path of PAGES) {
+    await page.goto(path);
+    const faded = await page
+      .locator("[data-reveal]")
+      .evaluateAll((blocks) => blocks.filter((el) => getComputedStyle(el).opacity !== "1").length);
+    expect(faded, path).toBe(0);
+  }
+  await context.close();
+});
+
+test("after a page change and back, nothing is stuck hidden", async ({ page }) => {
+  await page.goto("/tech");
+  await scrollThrough(page);
+  await expect.poll(() => hidden(page)).toEqual([]);
+  await page.locator('main a[href="/column/tech"]').click();
+  await expect(page).toHaveURL(/\/column\/tech$/);
+  await scrollThrough(page);
+  await expect.poll(() => hidden(page)).toEqual([]);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/tech$/);
+  await scrollThrough(page);
+  await expect.poll(() => hidden(page)).toEqual([]);
+  // Seen once: no fade the second time.
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveClass(/reveal/);
+});
+
+test("a page opened at its end shows what is on screen, and the rest on the way up", async ({
+  page,
+}) => {
+  await page.goto("/column/tech/terraform-a-deep-dive#hands-on");
+  await expect(page.locator(".prose")).toHaveCSS("opacity", "1");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await scrollThrough(page);
+  await expect.poll(() => hidden(page)).toEqual([]);
+});
+
+test("a hidden view and a filtered list show without waiting", async ({ page }) => {
+  await page.goto("/art");
+  await page.getByRole("button", { name: "Sections" }).click();
+  await scrollThrough(page);
+  await expect.poll(() => hidden(page)).toEqual([]);
+});

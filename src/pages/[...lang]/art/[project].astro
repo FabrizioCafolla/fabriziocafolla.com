@@ -49,7 +49,7 @@ const intro = pick(project.data.intro, lang);
   </header>
   <ProjectBlocks blocks={project.data.blocks} photo={photo} />
   <PhotoCredits photos={photos} />
-  <p class="lk project-back">
+  <p class="lk project-back" data-reveal>
     <a href={href("/art", lang)}>{t("art.allProjects")}</a>
   </p>
 </SiteLayout>

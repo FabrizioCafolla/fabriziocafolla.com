@@ -104,6 +104,7 @@ test("the menu shows the current section and opens by hover, keyboard and tap", 
 test("blocks fade in on the first visit only", async ({ page }) => {
   await page.goto("/contact");
   await expect(page.locator("html")).toHaveClass(/reveal/);
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await expect(page.locator("[data-reveal]:not(.in)")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("html")).not.toHaveClass(/reveal/);
@@ -204,6 +205,35 @@ test("art: the view changes in place; no column without writings", async ({ page
   await expect(page.locator('[data-panel="mosaic"]')).toBeHidden();
   await expect(page.locator('a[href="/column/art"]')).toHaveCount(0);
   expect((await page.goto("/column/art"))?.status()).toBe(404);
+});
+
+test("art: the view is chosen in boxes, the chosen one filled; no line above the first title", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/art");
+  const mosaic = page.getByRole("button", { name: "Mosaic" });
+  const sections = page.getByRole("button", { name: "Sections" });
+  for (const button of [mosaic, sections]) {
+    const box = (await button.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await expect(button).toHaveCSS("border-top-width", "1px");
+    await expect(button).toHaveCSS("text-transform", "uppercase");
+  }
+  await expect(mosaic).toHaveAttribute("aria-pressed", "true");
+  await expect(mosaic).toHaveCSS("background-color", "rgb(40, 112, 98)");
+  await expect(mosaic).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(sections).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await sections.click();
+  await expect(sections).toHaveCSS("background-color", "rgb(40, 112, 98)");
+  await expect(mosaic).toHaveAttribute("aria-pressed", "false");
+  for (const path of ["/art", "/tech", "/contact", "/column/tech", "/privacy-policy", "/it/art"]) {
+    await page.goto(path);
+    await expect(page.locator("main .row").first()).toHaveCSS("border-top-width", "0px");
+    // The line stays between rows.
+    if ((await page.locator("main .row").count()) > 1)
+      await expect(page.locator("main .row").nth(1)).toHaveCSS("border-top-width", "1px");
+  }
 });
 
 test("art: two to four columns, no photograph cropped", async ({ page }) => {

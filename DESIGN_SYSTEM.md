@@ -38,19 +38,21 @@ The portrait, cut around the face, in a circle (`just favicon` writes the files 
 ## Grid and spacing
 
 - Page sides `clamp(18px, 5vw, 72px)` (`--page-x`); column gap `clamp(18px, 4vw, 56px)` (`--gap`).
-- `.row`: one third for the heading, two thirds for the content, separated by a line.
+- `.row`: one third for the heading, two thirds for the content; a line between rows, none above
+  the first.
 - One column up to 700px.
 - Photographs keep their shape; the mosaic has two, three or four columns by available width.
 
 ## Links and marks
 
-| Class      | Use                        | Look                                                           |
-| ---------- | -------------------------- | -------------------------------------------------------------- |
-| `a`        | any link                   | text colour; accent on hover                                   |
-| `.prose a` | link in text               | underline `--underline`, accent on hover                       |
-| `.lk`      | action links               | uppercase, underlined; hover and focus: accent, italic         |
-| `.sel`     | language, views, filters   | grey uppercase, 44px target; current: accent italic, underline |
-| `.tag`     | kind of writing, "English" | uppercase in an accent border                                  |
+| Class      | Use                        | Look                                                                                    |
+| ---------- | -------------------------- | --------------------------------------------------------------------------------------- |
+| `a`        | any link                   | text colour; accent on hover                                                            |
+| `.prose a` | link in text               | underline `--underline`, accent on hover                                                |
+| `.lk`      | action links               | uppercase, underlined; hover and focus: accent, italic                                  |
+| `.sel`     | language, filters          | grey uppercase, 44px target; current: accent italic, underline                          |
+| `.view`    | change of view             | boxed uppercase like a mark, 44px; hover italic; current: filled `--accent-text`, white |
+| `.tag`     | kind of writing, "English" | uppercase in an accent border                                                           |
 
 Focus: 1px `--accent` outline, 4px offset.
 
@@ -58,6 +60,7 @@ Focus: 1px `--accent` outline, 4px offset.
 
 - First visit of the session on the home: the name, 2.7s, then the page.
 - Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen.
+- Every block of a page carries `data-reveal`, from the header to the footer; not applied in print.
 - Menu items of inner pages slide in, 70ms apart.
 - Mosaic: caption fades in and the photograph grows to 1.025 on hover. Captions always show on
   touch screens.

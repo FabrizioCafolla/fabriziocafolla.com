@@ -16,7 +16,7 @@ const links = [
 ];
 ---
 
-<footer class:list={["legal-links", className]} {...rest}>
+<footer class:list={["legal-links", className]} data-reveal {...rest}>
   {links.map(([path, name]) => (
     <a href={href(path, lang)}>{name}</a>
   ))}

@@ -69,7 +69,7 @@ const back = {
       <div class="verses" data-reveal>
         <Content components={{ img: BodyImage }} />
       </div>
-      <p class="lk">
+      <p class="lk" data-reveal>
         <a href={back.url}>{back.label}</a>
       </p>
     </article>
@@ -96,7 +96,7 @@ const back = {
       <div class="entry-body">
         <div>
           {contents.length > 0 && (
-            <nav class="contents" aria-label={t("entry.contents")}>
+            <nav class="contents" aria-label={t("entry.contents")} data-reveal>
               <p class="up">{t("entry.contents")}</p>
               {contents.map((heading) => (
                 <a class={`depth-${heading.depth}`} href={`#${heading.slug}`}>
@@ -107,13 +107,13 @@ const back = {
           )}
         </div>
         <div>
-          <article class="prose">
+          <article class="prose" data-reveal>
             {kind === "article" && cover && !inBody && (
               <BodyImage class="entry-cover" src={cover} main />
             )}
             <Content components={{ img: BodyImage }} />
           </article>
-          <p class="lk entry-back">
+          <p class="lk entry-back" data-reveal>
             <a href={back.url}>{back.label}</a>
           </p>
         </div>

@@ -23,6 +23,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 - New visual identity.
 - The site icon is the portrait.
+- The change of view on the Art page is shown as two boxes, the current one filled.
+- No line above the first title of a page.
+- Every block of a page fades in the first time it is seen.
 - New article covers, in two colours; shown once, above the text.
 - Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
 - Addresses have no trailing slash.
