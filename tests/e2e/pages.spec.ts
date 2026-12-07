@@ -17,12 +17,18 @@ const PAGES = [
   "/contact",
   "/column/tech",
   "/column/tech/terraform-a-deep-dive",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/cookie-policy",
   "/it",
   "/it/art",
   "/it/art/life",
   "/it/tech",
   "/it/contact",
   "/it/column/tech",
+  "/it/privacy-policy",
+  "/it/terms-and-conditions",
+  "/it/cookie-policy",
   "/inesistente",
 ];
 
@@ -287,4 +293,9 @@ test("one bilingual 404", async ({ page }) => {
 test("no cookie after browsing", async ({ page, context }) => {
   for (const path of ["/", "/art", "/column/tech/terraform-a-deep-dive"]) await page.goto(path);
   expect(await context.cookies()).toEqual([]);
+});
+
+test("an old address lands on its new page", async ({ page }) => {
+  await page.goto("/blog/terraform-a-deep-dive");
+  await expect(page).toHaveURL(/\/column\/tech\/terraform-a-deep-dive$/);
 });

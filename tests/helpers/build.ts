@@ -7,17 +7,23 @@ const pathOf = (url: string) => url.replace(SITE, "") || "/";
 
 /**
  * Checks every page of a build: language, translations, sitemap and social image.
- * Returns the addresses of the pages and what is wrong with them.
+ * Returns the pages, the redirects and what is wrong with the pages.
  */
 export function checkBuild(dist: string) {
-  const pages = new Map(
-    readdirSync(dist, { recursive: true, encoding: "utf8" })
-      .filter((file) => file.endsWith(".html"))
-      .map((file) => [
-        `/${file.replace(/(^|\/)index\.html$|\.html$/, "")}`,
-        readFileSync(join(dist, file), "utf8"),
-      ])
-  );
+  const built = readdirSync(dist, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".html"))
+    .map((file): [string, string] => [
+      `/${file.replace(/(^|\/)index\.html$|\.html$/, "")}`,
+      readFileSync(join(dist, file), "utf8"),
+    ]);
+  // Redirect pages are not pages of the site: kept apart, with where they lead.
+  const redirects = new Map<string, string>();
+  const pages = new Map<string, string>();
+  for (const [path, html] of built) {
+    const target = html.match(/<meta http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
+    if (target) redirects.set(path, pathOf(target));
+    else pages.set(path, html);
+  }
   const alternates = (html: string, pattern: RegExp) =>
     all(html, pattern)
       .filter(([, lang]) => lang !== "x-default")
@@ -75,5 +81,5 @@ export function checkBuild(dist: string) {
   const expected = [...pages.keys()].filter((path) => path !== "/404").sort();
   check(String(listed.sort()) === String(expected), "sitemap", `lists ${listed.join(" ")}`);
 
-  return { pages, problems };
+  return { pages, redirects, problems };
 }
