@@ -1,0 +1,113 @@
+{
+  "technical_pass": true,
+  "expected_count": 3,
+  "evaluated_count": 3,
+  "visual_review": "required",
+  "items": [
+    {
+      "technical_pass": true,
+      "checks": {
+        "png": true,
+        "palette": true,
+        "nonempty": true,
+        "dimensions": true,
+        "alpha_preserved": true,
+        "local_tone": true,
+        "structure_proxy": true,
+        "distinct_output": true
+      },
+      "metrics": {
+        "width": 2048,
+        "height": 2048,
+        "visible_pixels": 4194304,
+        "ink_fraction": 0.6640655994415283,
+        "tonal_mae": 0.014405879192054272,
+        "tone_span": 0.7807063460350037,
+        "tonal_correlation": 0.9972751707850658
+      },
+      "pixel_sha256": "1933f7c459266ede45d1e75a0a286ee86ee417c8848f048730a2964e3a7bc519",
+      "visual_review": "required",
+      "id": "lighthouse",
+      "source": "../references/03-lighthouse-original.webp",
+      "output": "output/lighthouse.png",
+      "parameters": {
+        "seed": 42,
+        "black": 0.045,
+        "white": 0.94,
+        "gamma": 1.0,
+        "grain_scale": 0.65,
+        "contrast": 0.12
+      }
+    },
+    {
+      "technical_pass": true,
+      "checks": {
+        "png": true,
+        "palette": true,
+        "nonempty": true,
+        "dimensions": true,
+        "alpha_preserved": true,
+        "local_tone": true,
+        "structure_proxy": true,
+        "distinct_output": true
+      },
+      "metrics": {
+        "width": 1024,
+        "height": 1024,
+        "visible_pixels": 1048576,
+        "ink_fraction": 0.7566337585449219,
+        "tonal_mae": 0.017297830432653427,
+        "tone_span": 0.5998448133468628,
+        "tonal_correlation": 0.9942787657033237
+      },
+      "pixel_sha256": "fd70d9c73825b120c79d63f1aa7caae0b83d35e284ca963b4217103105fa0016",
+      "visual_review": "required",
+      "id": "terraform",
+      "source": "../references/05-terraform-original.webp",
+      "output": "output/terraform.png",
+      "parameters": {
+        "seed": 42,
+        "black": 0.045,
+        "white": 0.94,
+        "gamma": 1.0,
+        "grain_scale": 0.65,
+        "contrast": 0.12
+      }
+    },
+    {
+      "technical_pass": true,
+      "checks": {
+        "png": true,
+        "palette": true,
+        "nonempty": true,
+        "dimensions": true,
+        "alpha_preserved": true,
+        "local_tone": true,
+        "structure_proxy": true,
+        "distinct_output": true
+      },
+      "metrics": {
+        "width": 821,
+        "height": 1154,
+        "visible_pixels": 947434,
+        "ink_fraction": 0.48462267556368044,
+        "tonal_mae": 0.030514918267726898,
+        "tone_span": 0.6478038430213928,
+        "tonal_correlation": 0.9826045401334419
+      },
+      "pixel_sha256": "9ec4e44f0471b96148365aea304a1c812affa2aca2470c6e36bda7def85f64a9",
+      "visual_review": "required",
+      "id": "desert",
+      "source": "../references/07-desert-original.webp",
+      "output": "output/desert.png",
+      "parameters": {
+        "seed": 42,
+        "black": 0.045,
+        "white": 0.94,
+        "gamma": 1.0,
+        "grain_scale": 0.65,
+        "contrast": 0.12
+      }
+    }
+  ]
+}

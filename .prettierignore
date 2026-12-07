@@ -22,3 +22,6 @@ AGENTS.md
 
 # agent skills are kept as their author wrote them
 .harness-ai
+.agents
+.claude/agents
+.claude/skills

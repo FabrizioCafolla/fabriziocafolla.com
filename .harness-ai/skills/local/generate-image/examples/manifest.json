@@ -1,0 +1,8 @@
+{
+  "parameters": {"seed": 42},
+  "items": [
+    {"id":"lighthouse","source":"../references/03-lighthouse-original.webp","output":"output/lighthouse.png"},
+    {"id":"terraform","source":"../references/05-terraform-original.webp","output":"output/terraform.png"},
+    {"id":"desert","source":"../references/07-desert-original.webp","output":"output/desert.png"}
+  ]
+}

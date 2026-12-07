@@ -20,6 +20,7 @@ generated social images.
 | `src/assets/`           | images the build processes, fonts for social images           |
 | `public/`               | served as is: favicon, fonts, slides                          |
 | `scripts/content/`      | the content recipes and their templates                       |
+| `.harness-ai/skills/`   | agent skills; `local/generate-image` also draws the covers    |
 | `tests/`                | `unit/`, `slow/`, `e2e/`                                      |
 
 `customer.generated.json` holds the site identity; it is generated, do not edit it.

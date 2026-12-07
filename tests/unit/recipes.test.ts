@@ -82,6 +82,7 @@ describe("photo, project, block, translate, component", () => {
 
   it("adds an image to an article, only to one that exists", async () => {
     expect(() => run("image", "a-slug", image)).toThrow("no article or page");
+    expect(() => run("cover", "a-slug", image)).toThrow("no article or page");
     run("article", "a-slug");
     expect(run("image", "a-slug", image)).toContain(
       "(../../../assets/posts/a-slug/citta-alta.jpg)"

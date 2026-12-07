@@ -1,6 +1,16 @@
 // Creates content and components from the templates in ./templates. The same arguments give the
 // same files; every check runs before anything is written. CONTENT_ROOT replaces src/.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -10,6 +20,11 @@ import { EXTENSIONS, prepareImage } from "./images.mjs";
 const ROOT = process.env.CONTENT_ROOT || "src";
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "templates");
 const CONTENT = join(ROOT, "content");
+// The skill that draws the covers: its script and its pinned Python packages.
+const COVER_SKILL = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../.harness-ai/skills/local/generate-image"
+);
 const BLOCK_PHOTOS = { image: 1, pair: 2, text: 0, side: 1 };
 
 const fail = (message) => {
@@ -33,6 +48,12 @@ const idsOf = (collection) =>
 const existing = (path) => existsSync(path) && fail(`${path} already exists`);
 const requireId = (collection, id) =>
   idsOf(collection).includes(id) || fail(`${collection}: "${id}" does not exist`);
+
+function requireEntry(slug) {
+  checkSlug(slug);
+  [...idsOf("column"), ...idsOf("pages")].includes(`en/${slug}`) ||
+    fail(`no article or page "${slug}"`);
+}
 
 function write(path, content) {
   mkdirSync(dirname(path), { recursive: true });
@@ -84,10 +105,34 @@ const commands = {
     write(path, render("page.mdx.tpl", { title: titleOf(slug) }));
   },
 
+  async cover([slug, file]) {
+    requireEntry(slug);
+    imageName(file);
+    const target = join(ROOT, "assets", "posts", slug, "cover.png");
+    existing(target);
+    const temporary = mkdtempSync(join(tmpdir(), "cover-"));
+    try {
+      // Resized before the two colours are applied: resizing after would blend them.
+      const source = join(temporary, "source.png");
+      await prepareImage(file).png().toFile(source);
+      mkdirSync(dirname(target), { recursive: true });
+      execFileSync(
+        "uv",
+        [
+          ...["run", "--no-project", "--with-requirements", join(COVER_SKILL, "requirements.txt")],
+          ...["python", join(COVER_SKILL, "scripts", "duotone.py"), "render", source, target],
+        ],
+        { stdio: "inherit" }
+      );
+    } finally {
+      rmSync(temporary, { recursive: true, force: true });
+    }
+    console.log(`created ${target}`);
+    console.log(`in the frontmatter: image: ../../../assets/posts/${slug}/cover.png`);
+  },
+
   async image([slug, file]) {
-    checkSlug(slug);
-    [...idsOf("column"), ...idsOf("pages")].includes(`en/${slug}`) ||
-      fail(`no article or page "${slug}"`);
+    requireEntry(slug);
     const { name, extension } = imageName(file);
     const target = join(ROOT, "assets", "posts", slug, `${name}${extension}`);
     existing(target);

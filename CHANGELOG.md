@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Added
 
+- `just cover` and the `generate-image` skill, for article covers.
 - Italian version of the site under `/it`, with the same paths as English. Articles are in English
   until translated.
 - Art: photographs and photo projects (`/art`, `/art/life`).

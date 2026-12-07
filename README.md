@@ -88,6 +88,18 @@ It shows above the text of an article, unless the body already contains it.
 JPEG, PNG and WebP. The build makes the sizes and formats; do not put images in `public/` or link
 them from another site.
 
+### Cover
+
+```bash
+just cover my-article ~/Pictures/source.jpg   # needs uv
+```
+
+Draws the image in two colours, teal and white, with the `generate-image` skill
+(`.harness-ai/skills/local/generate-image/`) and saves
+`src/assets/posts/my-article/cover.png`. Remove an existing `cover.png` first. Look at the result
+against `evals/VISUAL_RUBRIC.md` of the skill; its `SKILL.md` explains the parameters. Agents get
+the skill with `harnessai sync`.
+
 ### Photo project
 
 ```bash

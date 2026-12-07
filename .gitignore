@@ -78,3 +78,15 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 .test-content/
+
+# written by `harnessai sync`; only .harness-ai/skills/local/ is source
+.agents/
+.claude/agents/
+.claude/skills/*
+!.claude/skills/@walle
+.harness-ai/agents/
+.harness-ai/skills/default/
+.harness-ai/skills/local/**/.venv/
+.harness-ai/skills/local/**/__pycache__/
+.harness-ai/skills/local/generate-image/evals/run.json
+.harness-ai/skills/local/generate-image/evals/recheck.json
