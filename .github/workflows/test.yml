@@ -26,3 +26,6 @@ jobs:
       - name: Run walle website tests
         uses: ./.github/workflows/actions/@walle/website-tests
         timeout-minutes: 5
+
+      - name: Type check
+        run: yarn astro check

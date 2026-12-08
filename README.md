@@ -216,7 +216,7 @@ file; the schemas are in `src/utils/content-schemas.ts`. Interface strings are i
 
 ```bash
 just check-offline   # lint, format, unit tests (also the pre-push hook)
-just check           # check-offline, slow tests (they build the site), dependency audit
+just check           # check-offline, type check, slow tests (they build the site), dependency audit
 just test-e2e        # build, then browser and build tests
 just typecheck       # astro check
 just test-analytics  # no cookie with the analytics service reachable (network)

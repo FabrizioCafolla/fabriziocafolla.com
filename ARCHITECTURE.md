@@ -143,4 +143,4 @@ this repository.
 | `tests/e2e`  | `just test-e2e`  | the build (addresses, languages, sitemap, images) and pages in a browser: accessibility, layout, motion, no cookies |
 
 Component tests sit next to their component. The pre-commit hook runs lint, format and unit tests;
-the pre-push hook runs `just check-offline`. CI runs lint.
+the pre-push hook runs `just check-offline`. CI runs lint and the type check.

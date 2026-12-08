@@ -78,9 +78,9 @@ typecheck:
 audit:
     yarn npm audit --all --recursive --severity high
 
-# check-offline, the slow tests, then the audit
+# check-offline, the type check, the slow tests, then the audit
 [group('quality')]
-check: check-offline && audit
+check: check-offline typecheck && audit
     yarn test:slow
 
 # Build, then run the browser tests against the build
