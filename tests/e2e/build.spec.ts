@@ -120,3 +120,34 @@ test("rights are stated: footer, structured data, mining reservation, training c
   expect(robots).toContain("User-agent: GPTBot");
   expect(robots).toContain("User-agent: *\nAllow: /");
 });
+
+test("page descriptions: from the texts, the legal titles, none for the 404", () => {
+  const { pages } = checkBuild("dist");
+  const texts = JSON.parse(readFileSync("src/configs/texts.json", "utf8"));
+  const home = /description:\s*"([^"]+)"/.exec(readFileSync("src/configs/business.ts", "utf8"))![1];
+  const decode = (value: string) => value.replace(/&amp;|&#38;/g, "&").replace(/&#39;/g, "'");
+  const described = (path: string, expected: string) => {
+    for (const name of ["description", "og:description", "twitter:description"]) {
+      const found = new RegExp(`<meta (?:name|property)="${name}" content(?:="([^"]*)")?>`).exec(
+        pages.get(path) ?? ""
+      );
+      expect(found && decode(found[1] ?? ""), `${path} ${name}`).toBe(expected);
+    }
+  };
+  for (const lang of ["en", "it"]) {
+    const prefix = lang === "it" ? "/it" : "";
+    const { art, tech, techColumn, contact, legal, projects } = texts[lang].descriptions;
+    described(prefix || "/", home);
+    described(`${prefix}/art`, art);
+    described(`${prefix}/art/wayfarer`, projects.wayfarer);
+    described(`${prefix}/life-and-tech`, tech);
+    described(`${prefix}/column/life-and-tech`, techColumn);
+    described(`${prefix}/contact`, contact);
+    for (const page of ["cookie-policy", "privacy-policy", "terms-and-conditions"]) {
+      const source = readFileSync(`src/content/legal/${lang}/${page}.md`, "utf8");
+      const title = /^title: "?(.*?)"?$/m.exec(source)![1];
+      described(`${prefix}/${page}`, legal.replace("{title}", title));
+    }
+  }
+  described("/404", "");
+});

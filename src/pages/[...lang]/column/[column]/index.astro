@@ -2,6 +2,7 @@
 import ColumnFilters from "../../../../components/ColumnFilters.astro";
 import ColumnList from "../../../../components/ColumnList.astro";
 import SectionRow from "../../../../components/SectionRow.astro";
+import texts from "../../../../configs/texts.json";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getColumnEntries } from "../../../../utils/collections";
 import { listEntries } from "../../../../utils/content";
@@ -35,7 +36,11 @@ const filters =
     : topics.map((topic) => ({ value: topic, label: t(`topic.${topic}` as LabelKey) ?? topic }));
 ---
 
-<SiteLayout title={t(`column.${column}`)} section={column}>
+<SiteLayout
+  title={t(`column.${column}`)}
+  description={column === "tech" ? texts[lang].descriptions.techColumn : undefined}
+  section={column}
+>
   <SectionRow>
     <ColumnFilters filters={filters} data-reveal />
     <ColumnList items={items} level="h2" />

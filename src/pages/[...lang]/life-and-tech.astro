@@ -27,7 +27,7 @@ const groups = [
 ] as const;
 ---
 
-<SiteLayout title={t("tech.title")} section="tech">
+<SiteLayout title={t("tech.title")} description={texts[lang].descriptions.tech} section="tech">
   {texts[lang].tech && (
     <p class="lead page-lead" data-reveal>
       {texts[lang].tech}

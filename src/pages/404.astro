@@ -4,7 +4,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
 {/* One page for both languages: the static host serves it for every unknown address. */}
-<SiteLayout title="404" translations={[]}>
+{/* Not indexed, so no description: empty, or the layout would use the one of the site. */}
+<SiteLayout title="404" description="" translations={[]}>
   <div class="not-found" data-reveal>
     <p>{labels.en["notFound.message"]}</p>
     <p lang="it">{labels.it["notFound.message"]}</p>

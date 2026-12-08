@@ -12,7 +12,11 @@ const t = text(lang);
 const { email, linkedin } = person;
 ---
 
-<SiteLayout title={t("contact.title")} section="contact">
+<SiteLayout
+  title={t("contact.title")}
+  description={texts[lang].descriptions.contact}
+  section="contact"
+>
   <section class="contact">
     {texts[lang].contact && (
       <p class="lead" data-reveal>

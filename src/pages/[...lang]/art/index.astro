@@ -26,7 +26,7 @@ const groups = projects.map((item) => {
 });
 ---
 
-<SiteLayout title={t("art.title")} section="art">
+<SiteLayout title={t("art.title")} description={texts[lang].descriptions.art} section="art">
   <PhotoCredits photos={groups.flatMap((group) => group.photos)} />
   {texts[lang].art && (
     <p class="lead page-lead" data-reveal>

@@ -2,6 +2,7 @@
 import ImageViewer from "@walle/components/features/ImageViewer.astro";
 import PhotoCredits from "../../../components/PhotoCredits.astro";
 import ProjectBlocks from "../../../components/ProjectBlocks.astro";
+import texts from "../../../configs/texts.json";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import { getGallery } from "../../../utils/collections";
 import { hasItalian } from "../../../utils/content";
@@ -27,11 +28,13 @@ const { project, facts, photos } = projects.find(
 )!;
 const title = pick(project.data.title, lang)!;
 const intro = pick(project.data.intro, lang);
+// For a project without an introduction.
+const fallbacks: Record<string, string> = texts[lang].descriptions.projects;
 ---
 
 <SiteLayout
   title={title}
-  description={intro}
+  description={intro ?? fallbacks[project.id]}
   section="art"
   translations={Astro.props.translations}
   og={["projects", project.id]}
