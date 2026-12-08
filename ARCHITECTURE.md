@@ -68,8 +68,7 @@ Images:
 
 - Content images are in `public/assets/img/` (`photos/`, `posts/<slug>/`, the portrait), at most
   3000 px a side and without metadata, with AVIF versions beside them written by `just images`
-  (`scripts/content/images.mjs`) and committed. `/assets/img/talks/` and other folders are left
-  alone.
+  (`scripts/content/images.mjs`) and committed. Other folders there are left alone.
 - The build generates no image: `src/utils/images.ts` reads sizes and versions from the files.
 - `Picture.astro` emits the versions with the original as fallback; `Photograph.astro`,
   `BodyImage.astro` and the pages use it.
