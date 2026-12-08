@@ -13,7 +13,7 @@ const PAGES = [
   "/",
   "/art",
   "/art/wayfarer",
-  "/tech",
+  "/life-and-tech",
   "/contact",
   "/column/tech",
   "/column/tech/terraform-a-deep-dive",
@@ -23,7 +23,7 @@ const PAGES = [
   "/it",
   "/it/art",
   "/it/art/wayfarer",
-  "/it/tech",
+  "/it/life-and-tech",
   "/it/contact",
   "/it/column/tech",
   "/it/privacy-policy",
@@ -130,7 +130,7 @@ for (const width of [1440, 800, 390, 320]) {
   });
 }
 
-for (const path of ["/art", "/tech", "/it/art", "/it/tech"]) {
+for (const path of ["/art", "/life-and-tech", "/it/art", "/it/life-and-tech"]) {
   test(`${path}: the sentence under the title is a centred quotation`, async ({ page }) => {
     await still(page);
     for (const [width, height] of [
@@ -292,7 +292,7 @@ test("home: language at the top left, portrait and menu on the axis of the page"
 
 test("inner pages: the title in the bar, headings on one third of the width", async ({ page }) => {
   await still(page);
-  await page.goto("/tech");
+  await page.goto("/life-and-tech");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator(".site-header h1")).toHaveText("Life & Tech");
   await expect(page.locator(".site-header h1")).toHaveCSS("font-style", "italic");
@@ -364,7 +364,14 @@ for (const width of [1440, 390]) {
 }
 
 test("no line above the first title, one between rows", async ({ page }) => {
-  for (const path of ["/art", "/tech", "/contact", "/column/tech", "/privacy-policy", "/it/art"]) {
+  for (const path of [
+    "/art",
+    "/life-and-tech",
+    "/contact",
+    "/column/tech",
+    "/privacy-policy",
+    "/it/art",
+  ]) {
     await page.goto(path);
     await expect(page.locator("main .row").first()).toHaveCSS("border-top-width", "0px");
     // The line stays between rows.
@@ -419,7 +426,7 @@ test("column: topic filter and English mark in the Italian list", async ({ page 
 });
 
 test("tech: project order, talks and slides", async ({ page, request }) => {
-  await page.goto("/tech");
+  await page.goto("/life-and-tech");
   // The articles come first, right after the sentence.
   await expect(page.locator(".page-lead + .row > h2")).toHaveText("Tech articles");
   const community = page.locator(".row", { hasText: "Community projects" });
@@ -467,6 +474,15 @@ test("no cookie after browsing", async ({ page, context }) => {
 test("an old address lands on its new page", async ({ page }) => {
   await page.goto("/blog/terraform-a-deep-dive");
   await expect(page).toHaveURL(/\/column\/tech\/terraform-a-deep-dive$/);
+});
+
+test("the old addresses of Life & Tech lead to the new one", async ({ page }) => {
+  for (const prefix of ["", "/it"]) {
+    await page.goto(`${prefix}/tech`);
+    await expect(page).toHaveURL(new RegExp(`${prefix}/life-and-tech$`));
+    await page.goto(prefix || "/");
+    await expect(page.locator(`.home-menu a[href="${prefix}/life-and-tech"]`)).toHaveCount(1);
+  }
 });
 
 test("the renamed photo project keeps its old addresses", async ({ page }) => {

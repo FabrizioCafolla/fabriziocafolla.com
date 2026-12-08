@@ -43,7 +43,7 @@ Creates `src/content/column/en/my-article.mdx`.
 | `author`         | optional; default Fabrizio Cafolla          |
 | `image`          | optional cover, see [Images](#images)       |
 
-Shown at `/column/tech/my-article`, listed in `/column/tech` and on `/tech`.
+Shown at `/column/tech/my-article`, listed in `/column/tech` and on `/life-and-tech`.
 
 ### Story or poem
 

@@ -12,7 +12,7 @@ const PAGES = [
   "/",
   "/art",
   "/art/wayfarer",
-  "/tech",
+  "/life-and-tech",
   "/contact",
   "/column/tech",
   "/column/tech/terraform-a-deep-dive",
@@ -22,7 +22,7 @@ const PAGES = [
   "/it",
   "/it/art",
   "/it/art/wayfarer",
-  "/it/tech",
+  "/it/life-and-tech",
   "/it/contact",
   "/it/column/tech",
   "/it/privacy-policy",
@@ -116,7 +116,7 @@ test("without JavaScript everything is visible", async ({ browser, baseURL }) =>
 });
 
 test("after a page change and back, nothing is stuck hidden", async ({ page }) => {
-  await page.goto("/tech");
+  await page.goto("/life-and-tech");
   await scrollThrough(page);
   await expect.poll(() => hidden(page)).toEqual([]);
   await page.locator('main a[href="/column/tech"]').click();
@@ -124,7 +124,7 @@ test("after a page change and back, nothing is stuck hidden", async ({ page }) =
   await scrollThrough(page);
   await expect.poll(() => hidden(page)).toEqual([]);
   await page.goBack();
-  await expect(page).toHaveURL(/\/tech$/);
+  await expect(page).toHaveURL(/\/life-and-tech$/);
   await scrollThrough(page);
   await expect.poll(() => hidden(page)).toEqual([]);
   // Seen once: no fade the second time.

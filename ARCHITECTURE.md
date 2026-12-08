@@ -35,8 +35,8 @@ generated social images.
 | `column`       | `column/<lang>/*.mdx`  | `/column/<tech or art>/<id>` |
 | `pages`        | `pages/<lang>/*.mdx`   | `/<id>`                      |
 | `legal`        | `legal/<lang>/*.md`    | `/<id>`                      |
-| `talks`        | `talks/*.yaml`         | listed on `/tech`            |
-| `techProjects` | `tech-projects/*.yaml` | listed on `/tech`            |
+| `talks`        | `talks/*.yaml`         | listed on `/life-and-tech`   |
+| `techProjects` | `tech-projects/*.yaml` | listed on `/life-and-tech`   |
 
 - Schemas: `src/utils/content-schemas.ts`. Unknown fields fail the build.
 - Drafts are dropped in `src/utils/collections.ts`, so no page, list or sitemap shows them.

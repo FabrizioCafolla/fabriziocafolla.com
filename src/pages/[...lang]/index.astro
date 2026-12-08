@@ -7,7 +7,7 @@ import ParticleEffect from "../../components/ParticleEffect.astro";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { text } from "../../utils/labels";
-import { href, langOf, langParams } from "../../utils/urls";
+import { href, langOf, langParams, sectionPath } from "../../utils/urls";
 
 export const getStaticPaths = langParams;
 
@@ -54,7 +54,7 @@ const person = {
       </div>
       <nav class="home-menu" aria-label={t("menu.nav")} data-reveal>
         {(["art", "tech", "contact"] as const).map((section) => (
-          <a href={href(`/${section}`, lang)}>{t(`menu.${section}`)}</a>
+          <a href={href(sectionPath(section), lang)}>{t(`menu.${section}`)}</a>
         ))}
       </nav>
     </div>

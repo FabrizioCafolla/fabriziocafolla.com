@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { text } from "../utils/labels";
-import { href, langOf } from "../utils/urls";
+import { href, langOf, sectionPath } from "../utils/urls";
 
 export type Section = "art" | "tech" | "contact";
 
@@ -14,7 +14,7 @@ const { section, class: className, ...rest } = Astro.props;
 const lang = langOf(Astro.currentLocale);
 const t = text(lang);
 const items = (["art", "tech", "contact"] as const).map((item) => ({
-  path: `/${item}`,
+  path: sectionPath(item),
   label: t(`menu.${item}`),
   current: item === section,
 }));

@@ -15,7 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
   until translated.
 - Art: photographs and photo projects (`/art`, `/art/wayfarer`).
 - Writing columns: `/column/tech`, and `/column/art` for stories and poems once published.
-- `/tech`: projects, talks and slides. `/contact`.
+- `/life-and-tech`: projects, talks and slides. `/contact`.
 - Cookie policy; privacy policy and terms in both languages.
 - Terms: all rights reserved on texts, photographs and images, no reuse without written
   permission.
@@ -23,6 +23,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- New English sentences on the Art and Life & Tech pages.
+- Life & Tech is at `/life-and-tech`; `/tech` redirects to it.
 - New visual identity.
 - The home portrait is not cropped to a circle, is larger and drawn in moving ink particles.
 - The site icon is the portrait, as `favicon.ico`, PNG icons and the iOS icon.

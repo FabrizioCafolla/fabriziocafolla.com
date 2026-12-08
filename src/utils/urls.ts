@@ -20,3 +20,7 @@ export const langOf = (param: string | undefined): Lang => (param === "it" ? "it
 /** The value of a localized text, English when there is no translation. */
 export const pick = (value: { en: string; it?: string } | undefined, lang: Lang) =>
   value?.[lang] ?? value?.en;
+
+/** The address of a section of the menu. */
+export const sectionPath = (section: "art" | "tech" | "contact") =>
+  section === "tech" ? "/life-and-tech" : `/${section}`;
