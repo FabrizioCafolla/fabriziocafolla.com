@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import type { HTMLAttributes } from "astro/types";
 import type { ListItem } from "../utils/content";
 import { type LabelKey, text } from "../utils/labels";
-import { formatDate, href, langOf } from "../utils/urls";
+import { formatDate, href, langOf, columnPath } from "../utils/urls";
 import KindMark from "./KindMark.astro";
 
 interface Props extends HTMLAttributes<"ul"> {
@@ -20,7 +20,7 @@ const t = text(lang);
 <ul class:list={["items", className]} {...rest}>
   {items.map(({ entry, slug, lang: target }) => (
     <li data-kind={entry.data.kind} data-topics={entry.data.topics.join(" ")} data-reveal>
-      <a class="dated" href={href(`/column/${entry.data.column}/${slug}`, target)}>
+      <a class="dated" href={href(columnPath(entry.data.column, slug), target)}>
         <time datetime={entry.data.publishDate.toISOString().slice(0, 10)}>
           {formatDate(entry.data.publishDate, lang)}
         </time>

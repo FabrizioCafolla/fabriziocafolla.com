@@ -8,7 +8,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getColumnEntries } from "../../utils/collections";
 import { listEntries } from "../../utils/content";
 import { type LabelKey, text } from "../../utils/labels";
-import { formatDate, href, langOf, langParams, pick } from "../../utils/urls";
+import { columnPath, formatDate, href, langOf, langParams, pick } from "../../utils/urls";
 
 export const getStaticPaths = langParams;
 
@@ -40,7 +40,7 @@ const groups = [
   <SectionRow title={t("tech.articles")}>
     <ColumnList items={articles} />
     <p class="lk" data-reveal>
-      <a href={href("/column/tech", lang)}>{t("column.allArticles")}</a>
+      <a href={href(columnPath("tech"), lang)}>{t("column.allArticles")}</a>
     </p>
   </SectionRow>
   {groups.map(([group, title]) => (

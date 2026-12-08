@@ -6,19 +6,24 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getColumnEntries } from "../../../../utils/collections";
 import { listEntries } from "../../../../utils/content";
 import { type LabelKey, text } from "../../../../utils/labels";
-import { langOf } from "../../../../utils/urls";
+import { columnPath, langOf } from "../../../../utils/urls";
 
 export async function getStaticPaths() {
   const entries = await getColumnEntries();
   // A column with nothing published has no page.
   return (["tech", "art"] as const)
     .filter((column) => entries.some((entry) => entry.data.column === column))
-    .flatMap((column) => [undefined, "it"].map((lang) => ({ params: { lang, column } })));
+    .flatMap((column) =>
+      [undefined, "it"].map((lang) => ({
+        params: { lang, column: columnPath(column).split("/")[2] },
+        props: { column },
+      }))
+    );
 }
 
 const lang = langOf(Astro.params.lang);
 const t = text(lang);
-const column = Astro.params.column as "tech" | "art";
+const { column } = Astro.props;
 const items = listEntries(await getColumnEntries(), column, lang);
 const topics = [...new Set(items.flatMap((item) => item.entry.data.topics))];
 const filters =

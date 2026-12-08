@@ -12,4 +12,10 @@ describe("site configuration", () => {
   it("theme.json is valid", () => {
     expect(themeSchema.safeParse(read("theme")).error).toBeUndefined();
   });
+
+  it("no redirect leads to another redirect", () => {
+    const { redirects } = read("app").astro;
+    for (const target of Object.values<string>(redirects))
+      expect(redirects[target]).toBeUndefined();
+  });
 });

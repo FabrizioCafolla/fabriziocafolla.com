@@ -11,7 +11,7 @@ test("no cookie with the analytics script running", async ({ page, context }) =>
   await context.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) =>
     ANALYTICS.test(new URL(route.request().url()).hostname) ? route.continue() : route.abort()
   );
-  for (const path of ["/", "/art", "/column/tech/terraform-a-deep-dive"]) {
+  for (const path of ["/", "/art", "/column/life-and-tech/terraform-a-deep-dive"]) {
     const script = page.waitForResponse(/visitor-analytics\.io\/main\.js/);
     const settings = page.waitForResponse(/\/settings$/);
     await page.goto(path);

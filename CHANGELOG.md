@@ -14,7 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - Italian version of the site under `/it`, with the same paths as English. Articles are in English
   until translated.
 - Art: photographs and photo projects (`/art`, `/art/wayfarer`).
-- Writing columns: `/column/tech`, and `/column/art` for stories and poems once published.
+- Writing columns: `/column/life-and-tech`, and `/column/art` for stories and poems once published.
 - `/life-and-tech`: projects, talks and slides. `/contact`.
 - Cookie policy; privacy policy and terms in both languages.
 - Terms: all rights reserved on texts, photographs and images, no reuse without written
@@ -25,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 - New English sentences on the Art and Life & Tech pages.
 - Life & Tech is at `/life-and-tech`; `/tech` redirects to it.
+- The tech column is at `/column/life-and-tech`; every `/column/tech` address redirects to it.
 - New visual identity.
 - The home portrait is not cropped to a circle, is larger and drawn in moving ink particles.
 - The site icon is the portrait, as `favicon.ico`, PNG icons and the iOS icon.
@@ -45,7 +46,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - Every block of a page fades in the first time it is seen.
 - New article covers, in two colours; shown once, above the text.
 - No emoji in the articles; `just content-check` rejects them.
-- Articles moved from `/blog/<slug>` to `/column/tech/<slug>`.
+- Articles moved from `/blog/<slug>` to `/column/life-and-tech/<slug>`.
 - Addresses have no trailing slash.
 - Images are served as AVIF or WebP in several sizes. Their addresses changed: the old
   `/assets/img/posts/...` files are gone.
@@ -53,5 +54,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Removed
 
 - `/blog`, `/blog/tech`, `/blog/on-the-road` and the travel guides: they redirect to
-  `/column/tech`.
+  `/column/life-and-tech`.
 - `/photography`: redirects to `/art`.

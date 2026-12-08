@@ -15,8 +15,8 @@ const PAGES = [
   "/art/wayfarer",
   "/life-and-tech",
   "/contact",
-  "/column/tech",
-  "/column/tech/terraform-a-deep-dive",
+  "/column/life-and-tech",
+  "/column/life-and-tech/terraform-a-deep-dive",
   "/privacy-policy",
   "/terms-and-conditions",
   "/cookie-policy",
@@ -25,7 +25,7 @@ const PAGES = [
   "/it/art/wayfarer",
   "/it/life-and-tech",
   "/it/contact",
-  "/it/column/tech",
+  "/it/column/life-and-tech",
   "/it/privacy-policy",
   "/it/terms-and-conditions",
   "/it/cookie-policy",
@@ -64,7 +64,7 @@ for (const path of PAGES) {
 test("no language selector on an English-only entry, one on a translated page", async ({
   page,
 }) => {
-  await page.goto("/column/tech/terraform-a-deep-dive");
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive");
   await expect(page.locator(".language-switcher")).toHaveCount(0);
   await page.goto("/art");
   await page.locator('.language-switcher a[lang^="it"]').click();
@@ -108,7 +108,7 @@ for (const width of [1440, 800, 390, 320]) {
   test(`the open menu at ${width}px, beside a long title`, async ({ page }) => {
     await still(page);
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/column/tech/terraform-from-zero-to-best-practices");
+    await page.goto("/column/life-and-tech/terraform-from-zero-to-best-practices");
     await page.locator(".index-menu button").click();
     const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
     const list = await box(".index-menu ul");
@@ -307,7 +307,7 @@ test("code is set in IBM Plex Mono, everything else in Michelangelus", async ({ 
   page.on("request", (request) => {
     if (request.resourceType() === "font") fonts.push(new URL(request.url()).pathname);
   });
-  await page.goto("/column/tech/terraform-a-deep-dive");
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive");
   await expect(page.locator(".prose code").first()).toHaveCSS("font-family", /IBM Plex Mono/);
   await page.evaluate(() => document.fonts.ready);
   const families = await page.evaluate(() =>
@@ -332,7 +332,7 @@ test("art: the view changes in place; no column without writings", async ({ page
 for (const width of [1440, 390]) {
   for (const [path, first, second] of [
     ["/art", "Mosaic", "Sections"],
-    ["/column/tech", "All", "On the road"],
+    ["/column/life-and-tech", "All", "On the road"],
   ]) {
     test(`${path} at ${width}px: boxed choices, the chosen one filled`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -368,7 +368,7 @@ test("no line above the first title, one between rows", async ({ page }) => {
     "/art",
     "/life-and-tech",
     "/contact",
-    "/column/tech",
+    "/column/life-and-tech",
     "/privacy-policy",
     "/it/art",
   ]) {
@@ -405,14 +405,14 @@ test("art: two to four columns, no photograph cropped", async ({ page }) => {
 });
 
 test("article: contents beside the text, cover and reading time", async ({ page }) => {
-  await page.goto("/column/tech/terraform-a-deep-dive");
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive");
   await expect(page.locator(".contents a").first()).toBeVisible();
   await expect(page.locator('main img[src*="cover"]')).toHaveCount(1);
   await expect(page.locator(".entry-meta")).toContainText(/\d+ min/);
 });
 
 test("column: topic filter and English mark in the Italian list", async ({ page }) => {
-  await page.goto("/column/tech");
+  await page.goto("/column/life-and-tech");
   const items = page.locator("[data-kind]");
   const all = await items.count();
   const topic = page.getByRole("button", { name: "On the road" });
@@ -421,7 +421,7 @@ test("column: topic filter and English mark in the Italian list", async ({ page 
   const shown = await items.filter({ visible: true }).count();
   expect(shown).toBeGreaterThan(0);
   expect(shown).toBeLessThan(all);
-  await page.goto("/it/column/tech");
+  await page.goto("/it/column/life-and-tech");
   await expect(page.locator("[data-kind] .tag", { hasText: "EN" }).first()).toBeVisible();
 });
 
@@ -467,13 +467,14 @@ test("one bilingual 404", async ({ page }) => {
 });
 
 test("no cookie after browsing", async ({ page, context }) => {
-  for (const path of ["/", "/art", "/column/tech/terraform-a-deep-dive"]) await page.goto(path);
+  for (const path of ["/", "/art", "/column/life-and-tech/terraform-a-deep-dive"])
+    await page.goto(path);
   expect(await context.cookies()).toEqual([]);
 });
 
 test("an old address lands on its new page", async ({ page }) => {
   await page.goto("/blog/terraform-a-deep-dive");
-  await expect(page).toHaveURL(/\/column\/tech\/terraform-a-deep-dive$/);
+  await expect(page).toHaveURL(/\/column\/life-and-tech\/terraform-a-deep-dive$/);
 });
 
 test("the old addresses of Life & Tech lead to the new one", async ({ page }) => {

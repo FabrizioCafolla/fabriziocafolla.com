@@ -8,7 +8,7 @@ import KindMark from "../../../../components/KindMark.astro";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getColumnEntries } from "../../../../utils/collections";
 import { text } from "../../../../utils/labels";
-import { formatDate, href, langOf } from "../../../../utils/urls";
+import { columnPath, formatDate, href, langOf } from "../../../../utils/urls";
 
 export async function getStaticPaths() {
   const entries = await getColumnEntries();
@@ -18,7 +18,11 @@ export async function getStaticPaths() {
       entries.some((e) => e.id === `${other}/${slug}`)
     );
     return {
-      params: { lang: code === "en" ? undefined : code, column: entry.data.column, slug },
+      params: {
+        lang: code === "en" ? undefined : code,
+        column: columnPath(entry.data.column).split("/")[2],
+        slug,
+      },
       props: { entry, translations },
     };
   });
@@ -35,7 +39,7 @@ const inBody = cover && entry.body?.includes(cover.fsPath.split("/").slice(-2).j
 if (inBody) (Astro.locals as { mainImage?: string }).mainImage = cover.fsPath;
 const contents = kind === "article" ? headings.filter((heading) => heading.depth <= 3) : [];
 const back = {
-  url: href(`/column/${column}`, lang),
+  url: href(columnPath(column), lang),
   label: t(column === "art" ? "column.allWritings" : "column.allArticles"),
 };
 ---

@@ -28,15 +28,15 @@ generated social images.
 
 ## Content model
 
-| Collection     | Files                  | Page                         |
-| -------------- | ---------------------- | ---------------------------- |
-| `photos`       | `photos/*.yaml`        | shown in projects            |
-| `projects`     | `projects/*.yaml`      | `/art/<id>`                  |
-| `column`       | `column/<lang>/*.mdx`  | `/column/<tech or art>/<id>` |
-| `pages`        | `pages/<lang>/*.mdx`   | `/<id>`                      |
-| `legal`        | `legal/<lang>/*.md`    | `/<id>`                      |
-| `talks`        | `talks/*.yaml`         | listed on `/life-and-tech`   |
-| `techProjects` | `tech-projects/*.yaml` | listed on `/life-and-tech`   |
+| Collection     | Files                  | Page                       |
+| -------------- | ---------------------- | -------------------------- |
+| `photos`       | `photos/*.yaml`        | shown in projects          |
+| `projects`     | `projects/*.yaml`      | `/art/<id>`                |
+| `column`       | `column/<lang>/*.mdx`  | `/column/<segment>/<id>`   |
+| `pages`        | `pages/<lang>/*.mdx`   | `/<id>`                    |
+| `legal`        | `legal/<lang>/*.md`    | `/<id>`                    |
+| `talks`        | `talks/*.yaml`         | listed on `/life-and-tech` |
+| `techProjects` | `tech-projects/*.yaml` | listed on `/life-and-tech` |
 
 - Schemas: `src/utils/content-schemas.ts`. Unknown fields fail the build.
 - Drafts are dropped in `src/utils/collections.ts`, so no page, list or sitemap shows them.
@@ -51,6 +51,8 @@ generated social images.
 - An Italian page, its `hreflang` and the language selector exist only when the translation does.
 - One address per page, without a trailing slash (`trailingSlash: "never"`), `/it` included. The
   home is `/`.
+- The segment of the `tech` column is `life-and-tech`, of the `art` column `art` (`columnPath` in
+  `src/utils/urls.ts`).
 - Old addresses are static redirect pages, declared in `astro.redirects` of
   `src/configs/app.json` and kept out of the sitemap. `tests/fixtures/old-urls.txt` lists the
   addresses that must keep working.

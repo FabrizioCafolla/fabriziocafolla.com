@@ -14,8 +14,8 @@ const PAGES = [
   "/art/wayfarer",
   "/life-and-tech",
   "/contact",
-  "/column/tech",
-  "/column/tech/terraform-a-deep-dive",
+  "/column/life-and-tech",
+  "/column/life-and-tech/terraform-a-deep-dive",
   "/privacy-policy",
   "/terms-and-conditions",
   "/cookie-policy",
@@ -24,7 +24,7 @@ const PAGES = [
   "/it/art/wayfarer",
   "/it/life-and-tech",
   "/it/contact",
-  "/it/column/tech",
+  "/it/column/life-and-tech",
   "/it/privacy-policy",
   "/inesistente",
 ];
@@ -119,8 +119,8 @@ test("after a page change and back, nothing is stuck hidden", async ({ page }) =
   await page.goto("/life-and-tech");
   await scrollThrough(page);
   await expect.poll(() => hidden(page)).toEqual([]);
-  await page.locator('main a[href="/column/tech"]').click();
-  await expect(page).toHaveURL(/\/column\/tech$/);
+  await page.locator('main a[href="/column/life-and-tech"]').click();
+  await expect(page).toHaveURL(/\/column\/life-and-tech$/);
   await scrollThrough(page);
   await expect.poll(() => hidden(page)).toEqual([]);
   await page.goBack();
@@ -135,7 +135,7 @@ test("after a page change and back, nothing is stuck hidden", async ({ page }) =
 test("a page opened at its end shows what is on screen, and the rest on the way up", async ({
   page,
 }) => {
-  await page.goto("/column/tech/terraform-a-deep-dive#hands-on");
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive#hands-on");
   await expect(page.locator(".prose")).toHaveCSS("opacity", "1");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await scrollThrough(page);

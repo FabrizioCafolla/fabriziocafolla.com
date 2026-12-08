@@ -88,9 +88,9 @@ afterAll(() => rmSync(".test-content", { recursive: true, force: true }));
 describe("a build with published writings and a new project", () => {
   it("has language, translations, sitemap and social image right on every page", () => {
     expect(problems).toEqual([]);
-    expect(pages.has("/it/column/tech/translated")).toBe(true);
-    expect(pages.has("/it/column/tech/english-only")).toBe(false);
-    expect(html("/column/tech/translated")).toContain('hreflang="it-IT"');
+    expect(pages.has("/it/column/life-and-tech/translated")).toBe(true);
+    expect(pages.has("/it/column/life-and-tech/english-only")).toBe(false);
+    expect(html("/column/life-and-tech/translated")).toContain('hreflang="it-IT"');
   });
 
   it("leaves drafts out of pages, lists and sitemap", () => {
@@ -108,8 +108,10 @@ describe("a build with published writings and a new project", () => {
     expect(pages.has("/it/art/walks")).toBe(false);
     expect(html("/it/art")).toContain('href="/art/walks"');
     expect(html("/it/art")).not.toContain('href="/it/art/walks"');
-    expect(html("/it/column/tech")).toContain('href="/column/tech/english-only"');
-    expect(html("/it/column/tech")).toContain('href="/it/column/tech/translated"');
+    expect(html("/it/column/life-and-tech")).toContain('href="/column/life-and-tech/english-only"');
+    expect(html("/it/column/life-and-tech")).toContain(
+      'href="/it/column/life-and-tech/translated"'
+    );
   });
 
   it("builds the page of a new project, with its facts and a caption per photograph", () => {
@@ -121,12 +123,12 @@ describe("a build with published writings and a new project", () => {
   });
 
   it("optimises the cover and the body images of an article", () => {
-    const images = html("/column/tech/illustrated").match(/<img\b[^>]*>/g) ?? [];
+    const images = html("/column/life-and-tech/illustrated").match(/<img\b[^>]*>/g) ?? [];
     expect(images).toHaveLength(2);
     expect(images[0]).toContain('loading="eager"');
     expect(images[1]).toContain('loading="lazy"');
     for (const image of images) expect(image).toMatch(/srcset=.* width="\d+" height="\d+"/);
-    expect(html("/column/tech/illustrated")).toContain('type="image/avif"');
+    expect(html("/column/life-and-tech/illustrated")).toContain('type="image/avif"');
   });
 
   it("gives a story the article layout without contents or reading time", () => {
