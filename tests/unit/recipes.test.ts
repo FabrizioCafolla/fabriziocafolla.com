@@ -3,8 +3,10 @@ import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
+import { parse } from "yaml";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { hasGps } from "../../scripts/content/images.mjs";
+import { talkSchema, techProjectSchema } from "../../src/utils/content-schemas";
 
 let root: string;
 let image: string;
@@ -54,6 +56,18 @@ describe.each([
     const before = tree();
     expect(() => run(command, "Not A Slug")).toThrow("invalid slug");
     expect(tree()).toEqual(before);
+  });
+});
+
+describe.each([
+  ["talk", "content/talks/2026-01-02-a-slug.yaml", talkSchema],
+  ["tech-project", "content/tech-projects/a-slug.yaml", techProjectSchema],
+])("%s", (command, path, schema) => {
+  it("creates a draft that matches its schema, once", () => {
+    run(command, "a-slug", "--date", "2026-01-02");
+    expect(schema.parse(parse(read(path))).draft).toBe(true);
+    expect(() => run(command, "a-slug", "--date", "2026-01-02")).toThrow("already exists");
+    expect(() => run(command, "Not A Slug")).toThrow("invalid slug");
   });
 });
 

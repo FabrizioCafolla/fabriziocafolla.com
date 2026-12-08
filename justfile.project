@@ -139,6 +139,16 @@ new-story slug *options:
 new-poem slug *options:
     node scripts/content/new.mjs poem {{ quote(slug) }} {{ options }}
 
+# New draft talk (options: --date YYYY-MM-DD)
+[group('content')]
+new-talk slug *options:
+    node scripts/content/new.mjs talk {{ quote(slug) }} {{ options }}
+
+# New draft community or open source project
+[group('content')]
+new-tech-project slug:
+    node scripts/content/new.mjs tech-project {{ quote(slug) }}
+
 # New draft standalone page in English
 [group('content')]
 new-page slug:

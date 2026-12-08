@@ -106,6 +106,20 @@ const commands = {
   story: ([slug], date) => column("art", "story", slug, date),
   poem: ([slug], date) => column("art", "poem", slug, date),
 
+  talk([slug], date) {
+    checkSlug(slug);
+    const path = join(CONTENT, "talks", `${date}-${slug}.yaml`);
+    existing(path);
+    write(path, render("talk.yaml.tpl", { title: titleOf(slug), date }));
+  },
+
+  "tech-project"([slug]) {
+    checkSlug(slug);
+    const path = join(CONTENT, "tech-projects", `${slug}.yaml`);
+    existing(path);
+    write(path, render("tech-project.yaml.tpl", { title: titleOf(slug) }));
+  },
+
   page([slug]) {
     checkSlug(slug);
     const path = join(CONTENT, "pages", "en", `${slug}.mdx`);

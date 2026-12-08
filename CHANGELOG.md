@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Added
 
+- `just new-talk` and `just new-tech-project`; talks and tech projects can be drafts.
 - Photographs of the Art and project pages and the images of an article open full screen, with zoom.
 - Particle effect for any image (`effect` on `Photograph` and `BodyImage`, `ParticleEffect`), with
   parameters and presets in `src/configs/particles.ts` and a playground in `just dev`.

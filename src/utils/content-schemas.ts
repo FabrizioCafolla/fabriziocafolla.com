@@ -100,6 +100,7 @@ export const talkSchema = z
       .object({ event: z.url().optional(), demo: z.url().optional(), listen: z.url().optional() })
       .strict(),
     slides: z.string().startsWith("/assets/slides/").optional(),
+    draft: z.boolean().default(false),
   })
   .strict();
 
@@ -118,5 +119,6 @@ export const techProjectSchema = z
         linkedin: z.url().optional(),
       })
       .strict(),
+    draft: z.boolean().default(false),
   })
   .strict();

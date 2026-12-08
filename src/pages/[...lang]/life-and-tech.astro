@@ -1,11 +1,10 @@
 ---
-import { getCollection } from "astro:content";
 import ColumnList from "../../components/ColumnList.astro";
 import KindMark from "../../components/KindMark.astro";
 import SectionRow from "../../components/SectionRow.astro";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getColumnEntries } from "../../utils/collections";
+import { getColumnEntries, getTalks, getTechProjects } from "../../utils/collections";
 import { listEntries } from "../../utils/content";
 import { type LabelKey, text } from "../../utils/labels";
 import { columnPath, formatDate, href, langOf, langParams, pick } from "../../utils/urls";
@@ -14,10 +13,8 @@ export const getStaticPaths = langParams;
 
 const lang = langOf(Astro.params.lang);
 const t = text(lang);
-const projects = (await getCollection("techProjects")).sort((a, b) => a.data.order - b.data.order);
-const talks = (await getCollection("talks")).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-);
+const projects = (await getTechProjects()).sort((a, b) => a.data.order - b.data.order);
+const talks = (await getTalks()).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const articles = listEntries(await getColumnEntries(), "tech", lang).slice(0, 6);
 const roles = { founder: "tech.founder", "community-manager": "tech.communityManager" } as const;
 const links = (values: Record<string, string | undefined>) =>

@@ -200,6 +200,17 @@ uncomment them all.
 English is served without a prefix, Italian under `/it` with the same paths. An Italian page exists
 only when its translation is complete. Italian lists show untranslated entries in English, marked.
 
+### Talk or tech project
+
+```bash
+just new-talk my-talk              # src/content/talks/<date>-my-talk.yaml; --date YYYY-MM-DD
+just new-tech-project my-tool      # src/content/tech-projects/my-tool.yaml
+```
+
+Both are drafts: fill the fields and set `draft: false`. A talk has `type` (`talk`, `podcast`),
+`venue`, `links` (`event`, `demo`, `listen`) and `slides`; a project `group` (`community`,
+`open-source`), `order`, `role` or `language`, and `links` (`website`, `github`, `linkedin`).
+
 ### Other
 
 ```bash
@@ -207,8 +218,7 @@ just new-page now              # src/content/pages/en/now.mdx, served at /now, l
 just new-component PhotoStrip  # component and its test in src/components/
 ```
 
-Without a recipe: talks and podcasts (`src/content/talks/`), community and open source projects
-(`src/content/tech-projects/`), legal documents (`src/content/legal/<lang>/`). Copy an existing
+Without a recipe: legal documents (`src/content/legal/<lang>/`). Copy an existing
 file; the schemas are in `src/utils/content-schemas.ts`. Interface strings are in
 `src/configs/labels.json`.
 

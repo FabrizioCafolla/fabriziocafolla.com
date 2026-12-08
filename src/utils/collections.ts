@@ -7,6 +7,9 @@ export type Photo = CollectionEntry<"photos">;
 export type Project = CollectionEntry<"projects">;
 
 export const getColumnEntries = async () => (await getCollection("column")).filter(isPublished);
+export const getTalks = async () => (await getCollection("talks")).filter(isPublished);
+export const getTechProjects = async () =>
+  (await getCollection("techProjects")).filter(isPublished);
 
 export async function getGallery() {
   const photos = (await getCollection("photos")).filter(isPublished).sort(byYearThenOrder);
