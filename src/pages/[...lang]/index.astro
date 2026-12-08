@@ -3,6 +3,7 @@ import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro"
 import StructuredData from "@walle/components/features/StructuredData.astro";
 import ParticleEffect from "../../components/ParticleEffect.astro";
 import Picture from "../../components/Picture.astro";
+import { person } from "../../configs/business";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { text } from "../../utils/labels";
@@ -14,25 +15,20 @@ const lang = langOf(Astro.params.lang);
 const t = text(lang);
 const sentence = texts[lang].home;
 const profile = "/assets/img/profile.webp";
-const description =
-  "Fabrizio Cafolla is a DevOps & Platform Engineer specializing in cloud architecture (AWS, GCP), CI/CD automation, and infrastructure as code with Terraform. Founder of European OpenSource and Italia Open-Source. Community Manager at Latina in Tech.";
-const person = {
+const { description } = person;
+const structuredData = {
   "@type": "Person",
   name: "Fabrizio Cafolla",
-  jobTitle: "DevOps & Platform Engineer",
+  jobTitle: person.jobTitle,
   description,
   url: new URL("/", Astro.site).href,
   image: new URL(profile, Astro.site).href,
-  sameAs: [
-    "https://www.linkedin.com/in/fabrizio-cafolla/",
-    "https://github.com/FabrizioCafolla",
-    "https://sessionize.com/fabrizio-cafolla/",
-  ],
+  sameAs: [person.linkedin.url, person.github, person.sessionize],
 };
 ---
 
 <SiteLayout title={t("home.nav")} description={description} header={false}>
-  <StructuredData data={person} />
+  <StructuredData data={structuredData} />
   <div class="intro" aria-hidden="true">
     <span>Fabrizio Cafolla</span>
   </div>

@@ -1,4 +1,5 @@
 ---
+import { person } from "../../configs/business";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { text } from "../../utils/labels";
@@ -8,7 +9,7 @@ export const getStaticPaths = langParams;
 
 const lang = langOf(Astro.params.lang);
 const t = text(lang);
-const email = "contact@fabriziocafolla.com";
+const { email, linkedin } = person;
 ---
 
 <SiteLayout title={t("contact.title")} section="contact">
@@ -32,8 +33,8 @@ const email = "contact@fabriziocafolla.com";
     <div data-reveal>
       <p class="up label">{t("contact.linkedin")}</p>
       <p class="profile">
-        <a href="https://www.linkedin.com/in/fabrizio-cafolla/" rel="noopener" target="_blank">
-          fabrizio-cafolla
+        <a href={linkedin.url} rel="noopener" target="_blank">
+          {linkedin.handle}
         </a>
       </p>
     </div>

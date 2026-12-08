@@ -33,6 +33,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- Person data and contact addresses are in `src/configs/business.ts`.
 - Walle v0.13.0.
 - The particle portrait lowers its particles and pixels sooner and further on a slow machine.
 - `just typecheck` runs `astro check`, part of `just check` and of CI; the types of the content references and of the map
