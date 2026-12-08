@@ -40,7 +40,7 @@ const outside = (page: Page) =>
           el.checkVisibility({ visibilityProperty: true }) &&
           // Not page content: the intro, the skip link, text for screen readers only.
           !el.closest(
-            "script, style, noscript, dialog, .intro, .skip-link, .visually-hidden, [role='status']"
+            "script, style, noscript, dialog, .intro, .skip-link, .sr-only, [role='status']"
           ) &&
           !el.closest("[data-reveal], [data-reveal-each] > *")
       )

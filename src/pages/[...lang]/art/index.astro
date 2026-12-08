@@ -20,7 +20,7 @@ const { photo, projects } = await getGallery();
 const writings = listEntries(await getColumnEntries(), "art", lang).slice(0, 4);
 const count = (n: number) => t(n === 1 ? "photo.one" : "photo.many", n);
 const groups = projects.map((item) => {
-  const translated = hasItalian(item.project.data as never);
+  const translated = hasItalian(item.project.data);
   const target = lang === "it" && translated ? "it" : "en";
   return { ...item, target, url: href(`/art/${item.project.id}`, target) };
 });

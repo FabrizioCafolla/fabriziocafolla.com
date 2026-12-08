@@ -11,7 +11,7 @@ import { href, langOf, pick } from "../../../utils/urls";
 export async function getStaticPaths() {
   const { projects } = await getGallery();
   return projects.flatMap(({ project }) => {
-    const translations = hasItalian(project.data as never) ? ["en", "it"] : ["en"];
+    const translations = hasItalian(project.data) ? ["en", "it"] : ["en"];
     return translations.map((code) => ({
       params: { lang: code === "en" ? undefined : code, project: project.id },
       props: { translations },

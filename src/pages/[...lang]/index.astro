@@ -38,7 +38,7 @@ const person = {
   </div>
   <div class="home">
     <LanguageSwitcher translations={["en", "it"]} data-reveal />
-    <h1 class="visually-hidden">Fabrizio Cafolla</h1>
+    <h1 class="sr-only">Fabrizio Cafolla</h1>
     <div class="hero">
       <div class:list={["cols", { alone: !sentence }]} data-reveal>
         <ParticleEffect class="me" effect="portrait">
@@ -70,15 +70,6 @@ const person = {
 
 <style is:global>
   @layer site {
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
     .home {
       flex: 1;
       display: flex;
