@@ -5,6 +5,12 @@ import type { Config } from "./config";
 
 export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
+/** Mean of the frame times without the slowest tenth: a lone long task does not count. */
+export function frameTime(times: number[]) {
+  const kept = [...times].sort((a, b) => a - b).slice(0, Math.ceil(times.length * 0.9));
+  return kept.reduce((sum, time) => sum + time, 0) / kept.length;
+}
+
 /** Deterministic generator of numbers in [0, 1). */
 export function createRandom(seed: number) {
   let state = seed >>> 0;

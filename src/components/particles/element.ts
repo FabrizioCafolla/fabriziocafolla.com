@@ -1,9 +1,11 @@
 // <particle-effect>: draws the image it contains as moving particles on the canvas beside it; with
 // reduced motion, as still particles. The styles hide the image: it shows again, with
 // `data-fallback`, only without a canvas, if the image cannot be read or nothing is drawn in time.
+import { quality } from "../../configs/particles";
 import { type Config, KEYS, resolveConfig, SEED } from "./config";
 import {
   clamp,
+  frameTime,
   type Particles,
   type Pointer,
   project,
@@ -14,15 +16,8 @@ import {
 
 const INK = "#2e8b7a";
 const PAPER = "#ffffff";
-// Most cells the image is divided into; it bounds the work of a frame.
-const BUDGET = 48_000;
-const TOUCH_BUDGET = 20_000;
 // Share of the cells that may hold a particle: an opaque picture gets a coarser grid.
 const MAX_FILL = 0.5;
-// A machine that stays under about 45 frames a second gets fewer cells, at most twice.
-const SLOW_FRAME = 22;
-const SAMPLE_FRAMES = 90;
-const REDUCTION = 0.6;
 // The image shows if nothing is drawn this long after it came into view.
 const TIMEOUT = 5000;
 // Room around the image for the particles that leave it, as a share of its longer side.
@@ -30,6 +25,8 @@ const MARGIN = 0.22;
 
 export interface Stats {
   count: number;
+  /** Quality level in use, 0 the best: see src/configs/particles.ts. */
+  level: number;
   frames: number;
   running: boolean;
   /** Distance of the farthest particle from its rest position, in CSS pixels. */
@@ -71,9 +68,9 @@ export class ParticleEffectElement extends HTMLElement {
     let previous = 0;
     let clock = 0;
     let visible = false;
-    let share = 1;
-    let sampled = 0;
-    let elapsed = 0;
+    let level = 0;
+    let skipped = 0;
+    const times: number[] = [];
     let timeout = 0;
 
     const draw = (p: Particles) => {
@@ -95,14 +92,15 @@ export class ParticleEffectElement extends HTMLElement {
     };
     const tick = (now: number) => {
       if (!particles) return;
-      if (previous && share > REDUCTION ** 2) {
-        elapsed += now - previous;
-        if (++sampled === SAMPLE_FRAMES) {
-          const slow = elapsed / sampled > SLOW_FRAME;
-          sampled = elapsed = 0;
-          // Never while the pointer is on it: sampling again puts every particle at rest.
-          if (slow && !pointer.active) {
-            share *= REDUCTION;
+      // Fewer particles and pixels until the frames are short enough. Never measured while the
+      // pointer is on it: sampling again puts every particle at rest.
+      if (previous && !pointer.active && level < quality.levels.length - 1) {
+        if (skipped < quality.warmup) skipped++;
+        else if (times.push(now - previous) === quality.sample) {
+          const slow = frameTime(times) > quality.maxFrame;
+          times.length = 0;
+          if (slow) {
+            level++;
             frame = 0;
             return build();
           }
@@ -119,7 +117,7 @@ export class ParticleEffectElement extends HTMLElement {
     };
     const start = () => {
       if (frame || !particles || !visible || document.hidden || motion.matches) return;
-      previous = 0;
+      previous = skipped = times.length = 0;
       frame = requestAnimationFrame(tick);
     };
     const showImage = () => {
@@ -139,17 +137,18 @@ export class ParticleEffectElement extends HTMLElement {
       const side = Math.floor(
         clamp(Math.min(box.left, document.documentElement.clientWidth - box.right), 0, margin)
       );
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const { share, ratio: most } = quality.levels[level];
+      const ratio = Math.min(window.devicePixelRatio || 1, most);
       const touch = coarse.matches;
       const place = [img.offsetLeft, img.offsetTop, img.offsetWidth, img.offsetHeight, side];
-      const key = [...place, ratio, touch, share, seed, config.density].join();
+      const key = [...place, ratio, touch, level, seed, config.density].join();
       if (key === built) return;
       width = img.offsetWidth;
       height = img.offsetHeight;
       padX = side;
       padY = Math.round(margin);
 
-      const budget = (touch ? TOUCH_BUDGET : BUDGET) * share;
+      const budget = (touch ? quality.touchBudget : quality.budget) * share;
       const spacing = Math.max(
         config.density * (touch ? 1.25 : 1),
         Math.sqrt((width * height) / budget)
@@ -208,7 +207,7 @@ export class ParticleEffectElement extends HTMLElement {
           displacement,
           Math.hypot(particles!.x[i] - particles!.ox[i], particles!.y[i] - particles!.oy[i])
         );
-      return { count: particles?.count ?? 0, frames, running: frame !== 0, displacement };
+      return { count: particles?.count ?? 0, level, frames, running: frame !== 0, displacement };
     };
 
     const events = new AbortController();

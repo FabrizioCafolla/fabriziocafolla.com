@@ -27,6 +27,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- The particle portrait lowers its particles and pixels sooner and further on a slow machine.
 - `just typecheck` runs `astro check`; the types of the content references and of the map
   library are declared.
 - An article is shared with its cover.

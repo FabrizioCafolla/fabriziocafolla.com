@@ -100,7 +100,9 @@ Images:
 - The browser does not count a canvas or a transparent image as the largest contentful paint: the
   LCP of such a page is that of its text.
 - At most 48,000 sampled cells (20,000 on touch screens), half of them particles; device pixel
-  ratio capped at 2; a machine under about 45 frames a second gets fewer, twice at most.
+  ratio capped at 2. While the mean frame is longer than 18.5 ms the effect goes down a level:
+  fewer cells and a smaller canvas ratio. Numbers and levels: `quality` in
+  `src/configs/particles.ts`.
 - The relief is a formula for the home portrait, not a reconstruction of a face.
 
 ## Rights

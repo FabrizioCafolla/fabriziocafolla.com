@@ -8,6 +8,7 @@ import {
   rotate,
   sampleParticles,
   step,
+  frameTime,
 } from "../../src/components/particles/physics";
 import { parameters, presets } from "../../src/configs/particles";
 
@@ -62,6 +63,13 @@ describe("configuration", () => {
     expect(effectConfig("portrait")).toEqual(resolveConfig(presets.portrait));
     expect(effectConfig("portrait", { radius: 90 })).toMatchObject({ radius: 90, strength: 80 });
     expect(() => effectConfig("nope" as never)).toThrow("unknown effect");
+  });
+});
+
+describe("quality", () => {
+  it("measures the frames without the slowest tenth", () => {
+    expect(frameTime([...Array(36).fill(20), 500, 500, 500, 500])).toBe(20);
+    expect(frameTime([...Array(30).fill(16), ...Array(10).fill(33)])).toBeGreaterThan(18.5);
   });
 });
 

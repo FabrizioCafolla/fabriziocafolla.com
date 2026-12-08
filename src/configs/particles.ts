@@ -34,6 +34,26 @@ export const parameters = {
   fadeIn: { default: 0, min: 0, max: 2, step: 0.1 },
 } as const;
 
+/** How much work a frame may take, and what is given up on a machine that cannot keep up. */
+export const quality = {
+  // Most cells the image is divided into, with a mouse and with touch.
+  budget: 48_000,
+  touchBudget: 20_000,
+  // Longest mean frame, ms, before going down a level: 18.5 is about 54 frames a second, which
+  // leaves room for the work added by the pointer. The slowest tenth of the frames is ignored.
+  maxFrame: 18.5,
+  // Frames left out after each drawing starts, then frames measured.
+  warmup: 15,
+  sample: 40,
+  // From the best down: share of the budget, highest pixel ratio of the canvas.
+  levels: [
+    { share: 1, ratio: 2 },
+    { share: 0.6, ratio: 1.5 },
+    { share: 0.36, ratio: 1.25 },
+    { share: 0.22, ratio: 1 },
+  ],
+};
+
 /** Named sets of values; what a preset does not say keeps its default. */
 export const presets = {
   // The portrait of the home page.
