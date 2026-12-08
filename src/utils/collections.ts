@@ -1,12 +1,10 @@
 // Content as the pages need it. Drafts are left out here, so no page can show one.
 import { type CollectionEntry, getCollection } from "astro:content";
+import { GENERAL_PROJECT } from "../../scripts/content/images.mjs";
 import { assertReferences, byYearThenOrder, isPublished, projectFacts } from "./content";
 
 export type Photo = CollectionEntry<"photos">;
 export type Project = CollectionEntry<"projects">;
-
-/** Photographs with no project belong to this one. */
-const GENERAL_PROJECT = "wayfarer";
 
 export const getColumnEntries = async () => (await getCollection("column")).filter(isPublished);
 

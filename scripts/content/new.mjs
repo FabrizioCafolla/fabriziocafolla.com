@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { parseDocument, stringify } from "yaml";
-import { EXTENSIONS, makeVariants, prepareImage, stripMetadata } from "./images.mjs";
+import { EXTENSIONS, makeVariants, photoFolder, prepareImage, stripMetadata } from "./images.mjs";
 
 const ROOT = process.env.CONTENT_ROOT || "src";
 const PUBLIC =
@@ -160,7 +160,8 @@ const commands = {
     if (!place) fail("the place is required");
     if (!/^\d{4}$/.test(year ?? "")) fail(`invalid year "${year ?? ""}"`);
     if (project) requireId("projects", project);
-    const asset = join(IMAGES, "photos", `${slug}${extension}`);
+    const address = `${photoFolder(project)}/${slug}${extension}`;
+    const asset = join(PUBLIC, address);
     const entry = join(CONTENT, "photos", `${slug}.yaml`);
     existing(asset);
     existing(entry);
@@ -168,7 +169,7 @@ const commands = {
     write(
       entry,
       stringify({
-        image: `/assets/img/photos/${slug}${extension}`,
+        image: address,
         ...(title && { title }),
         place,
         year: Number(year),

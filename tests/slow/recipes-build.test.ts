@@ -23,7 +23,7 @@ it("one entry of every type passes content-check and the build", () => {
     filter: (file) => !file.endsWith(".DS_Store"),
   });
   const image = `${ROOT}/sample.jpg`;
-  copyFileSync("public/assets/img/photos/sand.jpg", image);
+  copyFileSync("public/assets/img/photos/wayfarer/sand.jpg", image);
   for (const args of [
     ["photo", image, "Marocco", "2024"],
     ["project", "walks"],

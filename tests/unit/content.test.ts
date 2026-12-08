@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { z } from "astro/zod";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { photoFolder } from "../../scripts/content/images.mjs";
 import {
   assertReferences,
   hasItalian,
@@ -35,6 +37,12 @@ function load(collection: string, schema: z.ZodType) {
     });
 }
 
+/** A photograph is in the folder of its project. */
+const misplaced = (photos: { id: string; data: { image: string; project?: string } }[]) =>
+  photos
+    .filter(({ data }) => dirname(data.image) !== photoFolder(data.project))
+    .map(({ id, data }) => `photos/${id}: ${data.image} belongs in ${photoFolder(data.project)}/`);
+
 describe("content", () => {
   it("every entry matches its schema and every reference exists", () => {
     const photos = load("photos", photo);
@@ -45,6 +53,7 @@ describe("content", () => {
     load("talks", schemas.talkSchema);
     load("tech-projects", schemas.techProjectSchema);
     expect(() => assertReferences(projects, photos)).not.toThrow();
+    expect(misplaced(photos)).toEqual([]);
   });
 });
 
@@ -65,13 +74,21 @@ describe("columns", () => {
 });
 
 describe("content rules", () => {
-  const entry = { image: "/assets/img/photos/a.jpg", place: "Tenerife", year: 2025 };
+  const entry = { image: "/assets/img/photos/wayfarer/a.jpg", place: "Tenerife", year: 2025 };
   const column = { title: "t", description: "d", publishDate: "2026-01-01" };
 
   it("rejects a photo without place or year", () => {
     expect(photo.safeParse(entry).success).toBe(true);
     expect(photo.safeParse({ ...entry, place: undefined }).success).toBe(false);
     expect(photo.safeParse({ ...entry, year: undefined }).success).toBe(false);
+  });
+
+  it("reports a photograph left in another folder when its project changes", () => {
+    const data = { ...entry, project: "walks" };
+    expect(misplaced([{ id: "a", data: entry }])).toEqual([]);
+    expect(misplaced([{ id: "a", data }])).toEqual([
+      "photos/a: /assets/img/photos/wayfarer/a.jpg belongs in /assets/img/photos/walks/",
+    ]);
   });
 
   it("rejects a block with a photo that does not exist, naming project and block", () => {

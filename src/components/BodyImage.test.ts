@@ -6,7 +6,7 @@ it("takes the particle effect only when asked", async () => {
   const container = await AstroContainer.create();
   const render = (props: object) =>
     container.renderToString(BodyImage, {
-      props: { src: "/assets/img/photos/teide.jpg", alt: "A", ...props },
+      props: { src: "/assets/img/photos/wayfarer/teide.jpg", alt: "A", ...props },
     });
   expect(await render({})).not.toContain("particle-effect");
   const html = await render({ effect: "flat", effectOptions: { radius: 90 } });

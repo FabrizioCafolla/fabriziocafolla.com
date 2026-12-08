@@ -29,6 +29,11 @@ export async function hasGps(file) {
   return Array.from({ length: u16(first) }, (_, i) => u16(first + 2 + i * 12)).includes(0x8825);
 }
 
+/** Photographs with no project belong to this one. */
+export const GENERAL_PROJECT = "wayfarer";
+/** The address of the folder with the photographs of a project. */
+export const photoFolder = (project) => `/assets/img/photos/${project || GENERAL_PROJECT}`;
+
 /** The folders and files of public/assets/img whose images get versions. */
 const SOURCES = ["photos", "posts", "profile.webp"];
 const WIDTHS = [480, 800, 1200, 1600];

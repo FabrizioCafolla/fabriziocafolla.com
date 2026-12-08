@@ -53,7 +53,7 @@ beforeAll(() => {
     filter: (file) => !file.endsWith(".DS_Store"),
   });
   const photo = (name: string) => {
-    copyFileSync("public/assets/img/photos/sand.jpg", `${ROOT}/${name}.jpg`);
+    copyFileSync("public/assets/img/photos/wayfarer/sand.jpg", `${ROOT}/${name}.jpg`);
     return `${ROOT}/${name}.jpg`;
   };
   create("photo", photo("first"), "Marocco", "2024");

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -64,14 +64,26 @@ describe("photo, project, block, translate, component", () => {
     await picture(image, 4000, 2000);
     expect(await hasGps(image)).toBe(true);
     photo();
-    const saved = join(root, "public/assets/img/photos/citta-alta.jpg");
+    const saved = join(root, "public/assets/img/photos/wayfarer/citta-alta.jpg");
     expect(await sharp(saved).metadata()).toMatchObject({ width: 3000, height: 1500 });
     expect(await hasGps(saved)).toBe(false);
     expect(existsSync(saved.replace(".jpg", ".2400w.avif"))).toBe(true);
     expect(read("content/photos/citta-alta.yaml")).toBe(
-      "image: /assets/img/photos/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
+      "image: /assets/img/photos/wayfarer/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
     );
     expect(photo).toThrow("already exists");
+  });
+
+  it("saves a photograph of a project in its folder", () => {
+    photo();
+    run("project", "walks");
+    const other = join(root, "ridge.jpg");
+    copyFileSync(image, other);
+    run("photo", other, "Bergamo", "2026", "", "walks");
+    expect(existsSync(join(root, "public/assets/img/photos/walks/ridge.jpg"))).toBe(true);
+    expect(read("content/photos/ridge.yaml")).toContain(
+      "image: /assets/img/photos/walks/ridge.jpg"
+    );
   });
 
   it("writes nothing for a bad year or an unknown project", () => {

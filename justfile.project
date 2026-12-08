@@ -99,7 +99,7 @@ test-analytics:
 images *args:
     node scripts/content/variants.mjs {{ args }}
 
-# Add a photograph: resized copy without metadata in public/assets/img/photos, and its draft entry
+# Add a photograph: resized copy without metadata in its project's folder of public/assets/img/photos, and its draft entry
 [group('content')]
 new-photo file place year title="" project="":
     node scripts/content/new.mjs photo {{ quote(file) }} {{ quote(place) }} {{ quote(year) }} {{ quote(title) }} {{ quote(project) }}

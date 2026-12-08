@@ -43,6 +43,8 @@ generated social images.
 - Drafts are dropped in `src/utils/collections.ts`, so no page, list or sitemap shows them.
 - A reference to a missing or draft photograph or project stops the build.
 - Photographs without a project belong to the project `wayfarer`.
+- The image of a photograph is in `public/assets/img/photos/<project>/`; `just content-check`
+  reports one elsewhere.
 - `src/content/guides/` is kept but not loaded.
 - `CONTENT_DIR` and `CONTENT_ROOT` point the build and the recipes at another folder (tests).
 
@@ -66,7 +68,7 @@ the others with PNG files generated under `/og/`.
 
 Images:
 
-- Content images are in `public/assets/img/` (`photos/`, `posts/<slug>/`, the portrait), at most
+- Content images are in `public/assets/img/` (`photos/<project>/`, `posts/<slug>/`, the portrait), at most
   3000 px a side and without metadata, with AVIF versions beside them written by `just images`
   (`scripts/content/images.mjs`) and committed. Other folders there are left alone.
 - The build generates no image: `src/utils/images.ts` reads sizes and versions from the files.

@@ -176,9 +176,12 @@ just add-block wayfarer image street                              # show it on t
 ```
 
 Arguments: file, place, year, then optionally title and project. Creates
-`src/content/photos/<file name>.yaml` and the image in `public/assets/img/photos/`, at most 3000 px a side
-and without metadata (camera, GPS position). Fields: `image`, `title`, `place`, `year`, `project`,
+`src/content/photos/<file name>.yaml` and the image in `public/assets/img/photos/<project>/`
+(`wayfarer/` without a project), at most 3000 px a side and without metadata (camera, GPS position). Fields: `image`, `title`, `place`, `year`, `project`,
 `order`.
+
+To move a photograph to another project, change `project`, move its image and versions into that
+project's folder and update `image`; `just content-check` reports one left behind.
 
 A photograph without `project` belongs to Wayfarer. It appears with its project on `/art`; it appears
 on the project page only where a block uses it.
