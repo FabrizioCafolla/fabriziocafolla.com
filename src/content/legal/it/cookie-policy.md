@@ -1,13 +1,13 @@
 ---
 title: Cookie Policy
-date: 2026-12-07
+date: 2026-12-08
 ---
 
 ## 1. Cookie e tecnologie simili
 
 Questo sito web non utilizza cookie pubblicitari, di profilazione o analitici.
 
-Gli eventuali cookie tecnici utilizzati dal sito web sono limitati a quelli strettamente necessari al suo funzionamento e alla sua sicurezza e non richiedono il consenso.
+Gli eventuali cookie tecnici utilizzati dal sito web sono limitati a quelli strettamente necessari al suo funzionamento e alla sua sicurezza e non richiedono il consenso. Il sito salva nella memoria di sessione del browser (sessionStorage) solo due informazioni tecniche: se l'introduzione della home è già stata mostrata e quali pagine sono già state viste, per non ripetere le animazioni. Non contengono dati personali e si cancellano alla chiusura della scheda.
 
 ## 2. Statistiche del sito web
 

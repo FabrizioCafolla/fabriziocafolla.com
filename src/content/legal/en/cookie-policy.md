@@ -1,14 +1,14 @@
 ---
 title: Cookie Policy
-date: 2026-12-07
-sourceDate: 2026-12-07
+date: 2026-12-08
+sourceDate: 2026-12-08
 ---
 
 ## 1. Cookies and similar technologies
 
 This website does not use advertising, profiling or analytics cookies.
 
-Any technical cookies used by the website are limited to those strictly necessary for its operation and security and do not require consent.
+Any technical cookies used by the website are limited to those strictly necessary for its operation and security and do not require consent. The website keeps only two technical items in the browser's session storage (sessionStorage): whether the home page introduction has already been shown and which pages have already been seen, so that animations are not repeated. They contain no personal data and are deleted when the tab is closed.
 
 ## 2. Website analytics
 
