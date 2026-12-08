@@ -55,9 +55,9 @@ const back = {
 >
   <StructuredData
     data={articleJsonLd({
-      headline: title,
+      title,
       description,
-      datePublished: publishDate,
+      publishDate,
       author: author ?? "Fabrizio Cafolla",
       url: Astro.url.href,
     })}

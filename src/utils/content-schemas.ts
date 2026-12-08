@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 
 // `reference` is an Astro schema helper, passed in so the schemas load without Astro.
-type Helper = (_name: string) => z.ZodType;
+type Helper<R extends z.ZodType> = (_name: "photos" | "projects") => R;
 
 /** A text in each language; Italian is optional. */
 export const localized = z.object({ en: z.string().min(1), it: z.string().min(1).optional() });
@@ -9,7 +9,7 @@ export const localized = z.object({ en: z.string().min(1), it: z.string().min(1)
 /** The address of a content image: a file of public/assets/img. */
 const image = z.string().regex(/^\/assets\/img\/\S+\.(jpg|jpeg|png|webp)$/);
 
-export const photoSchema = (reference: Helper) =>
+export const photoSchema = <R extends z.ZodType>(reference: Helper<R>) =>
   z
     .object({
       image,
@@ -22,7 +22,7 @@ export const photoSchema = (reference: Helper) =>
     })
     .strict();
 
-export const projectSchema = (reference: Helper) => {
+export const projectSchema = <R extends z.ZodType>(reference: Helper<R>) => {
   const photo = () => reference("photos");
   const block = z.discriminatedUnion("type", [
     z

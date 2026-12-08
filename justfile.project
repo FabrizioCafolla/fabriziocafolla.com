@@ -68,6 +68,11 @@ check-offline:
     yarn format
     yarn test:unit
 
+# Type check of the whole site
+[group('quality')]
+typecheck:
+    yarn astro check
+
 # Dependency audit
 [group('quality')]
 audit:

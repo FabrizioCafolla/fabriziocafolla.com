@@ -21,8 +21,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
   permission.
 - `LICENSE`: MIT covers the source code only.
 
+### Fixed
+
+- The structured data of an article has its headline and publication date.
+
 ### Changed
 
+- `just typecheck` runs `astro check`; the types of the content references and of the map
+  library are declared.
 - An article is shared with its cover.
 - Content images are static files in `public/assets/img/`, with versions written once by
   `just images`; the build generates none.
