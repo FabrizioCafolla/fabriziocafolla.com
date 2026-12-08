@@ -1,5 +1,6 @@
 // Blocks marked data-reveal, and each block of a data-reveal-each, fade in as they first enter the
-// viewport; an image fades in when it is decoded. Once all blocks have appeared the page is
+// viewport; an image further down fades in when it is decoded. An image of the first screen has
+// no fade of its own: it would delay the largest paint of the page. Once all blocks have appeared the page is
 // remembered for the session and shows without the effect.
 const root = document.documentElement;
 const blocks = [
@@ -13,6 +14,11 @@ const pending = (block: Element) =>
 if (root.classList.contains("reveal")) {
   for (const img of document.querySelectorAll<HTMLImageElement>("main picture img")) {
     const show = () => img.classList.add("decoded");
+    if (img.getClientRects().length && img.getBoundingClientRect().top < innerHeight) {
+      img.style.transition = "none";
+      show();
+      continue;
+    }
     const decode = () => void img.decode().then(show, show);
     if (img.complete) decode();
     else {

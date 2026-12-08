@@ -23,6 +23,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Fixed
 
+- The images of the first screen have no fade of their own, which delayed the largest paint.
 - The structured data of an article has its headline and publication date.
 
 ### Changed

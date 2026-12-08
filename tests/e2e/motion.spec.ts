@@ -121,7 +121,7 @@ test("without JavaScript everything is visible", async ({ browser, baseURL }) =>
   await context.close();
 });
 
-test("the blocks of an article appear one by one, an image once decoded", async ({ page }) => {
+test("the blocks of an article appear one by one, a later image once decoded", async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((done) => (release = done));
   await page.route(/\/assets\/img\/.*\.avif$/, async (route) => {
@@ -129,18 +129,23 @@ test("the blocks of an article appear one by one, an image once decoded", async 
     await route.continue();
   });
   // Tall enough for the cover and the first paragraphs.
-  await page.setViewportSize({ width: 1280, height: 1400 });
-  await page.goto("/column/life-and-tech/terraform-a-deep-dive", {
+  await page.setViewportSize({ width: 1280, height: 2400 });
+  await page.goto("/column/life-and-tech/roadtrip-southern-morocco", {
     waitUntil: "domcontentloaded",
   });
-  const cover = page.locator(".prose picture img").first();
-  const box = await cover.boundingBox();
+  const images = page.locator("main picture img");
+  // The first screen has no fade of its own.
+  await expect(images.first()).toHaveCSS("opacity", "1");
+  const later = images.last();
+  const size = () => later.evaluate((img: HTMLImageElement) => [img.offsetWidth, img.offsetHeight]);
+  const box = await size();
   await expect(page.locator(".prose > .in").first()).toHaveCSS("opacity", "1");
-  await expect(cover).toHaveCSS("opacity", "0");
+  await expect(later).toHaveCSS("opacity", "0");
   expect(await page.locator(".prose > :not(.in)").count()).toBeGreaterThan(5);
   release();
-  await expect(cover).toHaveCSS("opacity", "1");
-  expect(await cover.boundingBox()).toEqual(box);
+  await later.scrollIntoViewIfNeeded();
+  await expect(later).toHaveCSS("opacity", "1");
+  expect(await size()).toEqual(box);
 });
 
 test("after a page change and back, nothing is stuck hidden", async ({ page }) => {
