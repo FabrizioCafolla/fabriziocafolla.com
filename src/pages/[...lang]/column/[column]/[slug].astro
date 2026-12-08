@@ -3,6 +3,7 @@ import StructuredData from "@walle/components/features/StructuredData.astro";
 import { calculateReadingTime } from "@walle/utils/helpers";
 import { articleJsonLd } from "@walle/utils/structured-data";
 import { render } from "astro:content";
+import { socialOf } from "../../../../../scripts/content/images.mjs";
 import BodyImage from "../../../../components/BodyImage.astro";
 import BodyQuote from "../../../../components/BodyQuote.astro";
 import KindMark from "../../../../components/KindMark.astro";
@@ -60,6 +61,7 @@ const back = {
       publishDate,
       author: author ?? "Fabrizio Cafolla",
       url: Astro.url.href,
+      image: image && new URL(socialOf(image), Astro.site).href,
     })}
   />
   {kind === "poem" ? (
@@ -179,6 +181,7 @@ const back = {
     }
 
     .contents a {
+      min-height: 24px;
       color: var(--service);
     }
 
