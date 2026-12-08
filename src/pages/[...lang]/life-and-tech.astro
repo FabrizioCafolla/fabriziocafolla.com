@@ -54,7 +54,9 @@ const groups = [
                 {data.name}{" "}
                 <span class="role">{data.role ? t(roles[data.role]) : data.language}</span>
               </h3>
-              <p>{pick(data.description, lang)}</p>
+              <p lang={data.description?.[lang] ? undefined : "en"}>
+                {pick(data.description, lang)}
+              </p>
               <div class="lk">
                 {links(data.links).map(({ url, label }) => (
                   <a href={url} rel="noopener" target="_blank">
@@ -75,7 +77,7 @@ const groups = [
           <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
           <div>
             <h3>
-              {data.title}
+              <span lang={lang === "en" ? undefined : "en"}>{data.title}</span>
               <KindMark label={t(`mark.${data.type}`)} />
             </h3>
             <span class="role">
