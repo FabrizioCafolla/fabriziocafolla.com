@@ -31,7 +31,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - Contact page and the facts of a photo project are centred on the page.
 - The tech column is at `/column/life-and-tech`; every `/column/tech` address redirects to it.
 - New visual identity.
-- The home portrait is not cropped to a circle, is larger and drawn in moving ink particles.
+- The home portrait is round, larger and drawn in moving ink particles.
 - The site icon is the portrait, as `favicon.ico`, PNG icons and the iOS icon.
 - The change of view on the Art page and the column filters are shown as boxes, the chosen one
   filled.

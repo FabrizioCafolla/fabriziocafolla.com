@@ -39,6 +39,20 @@ it("every content image is within the limit and has its versions, and no others"
   expect([...variants].sort()).toEqual(wanted.sort());
 });
 
+it("the portrait is round: nothing is drawn outside the circle", async () => {
+  const { data, info } = await sharp("public/assets/img/profile.webp")
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const radius = info.width / 2;
+  let outside = 0;
+  for (let y = 0; y < info.height; y++)
+    for (let x = 0; x < info.width; x++)
+      if (Math.hypot(x - radius, y - radius) > radius + 2 && data[(y * info.width + x) * 4 + 3] > 8)
+        outside += 1;
+  expect(outside).toBe(0);
+});
+
 it("every image named by the content exists", () => {
   const missing = files("src/content")
     .filter((file) => /\.(ya?ml|mdx?)$/.test(file))

@@ -44,8 +44,8 @@ PNG icons of 16, 32, 48 and 96 px and the 180 px iOS icon.
   is for screen readers.
 - The sentence under the title of Art and Tech is a quotation: italic `clamp(21px, 1.9vw, 27px)`,
   `36ch` at most, centred, lines balanced, quote marks in the accent colour, no line below it.
-- Home: portrait and menu on the axis of the page. The portrait is not cropped, 520px wide at
-  most and smaller on short windows, so that the rights notice stays on the first screen.
+- Home: portrait and menu on the axis of the page. The portrait is round (cut in the image file itself, so the particles
+  and the image without JavaScript are the same), 520px wide at most and smaller on short windows, so that the rights notice stays on the first screen.
 - One column up to 700px.
 - Photographs keep their shape; the mosaic has two, three or four columns by available width.
 
