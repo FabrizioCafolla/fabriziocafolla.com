@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Added
 
+- Particle effect for any image (`effect` on `Photograph` and `BodyImage`, `ParticleEffect`), with
+  parameters and presets in `src/configs/particles.ts` and a playground in `just dev`.
 - "All rights reserved" in the footer and in the page metadata; text and data mining reserved;
   AI training crawlers disallowed in `robots.txt`.
 - `just cover` and the `generate-image` skill, for article covers.
@@ -22,6 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Changed
 
 - New visual identity.
+- The home portrait is not cropped to a circle, is larger and drawn in moving ink particles.
 - The site icon is the portrait, as `favicon.ico`, PNG icons and the iOS icon.
 - The change of view on the Art page and the column filters are shown as boxes, the chosen one
   filled.

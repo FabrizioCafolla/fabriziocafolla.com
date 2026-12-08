@@ -15,7 +15,8 @@ generated social images.
 | `src/content/`          | content, one file per entry                                   |
 | `src/content.config.ts` | collections                                                   |
 | `src/utils/`            | schemas, lists, URLs, labels, social image template           |
-| `src/configs/`          | site, theme, navigation, interface strings                    |
+| `src/configs/`          | site, theme, navigation, interface strings, particle effect   |
+| `src/playground/`       | pages of `astro dev` only (`astro.config.mjs`)                |
 | `src/styles/global.css` | site styles                                                   |
 | `src/assets/`           | images the build processes, fonts for social images           |
 | `public/`               | served as is: icons, manifest, fonts, slides                  |
@@ -69,6 +70,30 @@ Images:
   photograph of a project.
 - A body image given as a URL or a `public/` path stops the build.
 - No published image file is larger than 500 KB (build test).
+
+## Particle effect
+
+| File                                  | Contents                                           |
+| ------------------------------------- | -------------------------------------------------- |
+| `src/configs/particles.ts`            | parameters, ranges, presets                        |
+| `src/components/ParticleEffect.astro` | wraps an image and adds the canvas                 |
+| `src/components/particles/config.ts`  | validation, effect names                           |
+| `src/components/particles/physics.ts` | seeded sampling, motion, projection (typed arrays) |
+| `src/components/particles/element.ts` | `<particle-effect>`: canvas, events, frame loop    |
+
+- Canvas 2D, no dependency. The script is loaded only by pages that render the effect; a page that
+  imports `Photograph` or `BodyImage` carries a few lines of its styles.
+- The image is the content; the canvas is hidden from assistive technology.
+- CSS (`@media (scripting: enabled)`) hides the image before any script runs. `data-fallback` on
+  the element shows it when the effect cannot start; a CSS delay shows it if the script never
+  arrives.
+- Sampling starts when the image is in view; the animation stops out of view and in a hidden tab,
+  and with reduced motion one still frame is drawn.
+- The browser does not count a canvas or a transparent image as the largest contentful paint: the
+  LCP of such a page is that of its text.
+- At most 48,000 sampled cells (20,000 on touch screens), half of them particles; device pixel
+  ratio capped at 2; a machine under about 45 frames a second gets fewer, twice at most.
+- The relief is a formula for the home portrait, not a reconstruction of a face.
 
 ## Rights
 

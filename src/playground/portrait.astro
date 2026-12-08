@@ -1,0 +1,249 @@
+---
+// Tuning page of the particle effect. Served by `astro dev` only (see astro.config.mjs).
+import { Image } from "astro:assets";
+import photo from "../assets/photos/teide.jpg";
+import profile from "../assets/profile.webp";
+import ParticleEffect from "../components/ParticleEffect.astro";
+import { effectConfig, KEYS, SEED } from "../components/particles/config";
+import { parameters, presets } from "../configs/particles";
+
+const start = effectConfig("portrait");
+const names = ["particles", ...Object.keys(presets)];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Particle effect playground</title>
+  </head>
+  <body>
+    <main>
+      <h1>Particle effect playground</h1>
+      <section id="stage">
+        <ParticleEffect class="tuned" effect="portrait" size="520px">
+          <Image src={profile} alt="Fabrizio Cafolla" width={1040} />
+        </ParticleEffect>
+      </section>
+      <section>
+        <p>
+          <output id="count">0</output> particles, <output id="fps">0</output> fps
+        </p>
+        <p>
+          <label>
+            <input type="checkbox" id="dark" /> dark background
+          </label>
+        </p>
+        <div class="buttons">
+          {names.map((name) => (
+            <button type="button" data-preset={name}>
+              {name}
+            </button>
+          ))}
+          <button type="button" id="reset">
+            reset
+          </button>
+        </div>
+        <form id="controls">
+          <label>
+            size <output>520</output>
+            <input type="range" name="size" min="160" max="720" step="10" value="520" />
+          </label>
+          <label>
+            seed
+            <input type="number" name="seed" value={SEED} />
+          </label>
+          {KEYS.map((key) => (
+            <label>
+              {key} <output>{start[key]}</output>
+              <input
+                type="range"
+                name={key}
+                min={parameters[key].min}
+                max={parameters[key].max}
+                step={parameters[key].step}
+                value={start[key]}
+              />
+            </label>
+          ))}
+        </form>
+        <p>
+          Preset block for <code>src/configs/particles.ts</code>
+        </p>
+        <button type="button" id="copy">
+          copy
+        </button>
+        <textarea id="block" readonly rows="16" aria-label="preset block"></textarea>
+      </section>
+      <section id="other">
+        <h2>A second image, flat preset</h2>
+        <ParticleEffect class="second" effect="flat" size="520px">
+          <Image src={photo} alt="Teide" width={1040} />
+        </ParticleEffect>
+      </section>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { DEFAULTS, type Effect, effectConfig, KEYS } from "../components/particles/config";
+  import type { ParticleEffectElement } from "../components/particles/element";
+
+  const tuned = document.querySelector<ParticleEffectElement>(".tuned")!;
+  const form = document.querySelector<HTMLFormElement>("#controls")!;
+  const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const output = (selector: string) => document.querySelector<HTMLOutputElement>(selector)!;
+  const block = document.querySelector<HTMLTextAreaElement>("#block")!;
+  let preset = "portrait";
+
+  const update = () => {
+    tuned.style.width = `min(100%, ${input("size").value}px)`;
+    const next = Object.fromEntries(KEYS.map((key) => [key, input(key).value]));
+    const config = tuned.configure!({ ...next, seed: input("seed").value });
+    for (const range of form.querySelectorAll<HTMLInputElement>("input[type=range]"))
+      range.parentElement!.querySelector("output")!.value = range.value;
+    // What differs from the defaults, ready to paste inside `presets`.
+    const values = KEYS.filter((key) => config[key] !== DEFAULTS[key]).map(
+      (key) => `    ${key}: ${config[key]},\n`
+    );
+    const name = preset === "particles" ? "custom" : preset;
+    block.value = `  ${name}: {\n${values.join("")}  },`;
+  };
+  const apply = (name: string) => {
+    preset = name;
+    const values = effectConfig(name as Effect);
+    for (const key of KEYS) input(key).value = String(values[key]);
+    update();
+  };
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-preset]"))
+    button.addEventListener("click", () => apply(button.dataset.preset!));
+  document.querySelector("#reset")!.addEventListener("click", () => {
+    form.reset();
+    apply("portrait");
+  });
+  document
+    .querySelector("#dark")!
+    .addEventListener("change", (event) =>
+      document
+        .querySelector("#stage")!
+        .classList.toggle("dark", (event.target as HTMLInputElement).checked)
+    );
+  document
+    .querySelector("#copy")!
+    .addEventListener("click", () => navigator.clipboard.writeText(block.value));
+
+  let frames = 0;
+  setInterval(() => {
+    const stats = tuned.stats;
+    if (!stats) return;
+    output("#count").value = String(stats.count);
+    output("#fps").value = String(Math.max(0, stats.frames - frames));
+    frames = stats.frames;
+  }, 1000);
+  customElements.whenDefined("particle-effect").then(update);
+</script>
+
+<style>
+  body {
+    margin: 0;
+    padding: 16px;
+    background: #ffffff;
+    color: #09100f;
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  h1,
+  #other {
+    grid-column: 1 / -1;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 17px;
+  }
+
+  #stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    justify-items: center;
+    padding: 15% 10px;
+    overflow: clip;
+    border: 1px solid #e8e8e8;
+  }
+
+  #stage.dark {
+    background: #09100f;
+  }
+
+  /* Far enough to be out of view until scrolled to. */
+  #other {
+    margin-top: 100vh;
+    overflow: clip;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid #2e8b7a;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-block: 16px;
+  }
+
+  label input[type="range"],
+  label input[type="number"] {
+    display: block;
+    width: 100%;
+    accent-color: #2e8b7a;
+  }
+
+  textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 8px;
+    font: 12px/1.5 monospace;
+  }
+
+  @media (max-width: 700px) {
+    main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #stage {
+      position: static;
+    }
+  }
+</style>

@@ -6,32 +6,43 @@ import type { Photo } from "../utils/collections";
 import { text } from "../utils/labels";
 import { langOf } from "../utils/urls";
 import Caption from "./Caption.astro";
+import ParticleEffect from "./ParticleEffect.astro";
+import type { Config, Effect } from "./particles/config";
 
 interface Props extends HTMLAttributes<"figure"> {
   photo: Photo;
   sizes: string;
   /** The main image of the page: loaded at once. */
   main?: boolean;
+  /** Particle effect on the image: "particles" or a preset of src/configs/particles.ts. */
+  effect?: Effect;
+  /** Values that replace those of the effect. */
+  effectOptions?: Partial<Config>;
 }
 
-const { photo, sizes, main, class: className, ...rest } = Astro.props;
+const { photo, sizes, main, effect, effectOptions, class: className, ...rest } = Astro.props;
 const { image, title, place, year } = photo.data;
 const alt = `${title ?? text(langOf(Astro.currentLocale))("photo.untitled")}, ${place}, ${year}`;
 const large = await getImage({ src: image, width: Math.min(image.width, 2000), format: "webp" });
+// Rendered, and its script loaded, only where an effect is asked for.
+const Frame = effect ? ParticleEffect : Fragment;
+const frame = effect && { effect, ...effectOptions };
 ---
 
 <figure class:list={["photograph", className]} {...rest}>
   <a href={large.src} data-photo={photo.id}>
-    <Picture
-      src={image}
-      alt={alt}
-      width={Math.min(image.width, 1600)}
-      widths={[400, 800, 1200, 1600].filter((width) => width <= image.width)}
-      sizes={sizes}
-      formats={["avif", "webp"]}
-      loading={main ? "eager" : "lazy"}
-      fetchpriority={main ? "high" : "auto"}
-    />
+    <Frame {...frame}>
+      <Picture
+        src={image}
+        alt={alt}
+        width={Math.min(image.width, 1600)}
+        widths={[400, 800, 1200, 1600].filter((width) => width <= image.width)}
+        sizes={sizes}
+        formats={["avif", "webp"]}
+        loading={main ? "eager" : "lazy"}
+        fetchpriority={main ? "high" : "auto"}
+      />
+    </Frame>
   </a>
   <figcaption>
     <Caption title={title} place={place} year={year} />

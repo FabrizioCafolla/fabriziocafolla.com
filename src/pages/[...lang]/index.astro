@@ -3,6 +3,7 @@ import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro"
 import StructuredData from "@walle/components/features/StructuredData.astro";
 import { Image } from "astro:assets";
 import profile from "../../assets/profile.webp";
+import ParticleEffect from "../../components/ParticleEffect.astro";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { text } from "../../utils/labels";
@@ -40,17 +41,15 @@ const person = {
     <h1 class="visually-hidden">Fabrizio Cafolla</h1>
     <div class="hero">
       <div class:list={["cols", { alone: !sentence }]} data-reveal>
-        <Image
-          class="me"
-          src={profile}
-          alt="Fabrizio Cafolla"
-          width={640}
-          height={640}
-          widths={[160, 320, 640, 800]}
-          sizes="(max-width: 700px) 40vw, 320px"
-          fetchpriority="high"
-          loading="eager"
-        />
+        <ParticleEffect class="me" effect="portrait">
+          <Image
+            src={profile}
+            alt="Fabrizio Cafolla"
+            widths={[320, 640]}
+            sizes="(max-width: 700px) 90vw, 520px"
+            priority
+          />
+        </ParticleEffect>
         {sentence && <p>{sentence}</p>}
       </div>
       <nav class="home-menu" aria-label={t("menu.nav")} data-reveal>
@@ -93,7 +92,7 @@ const person = {
       display: grid;
       align-content: center;
       justify-items: center;
-      gap: clamp(36px, 5vw, 64px);
+      gap: clamp(24px, 3vw, 40px);
       padding-block: clamp(16px, 4.5svh, 80px);
     }
 
@@ -106,15 +105,19 @@ const person = {
     }
 
     .home .cols.alone {
-      grid-template-columns: minmax(0, 320px);
+      grid-template-columns: minmax(0, 520px);
       justify-content: center;
     }
 
+    /* The portrait takes the height left by the rest of the page, so that the rights notice
+       stays on the first screen. */
+    body:has(.home) .legal-links {
+      margin-top: 24px;
+    }
+
     .home .me {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 50%;
+      width: min(100%, 520px, max(240px, 100svh - 350px));
+      margin-inline: auto;
     }
 
     .home .cols p {

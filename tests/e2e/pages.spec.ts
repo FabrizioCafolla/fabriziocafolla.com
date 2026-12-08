@@ -259,14 +259,35 @@ test("home: intro once per session, no biography, only Michelangelus", async ({ 
   expect(fonts.filter((url) => !url.includes("/Michelangelus-"))).toEqual([]);
 });
 
-test("home: language at the top left, round portrait", async ({ page }) => {
+test("home: language at the top left, portrait and menu on the axis of the page", async ({
+  page,
+}) => {
   await still(page);
-  await page.goto("/");
-  const language = (await page.locator(".language-switcher").boundingBox())!;
-  const portrait = page.locator(".home .me");
-  expect(language.x).toBeLessThan(100);
-  expect(language.y).toBeLessThan((await portrait.boundingBox())!.y);
-  await expect(portrait).toHaveCSS("border-radius", "50%");
+  for (const path of ["/", "/it"])
+    for (const [width, height] of [
+      [1440, 900],
+      [1440, 760],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      const language = (await page.locator(".language-switcher").boundingBox())!;
+      const portrait = (await page.locator(".home .me").boundingBox())!;
+      expect(language.x).toBeLessThan(100);
+      expect(language.y).toBeLessThan(portrait.y);
+      // The words of the menu, from the first letter to the last.
+      const menu = await page.evaluate(() => {
+        const words = [...document.querySelectorAll(".home-menu a")].map((link) => {
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          return range.getBoundingClientRect();
+        });
+        return (words[0].left + words[words.length - 1].right) / 2;
+      });
+      const middle = await page.evaluate(() => document.documentElement.clientWidth / 2);
+      expect(Math.abs(portrait.x + portrait.width / 2 - middle)).toBeLessThan(1);
+      expect(Math.abs(menu - middle)).toBeLessThan(1.5);
+    }
 });
 
 test("inner pages: the title in the bar, headings on one third of the width", async ({ page }) => {

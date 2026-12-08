@@ -44,6 +44,8 @@ PNG icons of 16, 32, 48 and 96 px and the 180 px iOS icon.
   is for screen readers.
 - The sentence under the title of Art and Tech is a quotation: italic `clamp(21px, 1.9vw, 27px)`,
   `36ch` at most, centred, lines balanced, quote marks in the accent colour, no line below it.
+- Home: portrait and menu on the axis of the page. The portrait is not cropped, 520px wide at
+  most and smaller on short windows, so that the rights notice stays on the first screen.
 - One column up to 700px.
 - Photographs keep their shape; the mosaic has two, three or four columns by available width.
 
@@ -63,6 +65,9 @@ Focus: 1px `--accent` outline, 4px offset.
 ## Motion
 
 - First visit of the session on the home: the name, 2.7s, then the page.
+- The home portrait is drawn in ink particles: a slight motion at rest, pushed by the pointer,
+  springing back. No glow, no other colour, nothing but teal and white. The photograph is not
+  shown first. With reduced motion the particles are still.
 - Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen.
 - Every block of a page carries `data-reveal`, from the header to the footer; not applied in print.
 - The items of the header menu slide in, 70ms apart.
@@ -73,17 +78,18 @@ Focus: 1px `--accent` outline, 4px offset.
 
 ## Components
 
-| Component       | What                                                                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `SiteHeader`    | language, page title, menu                                                                                              |
-| `IndexMenu`     | "Menu": Art, Life & Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
-| `SiteFooter`    | Home and legal links                                                                                                    |
-| `SectionRow`    | heading, if any, and content on the `.row` grid                                                                         |
-| `Photograph`    | a photograph with caption, linked to its large version                                                                  |
-| `PhotoMosaic`   | staggered columns of photographs                                                                                        |
-| `ProjectBlocks` | the blocks of a project: image, pair, text, side                                                                        |
-| `Caption`       | title, place, year                                                                                                      |
-| `ColumnList`    | dated list of writings                                                                                                  |
-| `ColumnFilters` | filter by kind or topic                                                                                                 |
-| `KindMark`      | the `.tag` mark                                                                                                         |
-| `BodyImage`     | an image of an article or page                                                                                          |
+| Component        | What                                                                                                                    |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `ParticleEffect` | an image drawn as moving ink particles, on request                                                                      |
+| `SiteHeader`     | language, page title, menu                                                                                              |
+| `IndexMenu`      | "Menu": Art, Life & Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
+| `SiteFooter`     | Home and legal links                                                                                                    |
+| `SectionRow`     | heading, if any, and content on the `.row` grid                                                                         |
+| `Photograph`     | a photograph with caption, linked to its large version                                                                  |
+| `PhotoMosaic`    | staggered columns of photographs                                                                                        |
+| `ProjectBlocks`  | the blocks of a project: image, pair, text, side                                                                        |
+| `Caption`        | title, place, year                                                                                                      |
+| `ColumnList`     | dated list of writings                                                                                                  |
+| `ColumnFilters`  | filter by kind or topic                                                                                                 |
+| `KindMark`       | the `.tag` mark                                                                                                         |
+| `BodyImage`      | an image of an article or page                                                                                          |

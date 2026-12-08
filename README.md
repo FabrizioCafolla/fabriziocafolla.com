@@ -101,6 +101,35 @@ against `evals/VISUAL_RUBRIC.md` of the skill. A third argument replaces the ren
 (JSON, explained in its `SKILL.md`). Agents get
 the skill with `harnessai sync`.
 
+### Particle effect
+
+Any image can be drawn as moving ink particles, in teal and white. Off unless asked for.
+
+```astro
+<Photograph photo={photo} sizes={sizes} effect="flat" />
+<BodyImage src={cover} effect="particles" effectOptions={{ radius: 60 }} />
+
+<ParticleEffect effect="portrait" size="520px">
+  <Image src={picture} alt="..." />
+</ParticleEffect>
+```
+
+`effect` is `particles` (the defaults) or the name of a preset. Parameters, ranges and presets are
+in `src/configs/particles.ts`; the home portrait uses `portrait`. Markdown images
+(`![alt](path)`) take no effect.
+
+To try values, run `just dev` and open `/playground/portrait`: move the controls, press "copy" and
+paste the block inside `presets`. The page does not exist in the build.
+
+With scripting the image itself is never shown: its room is kept and the particles are the first
+thing drawn there, still ones with reduced motion. The image shows as it is without JavaScript or
+canvas, in print, if it cannot be loaded or read, and if nothing is drawn within 5 seconds. The
+first drawing appears at once; `fadeIn` fades it in from the empty area.
+
+The effect suits images with a clear light and dark: colours are lost, and a large picture gets a
+coarse grain. `depth` raises a head-shaped relief in the middle: use the `flat` preset for other
+subjects. The image must fill its box (no `object-fit` crop, no rounded corners).
+
 ### Photo project
 
 ```bash
