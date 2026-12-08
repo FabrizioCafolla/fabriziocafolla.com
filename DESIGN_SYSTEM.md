@@ -75,8 +75,9 @@ Focus: 1px `--accent` outline, 4px offset.
 - The items of the header menu slide in, 70ms apart.
 - Mosaic: caption fades in and the photograph grows to 1.025 on hover. Captions always show on
   touch screens.
-- Touch areas are 44px: around the two languages without changing their look; in the table of
-  contents only on touch screens, where its entries are spaced for it.
+- Every target outside running text has a 44px touch area, larger than its visible mark and without
+  changing it; links inside a text keep their line. In the table of contents only on touch screens,
+  where its entries are spaced for it.
 - Page changes cross-fade where the browser supports view transitions.
 - With reduced motion there is no animation. Without JavaScript everything is visible.
 

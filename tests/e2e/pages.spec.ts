@@ -560,3 +560,50 @@ test("languages and contents have 44px touch areas", async ({ browser, baseURL }
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
   await context.close();
 });
+
+test("every target outside running text has a 44px touch area of its own", async ({
+  browser,
+  baseURL,
+}) => {
+  const missed: string[] = [];
+  for (const width of [1440, 390]) {
+    const context = await browser.newContext({
+      baseURL,
+      reducedMotion: "reduce",
+      viewport: { width, height: 900 },
+    });
+    const page = await context.newPage();
+    for (const path of ["/", "/art", "/life-and-tech", "/column/life-and-tech", "/contact"]) {
+      await page.goto(path);
+      const menu = page.locator(".index-menu button");
+      if (await menu.count()) {
+        await menu.click();
+        // The entries slide in.
+        await expect(page.locator(".index-menu li").last()).toHaveCSS("opacity", "1");
+      }
+      const found = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll<HTMLElement>(
+            ".home-menu a, .legal-links a, .index-menu a, .index-menu button, .lk > a, .lk > button, .items a, .project-group h3 a, .profile a"
+          ),
+        ]
+          .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+          .flatMap((el) => {
+            el.scrollIntoView({ block: "center", behavior: "instant" });
+            const box = el.getBoundingClientRect();
+            const x = box.left + box.width / 2;
+            const y = box.top + box.height / 2;
+            const hits = [-21, 21].flatMap((dx) =>
+              [-21, 21].map((dy) => document.elementFromPoint(x + dx, y + dy))
+            );
+            return hits.every((hit) => hit === el || el.contains(hit))
+              ? []
+              : [`${el.textContent!.trim()} ${Math.round(box.width)}x${Math.round(box.height)}`];
+          })
+      );
+      missed.push(...found.map((item) => `${width} ${path}: ${item}`));
+    }
+    await context.close();
+  }
+  expect(missed).toEqual([]);
+});
