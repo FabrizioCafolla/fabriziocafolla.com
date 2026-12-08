@@ -4,6 +4,7 @@ import { calculateReadingTime } from "@walle/utils/helpers";
 import { articleJsonLd } from "@walle/utils/structured-data";
 import { render } from "astro:content";
 import BodyImage from "../../../../components/BodyImage.astro";
+import BodyQuote from "../../../../components/BodyQuote.astro";
 import KindMark from "../../../../components/KindMark.astro";
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
 import { getColumnEntries } from "../../../../utils/collections";
@@ -70,7 +71,7 @@ const back = {
         </time>
       </p>
       <div class="verses" data-reveal>
-        <Content components={{ img: BodyImage }} />
+        <Content components={{ img: BodyImage, blockquote: BodyQuote }} />
       </div>
       <p class="lk" data-reveal>
         <a href={back.url}>{back.label}</a>
@@ -111,7 +112,7 @@ const back = {
             {kind === "article" && cover && !inBody && (
               <BodyImage class="entry-cover" src={cover} main />
             )}
-            <Content components={{ img: BodyImage }} />
+            <Content components={{ img: BodyImage, blockquote: BodyQuote }} />
           </article>
           <p class="lk entry-back" data-reveal>
             <a href={back.url}>{back.label}</a>
@@ -193,6 +194,32 @@ const back = {
     .prose img {
       display: block;
       margin-inline: auto;
+    }
+
+    /* The opening mark above a quotation, on the left edge of its text. */
+    .entry-body .prose blockquote {
+      padding: 0.9em 1.4em;
+    }
+
+    .entry-body .prose blockquote::before {
+      content: none;
+    }
+
+    .entry-body .prose blockquote.marked::before {
+      content: "“";
+      position: static;
+      display: block;
+      height: 0.5em;
+      margin-bottom: 0.1em;
+      opacity: 1;
+      color: var(--accent);
+      font-style: normal;
+      font-size: 2.6em;
+      line-height: 1;
+    }
+
+    .entry-body .prose blockquote > :last-child {
+      margin-bottom: 0;
     }
 
     .entry-back {

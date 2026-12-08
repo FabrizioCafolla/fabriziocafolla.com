@@ -25,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 - New English sentences on the Art and Life & Tech pages.
 - Life & Tech is at `/life-and-tech`; `/tech` redirects to it.
+- Quotations in the articles open with a quotation mark above the text.
 - Contact page and the facts of a photo project are centred on the page.
 - The tech column is at `/column/life-and-tech`; every `/column/tech` address redirects to it.
 - New visual identity.
