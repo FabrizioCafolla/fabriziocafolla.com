@@ -60,3 +60,111 @@ build:
     just yarn install
     just yarn build
 # [walle:END]
+
+# Lint, formatting and unit tests (no network)
+[group('quality')]
+check-offline:
+    yarn lint
+    yarn format
+    yarn test:unit
+
+# Type check of the whole site
+[group('quality')]
+typecheck:
+    yarn astro check
+
+# Dependency audit
+[group('quality')]
+audit:
+    yarn npm audit --all --recursive --severity high
+
+# check-offline, the type check, the slow tests, then the audit
+[group('quality')]
+check: check-offline typecheck && audit
+    yarn test:slow
+
+# Build, then run the browser tests against the build
+[group('quality')]
+test-e2e *args:
+    just build
+    E2E_PREVIEW=1 E2E_PORT="${E2E_PORT:-4390}" yarn test:e2e {{args}}
+
+# Cookie check with the analytics service reachable (needs the network)
+[group('quality')]
+test-analytics:
+    E2E_ANALYTICS=1 just test-e2e tests/e2e/analytics.spec.ts
+
+# Versions of the images of public/assets/img, without metadata (--force makes them all again)
+[group('content')]
+images *args:
+    node scripts/content/variants.mjs {{ args }}
+
+# Add a photograph: resized copy without metadata in its project's folder of public/assets/img/photos, and its draft entry
+[group('content')]
+new-photo file place year title="" project="":
+    node scripts/content/new.mjs photo {{ quote(file) }} {{ quote(place) }} {{ quote(year) }} {{ quote(title) }} {{ quote(project) }}
+
+# Add an image to the body or cover of article or page <slug>
+[group('content')]
+new-image slug file:
+    node scripts/content/new.mjs image {{ quote(slug) }} {{ quote(file) }}
+
+# Two-colour cover of article <slug> from an image (needs uv; params: JSON for duotone.py)
+[group('content')]
+cover slug file params="":
+    node scripts/content/new.mjs cover {{ quote(slug) }} {{ quote(file) }} {{ quote(params) }}
+
+# New draft photo project with one image block
+[group('content')]
+new-project slug photo="":
+    node scripts/content/new.mjs project {{ quote(slug) }} {{ quote(photo) }}
+
+# Append a block (image, pair, text, side) to a project
+[group('content')]
+add-block project type *photos:
+    node scripts/content/new.mjs block {{ quote(project) }} {{ quote(type) }} {{ photos }}
+
+# New draft tech article (options: --date YYYY-MM-DD)
+[group('content')]
+new-article slug *options:
+    node scripts/content/new.mjs article {{ quote(slug) }} {{ options }}
+
+# New draft story (options: --date YYYY-MM-DD)
+[group('content')]
+new-story slug *options:
+    node scripts/content/new.mjs story {{ quote(slug) }} {{ options }}
+
+# New draft poem (options: --date YYYY-MM-DD)
+[group('content')]
+new-poem slug *options:
+    node scripts/content/new.mjs poem {{ quote(slug) }} {{ options }}
+
+# New draft talk (options: --date YYYY-MM-DD)
+[group('content')]
+new-talk slug *options:
+    node scripts/content/new.mjs talk {{ quote(slug) }} {{ options }}
+
+# New draft community or open source project
+[group('content')]
+new-tech-project slug:
+    node scripts/content/new.mjs tech-project {{ quote(slug) }}
+
+# New draft standalone page in English
+[group('content')]
+new-page slug:
+    node scripts/content/new.mjs page {{ quote(slug) }}
+
+# Italian version of column/<slug>, pages/<slug> or projects/<slug>
+[group('content')]
+translate target:
+    node scripts/content/new.mjs translate {{ quote(target) }}
+
+# New site component with typed props and its test
+[group('content')]
+new-component name:
+    node scripts/content/new.mjs component {{ quote(name) }}
+
+# Validate every content entry and reference
+[group('content')]
+content-check:
+    yarn vitest run --project fast tests/unit/content.test.ts

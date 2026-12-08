@@ -1,0 +1,157 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Photo, Project } from "../utils/collections";
+import { langOf, pick } from "../utils/urls";
+import Photograph from "./Photograph.astro";
+
+interface Props extends HTMLAttributes<"div"> {
+  blocks: Project["data"]["blocks"];
+  photo: (_ref: { id: string }) => Photo;
+}
+
+const { blocks, photo, class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+// The first block with a photograph holds the main image of the page.
+const first = blocks.find((block) => block.type !== "text");
+---
+
+<div class:list={["blocks", className]} {...rest}>
+  {blocks.map((block) => {
+    if (block.type === "image")
+      return (
+        <div class={`b-image size-${block.size} align-${block.align}`} data-reveal>
+          <Photograph
+            photo={photo(block.photo)}
+            sizes="(max-width: 700px) 100vw, 90vw"
+            main={block === first}
+          />
+        </div>
+      );
+    if (block.type === "pair")
+      return (
+        <div class="b-pair" data-reveal>
+          {block.photos.map((ref, index) => (
+            <Photograph
+              photo={photo(ref)}
+              sizes="(max-width: 700px) 100vw, 45vw"
+              main={block === first && index === 0}
+            />
+          ))}
+        </div>
+      );
+    if (block.type === "text")
+      return (
+        <div class="b-text" data-reveal>
+          <p>{pick(block.text, lang)}</p>
+        </div>
+      );
+    return (
+      <div class={`b-side side-${block.side}`} data-reveal>
+        <Photograph
+          photo={photo(block.photo)}
+          sizes="(max-width: 700px) 100vw, 55vw"
+          main={block === first}
+        />
+        {block.text && <p>{pick(block.text, lang)}</p>}
+      </div>
+    );
+  })}
+</div>
+
+<style is:global>
+  @layer site {
+    .blocks {
+      display: grid;
+      gap: clamp(56px, 9vw, 128px);
+    }
+
+    .b-image {
+      display: grid;
+    }
+
+    .size-s .photograph {
+      width: 34%;
+    }
+
+    .size-m .photograph {
+      width: 56%;
+    }
+
+    .size-l .photograph {
+      width: 78%;
+    }
+
+    .size-full .photograph {
+      width: 100%;
+    }
+
+    .align-left {
+      justify-items: start;
+    }
+
+    .align-center {
+      justify-items: center;
+    }
+
+    .align-right {
+      justify-items: end;
+    }
+
+    .b-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 40px);
+      align-items: end;
+    }
+
+    .b-text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap);
+    }
+
+    .b-text p {
+      grid-column: 2;
+      margin: 0;
+      font-size: clamp(19px, 1.9vw, 23px);
+      max-width: 50ch;
+    }
+
+    .b-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--gap);
+      align-items: end;
+    }
+
+    .side-right .photograph {
+      order: 2;
+    }
+
+    .b-side p {
+      margin: 0;
+      font-size: clamp(18px, 1.7vw, 21px);
+      max-width: 42ch;
+    }
+
+    @media (max-width: 700px) {
+      .b-pair,
+      .b-text,
+      .b-side {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .b-text p {
+        grid-column: 1;
+      }
+
+      .side-right .photograph {
+        order: 0;
+      }
+
+      .b-image .photograph {
+        width: 100%;
+      }
+    }
+  }
+</style>

@@ -48,28 +48,22 @@ pnpm-debug.log*
 # [START] Harness AI
 .harness-ai/lock
 .harness-ai/manifest.json
-.claude/agents/developer.md
-.claude/skills/agent-creator/
-.claude/skills/skill-creator/
-.claude/skills/developer-diagnosing-bugs/
-.claude/skills/developer-docker/
-.claude/skills/developer-framework-astro/
-.claude/skills/developer-github-actions/
-.claude/skills/developer-go/
-.claude/skills/developer-javascript/
-.claude/skills/developer-kubernetes/
-.claude/skills/developer-microservices-and-api/
-.claude/skills/developer-python/
-.claude/skills/developer-shell/
-.claude/skills/developer-tdd/
-.claude/skills/developer-terraform/
-.claude/skills/developer-typescript/
-.claude/skills/caveman/
-.claude/skills/developer-github-cli/
-.claude/skills/wikictl/
-.claude/skills/wikictl-read/
-.claude/skills/wikictl-create/
-.claude/skills/wikictl-edit/
-.claude/skills/wikictl-mcp/
-.claude/settings.local.json
 # [END] Harness AI
+
+# test output
+test-results/
+playwright-report/
+.test-content/
+
+# written by `harnessai sync`; only .harness-ai/skills/local/ is source
+.agents/
+.claude/agents/
+.claude/settings.local.json
+.claude/skills/*
+!.claude/skills/@walle
+.harness-ai/agents/
+.harness-ai/skills/default/
+.harness-ai/skills/local/**/.venv/
+.harness-ai/skills/local/**/__pycache__/
+.harness-ai/skills/local/generate-image/evals/run.json
+.harness-ai/skills/local/generate-image/evals/recheck.json

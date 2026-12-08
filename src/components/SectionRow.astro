@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  /** Absent on the first row of a page, whose title is in the header. */
+  title?: string;
+}
+
+const { title, class: className, ...rest } = Astro.props;
+---
+
+<section class:list={["row", className]} {...rest}>
+  {title && (
+    <h2 class="h" data-reveal>
+      {title}
+    </h2>
+  )}
+  <div>
+    <slot />
+  </div>
+</section>

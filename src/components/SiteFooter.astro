@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { rightsNotice } from "../utils/rights";
+import { href, langOf } from "../utils/urls";
+
+type Props = HTMLAttributes<"footer">;
+
+const { class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = text(lang);
+const links = [
+  ["/", t("home.nav")],
+  ["/privacy-policy", t("legal.privacy")],
+  ["/terms-and-conditions", t("legal.terms")],
+  ["/cookie-policy", t("legal.cookies")],
+];
+---
+
+<footer class:list={["legal-links", className]} data-reveal {...rest}>
+  {links.map(([path, name]) => (
+    <a href={href(path, lang)}>{name}</a>
+  ))}
+  <p>{rightsNotice(lang)}</p>
+</footer>
+
+<style>
+  @layer site {
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 18px;
+      font-size: 13px;
+      margin-top: clamp(48px, 7vw, 96px);
+    }
+
+    a {
+      color: var(--soft);
+      padding: 6px 0;
+    }
+
+    p {
+      flex-basis: 100%;
+      margin: 0;
+      padding: 6px 0;
+      text-align: center;
+      color: var(--soft);
+    }
+
+    a:hover {
+      color: var(--accent-text);
+    }
+  }
+</style>

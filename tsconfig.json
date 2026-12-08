@@ -6,7 +6,6 @@
     "baseUrl": ".",
     "paths": {
       "@walle/*": ["src/@walle/*"],
-      "@utils": ["src/utils/index.js"],
       "@styles/*": ["src/styles/*"],
       "@utils/*": ["src/utils/*"],
       "@content/*": ["src/content/*"],

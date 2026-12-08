@@ -1,0 +1,11 @@
+title:
+  en: Wayfarer
+  it: Viandante
+cover: god-lights
+blocks:
+  - { type: image, photo: peacevalley, size: full }
+  - { type: pair, photos: [teide, teide-night] }
+  - { type: image, photo: god-lights, size: m, align: center }
+  - { type: side, photo: blessed }
+  - { type: pair, photos: [blur, the-dying-city] }
+  - { type: side, photo: sand, side: right }

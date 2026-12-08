@@ -1,0 +1,8 @@
+name: openai-crawlers-ip-ranges
+group: open-source
+order: 3
+language: Shell
+description:
+  en: "Always-updated lists of OpenAI crawler IP addresses, for firewall rules, rate limiting and bot management."
+links:
+  github: https://github.com/FabrizioCafolla/openai-crawlers-ip-ranges

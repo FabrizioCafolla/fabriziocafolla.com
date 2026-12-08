@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { HTMLAttributes } from "astro/types";
+import type { ListItem } from "../utils/content";
+import { type LabelKey, text } from "../utils/labels";
+import { formatDate, href, langOf, columnPath } from "../utils/urls";
+import KindMark from "./KindMark.astro";
+
+interface Props extends HTMLAttributes<"ul"> {
+  items: ListItem<CollectionEntry<"column">>[];
+  /** Heading level of the entries: one below the heading of the list. */
+  level?: "h2" | "h3";
+}
+
+const { items, level: Heading = "h3", class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = text(lang);
+---
+
+<ul class:list={["items", className]} {...rest}>
+  {items.map(({ entry, slug, lang: target }) => (
+    <li data-kind={entry.data.kind} data-topics={entry.data.topics.join(" ")} data-reveal>
+      <a class="dated" href={href(columnPath(entry.data.column, slug), target)}>
+        <time datetime={entry.data.publishDate.toISOString().slice(0, 10)}>
+          {formatDate(entry.data.publishDate, lang)}
+        </time>
+        <Heading class="entry-title" lang={target === lang ? undefined : target}>
+          {entry.data.title}
+          {entry.data.column === "art" && <KindMark label={t(`mark.${entry.data.kind}`)} />}
+          {entry.data.topics.map((topic) => (
+            <KindMark label={t(`topic.${topic}` as LabelKey) ?? topic} />
+          ))}
+          {target !== lang && <KindMark label={t("mark.english")} />}
+        </Heading>
+      </a>
+    </li>
+  ))}
+</ul>

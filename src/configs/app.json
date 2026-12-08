@@ -3,15 +3,138 @@
   "website": {
     "title": "Fabrizio Cafolla",
     "description": "DevOps & Platform Engineer specializing in secure, scalable cloud solutions and CI/CD automation. Open-source advocate. Founder of European OpenSource and Italia Open-Source.",
-    "favicon": "/assets/favicon/favicon.svg",
-    "image": "/assets/img/logo/standard.svg",
     "robots": "index, follow",
-    "language": "en-GB"
+    "language": "en-GB",
+    "favicon": "/favicon.ico"
   },
   "astro": {
     "baseUrl": "https://fabriziocafolla.com",
     "basePath": "/",
     "trailingSlash": "never",
+    "redirects": {
+      "/art/life": "/art/wayfarer",
+      "/it/art/life": "/it/art/wayfarer",
+      "/tech": "/life-and-tech",
+      "/it/tech": "/it/life-and-tech",
+      "/column/tech": "/column/life-and-tech",
+      "/it/column/tech": "/it/column/life-and-tech",
+      "/column/tech/aspiring-digital-nomads": "/column/life-and-tech/aspiring-digital-nomads",
+      "/column/tech/beginning-of-the-journey": "/column/life-and-tech/beginning-of-the-journey",
+      "/column/tech/best-tools-and-apps": "/column/life-and-tech/best-tools-and-apps",
+      "/column/tech/chatgpt-a-new-era-of-ai": "/column/life-and-tech/chatgpt-a-new-era-of-ai",
+      "/column/tech/docker-buildkit-deep-dive": "/column/life-and-tech/docker-buildkit-deep-dive",
+      "/column/tech/europe-interrail-and-itinerant-travels": "/column/life-and-tech/europe-interrail-and-itinerant-travels",
+      "/column/tech/new-relic-101": "/column/life-and-tech/new-relic-101",
+      "/column/tech/open-ai-block-crawl-ips": "/column/life-and-tech/open-ai-block-crawl-ips",
+      "/column/tech/open-source-a-new-era": "/column/life-and-tech/open-source-a-new-era",
+      "/column/tech/open-source-day-2025": "/column/life-and-tech/open-source-day-2025",
+      "/column/tech/plan-your-first-slow-travel": "/column/life-and-tech/plan-your-first-slow-travel",
+      "/column/tech/roadtrip-north-sardinia": "/column/life-and-tech/roadtrip-north-sardinia",
+      "/column/tech/roadtrip-southern-morocco": "/column/life-and-tech/roadtrip-southern-morocco",
+      "/column/tech/terraform-a-deep-dive": "/column/life-and-tech/terraform-a-deep-dive",
+      "/column/tech/terraform-from-zero-to-best-practices": "/column/life-and-tech/terraform-from-zero-to-best-practices",
+      "/blog": "/column/life-and-tech",
+      "/blog/aspiring-digital-nomads": "/column/life-and-tech/aspiring-digital-nomads",
+      "/blog/beginning-of-the-journey": "/column/life-and-tech/beginning-of-the-journey",
+      "/blog/best-tools-and-apps": "/column/life-and-tech/best-tools-and-apps",
+      "/blog/chatgpt-a-new-era-of-ai": "/column/life-and-tech/chatgpt-a-new-era-of-ai",
+      "/blog/docker-buildkit-deep-dive": "/column/life-and-tech/docker-buildkit-deep-dive",
+      "/blog/europe-interrail-and-itinerant-travels": "/column/life-and-tech/europe-interrail-and-itinerant-travels",
+      "/blog/guides": "/column/life-and-tech",
+      "/blog/guides/latina": "/column/life-and-tech",
+      "/blog/guides/marocco-sud": "/column/life-and-tech",
+      "/blog/guides/milan": "/column/life-and-tech",
+      "/blog/guides/milano": "/column/life-and-tech",
+      "/blog/guides/morocco-south": "/column/life-and-tech",
+      "/blog/guides/north-sardinia": "/column/life-and-tech",
+      "/blog/guides/parigi": "/column/life-and-tech",
+      "/blog/guides/paris": "/column/life-and-tech",
+      "/blog/guides/sardegna-nord": "/column/life-and-tech",
+      "/blog/guides/sardinia-north": "/column/life-and-tech",
+      "/blog/guides/southern-morocco": "/column/life-and-tech",
+      "/blog/new-relic-101": "/column/life-and-tech/new-relic-101",
+      "/blog/on-the-road": "/column/life-and-tech",
+      "/blog/open-ai-block-crawl-ips": "/column/life-and-tech/open-ai-block-crawl-ips",
+      "/blog/open-source-a-new-era": "/column/life-and-tech/open-source-a-new-era",
+      "/blog/open-source-day-2025": "/column/life-and-tech/open-source-day-2025",
+      "/blog/plan-your-first-slow-travel": "/column/life-and-tech/plan-your-first-slow-travel",
+      "/blog/roadtrip-north-sardinia": "/column/life-and-tech/roadtrip-north-sardinia",
+      "/blog/roadtrip-southern-morocco": "/column/life-and-tech/roadtrip-southern-morocco",
+      "/blog/tech": "/column/life-and-tech",
+      "/blog/terraform-a-deep-dive": "/column/life-and-tech/terraform-a-deep-dive",
+      "/blog/terraform-from-zero-to-best-practices": "/column/life-and-tech/terraform-from-zero-to-best-practices",
+      "/photography": "/art"
+    },
     "analyticsScriptContent": "<!-- TWIPLA Tracking Code for https://fabriziocafolla.com --><script>(function(v,i,s,a,t){v[t]=v[t]||function(){(v[t].v=v[t].v||[]).push(arguments)};if(!v._visaSettings){v._visaSettings={}}v._visaSettings[a]={v:'1.0',s:a,a:'1',t:t};var b=i.getElementsByTagName('body')[0];var p=i.createElement('script');p.defer=1;p.async=1;p.src=s+'?s='+a;b.appendChild(p)})(window,document,'https://app-worker.visitor-analytics.io/main.js','161cea8a-a06d-11f1-9aa5-960004340fd3','va')</script><!-- TWIPLA Tracking Code for https://fabriziocafolla.com -->"
+  },
+  "i18n": {
+    "defaultLocale": "en",
+    "prefixDefaultLocale": false,
+    "locales": {
+      "en": {
+        "lang": "en-GB",
+        "label": "EN"
+      },
+      "it": {
+        "lang": "it-IT",
+        "label": "IT",
+        "labels": {
+          "skipLink": "Vai al contenuto",
+          "scrollableRegion": "Contenuto scorrevole",
+          "readingTime": "{duration} di lettura",
+          "viewer": {
+            "label": "Visore immagini",
+            "previous": "Precedente",
+            "next": "Successiva",
+            "close": "Chiudi",
+            "zoomIn": "Ingrandisci",
+            "zoomOut": "Riduci",
+            "position": "{i} di {n}"
+          },
+          "language": {
+            "nav": "Lingua"
+          },
+          "toc": {
+            "heading": "Indice",
+            "nav": "Navigazione dell'indice",
+            "loading": "Caricamento...",
+            "expanded": "Indice aperto",
+            "collapsed": "Indice chiuso",
+            "toggle": "Apri o chiudi l'indice",
+            "navigateTo": "Vai a: {title}",
+            "navigated": "Sezione raggiunta"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "navbar": "./src/components/SiteHeader.astro",
+    "footer": "./src/components/SiteFooter.astro"
+  },
+  "seo": {
+    "ogImage": {
+      "enabled": true,
+      "collections": ["column", "projects"],
+      "templates": {
+        "default": "./src/utils/og-template.ts",
+        "column": "./src/utils/og-template.ts",
+        "projects": "./src/utils/og-template.ts"
+      },
+      "fonts": [
+        {
+          "name": "Michelangelus",
+          "path": "./src/assets/og-fonts/Michelangelus-Regular.woff",
+          "weight": 400,
+          "style": "normal"
+        },
+        {
+          "name": "Michelangelus",
+          "path": "./src/assets/og-fonts/Michelangelus-Italic.woff",
+          "weight": 400,
+          "style": "italic"
+        }
+      ]
+    }
   }
 }

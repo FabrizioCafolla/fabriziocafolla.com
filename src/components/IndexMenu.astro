@@ -1,0 +1,163 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { href, langOf, sectionPath } from "../utils/urls";
+
+export type Section = "art" | "tech" | "contact";
+
+interface Props extends HTMLAttributes<"nav"> {
+  /** The current section, marked in the open menu. */
+  section?: Section;
+}
+
+const { section, class: className, ...rest } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = text(lang);
+const items = (["art", "tech", "contact"] as const).map((item) => ({
+  path: sectionPath(item),
+  label: t(`menu.${item}`),
+  current: item === section,
+}));
+---
+
+<nav class:list={["index-menu", className]} aria-label={t("menu.nav")} {...rest}>
+  <button type="button" aria-expanded="false">
+    {t("menu.nav")}
+  </button>
+  <ul>
+    {items.map((item, index) => (
+      <li style={`--i:${items.length - 1 - index}`}>
+        <a href={href(item.path, lang)} aria-current={item.current ? "true" : undefined}>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".index-menu").forEach((menu) => {
+    const button = menu.querySelector("button")!;
+    const set = (open: boolean) => {
+      menu.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => set(!menu.classList.contains("open")));
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") set(false);
+    });
+
+    // What the open list would run over (a long title, the languages) gives way to it.
+    const list = menu.querySelector("ul")!;
+    const header = menu.closest("header")!;
+    const measure = () => {
+      const open = list.getBoundingClientRect();
+      header.querySelectorAll<HTMLElement>(".page-title, .lang").forEach((other) => {
+        const range = document.createRange();
+        range.selectNodeContents(other);
+        const box = range.getBoundingClientRect();
+        other.classList.toggle(
+          "covered",
+          box.right > open.left - 16 && box.top < open.bottom && box.bottom > open.top
+        );
+      });
+    };
+    document.fonts.ready.then(measure);
+    window.addEventListener("resize", measure);
+  });
+</script>
+
+<style>
+  @layer site {
+    .index-menu {
+      position: relative;
+      font-size: clamp(14px, 1.3vw, 16px);
+    }
+
+    /* The list opens leftwards from the button, over the bar, without moving it. */
+    ul {
+      position: absolute;
+      z-index: 4;
+      right: 100%;
+      bottom: 0;
+      display: flex;
+      align-items: baseline;
+      gap: clamp(12px, 2.2vw, 32px);
+      margin: 0;
+      padding: 0 clamp(12px, 2.2vw, 32px) 0 0;
+      list-style: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    a,
+    button {
+      display: inline-block;
+      padding: 10px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: -0.06em;
+      border-bottom: 1px solid transparent;
+    }
+
+    a:hover,
+    a:focus-visible,
+    a[aria-current="true"],
+    button:hover,
+    .open button {
+      color: var(--accent-text);
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    li {
+      opacity: 0;
+      transform: translateX(10px);
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: calc(var(--i) * 70ms);
+    }
+
+    .open ul,
+    .index-menu:has(:focus-visible) ul {
+      pointer-events: auto;
+    }
+
+    .open li,
+    .index-menu:has(:focus-visible) li {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Touch screens keep :hover after a tap, which would hold the menu open. */
+    @media (hover: hover) {
+      .index-menu:hover ul {
+        pointer-events: auto;
+      }
+
+      .index-menu:hover li {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* The whole row has to fit beside the button on the narrowest phones. */
+    @media (max-width: 359px) {
+      .index-menu {
+        font-size: 12px;
+      }
+
+      ul {
+        gap: 8px;
+        padding-right: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      li {
+        transition: none;
+      }
+    }
+  }
+</style>

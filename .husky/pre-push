@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
 cd "$(dirname -- "$0")/.." || exit 1
 
-yarn lint && yarn test:unit
+# Everything that needs no network; the audit runs in `just check`.
+just check-offline

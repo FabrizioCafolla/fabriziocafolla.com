@@ -1,0 +1,106 @@
+---
+// A photograph at its own shape, linked to its large version.
+import type { HTMLAttributes } from "astro/types";
+import type { Photo } from "../utils/collections";
+import { text } from "../utils/labels";
+import { langOf } from "../utils/urls";
+import { viewerImage } from "../utils/viewer";
+import Caption from "./Caption.astro";
+import ParticleEffect from "./ParticleEffect.astro";
+import type { Config, Effect } from "./particles/config";
+import Picture from "./Picture.astro";
+
+interface Props extends HTMLAttributes<"figure"> {
+  photo: Photo;
+  sizes: string;
+  /** The main image of the page: loaded at once. */
+  main?: boolean;
+  /** Loaded at once: on the first screen. */
+  eager?: boolean;
+  /** Particle effect on the image: "particles" or a preset of src/configs/particles.ts. */
+  effect?: Effect;
+  /** Values that replace those of the effect. */
+  effectOptions?: Partial<Config>;
+  /** Position in the viewer, when the document order is not the reading order. */
+  order?: number;
+}
+
+const {
+  photo,
+  sizes,
+  main,
+  effect,
+  effectOptions,
+  order,
+  eager,
+  class: className,
+  ...rest
+} = Astro.props;
+const { image, title, place, year } = photo.data;
+const name = title ?? text(langOf(Astro.currentLocale))("photo.untitled");
+const alt = `${name}, ${place}, ${year}`;
+const large = await viewerImage(image);
+// Rendered, and its script loaded, only where an effect is asked for.
+const Frame = effect ? ParticleEffect : Fragment;
+const frame = effect && { effect, ...effectOptions };
+---
+
+<figure class:list={["photograph", className]} {...rest}>
+  <a
+    {...large}
+    data-photo={photo.id}
+    data-viewer="photos"
+    data-viewer-title={name}
+    data-viewer-caption={`${place} · ${year}`}
+    data-viewer-order={order}
+  >
+    <Frame {...frame}>
+      <Picture
+        src={image}
+        alt={alt}
+        sizes={sizes}
+        main={main}
+        {...(eager && { loading: "eager" })}
+      />
+    </Frame>
+  </a>
+  <figcaption>
+    <Caption title={title} place={place} year={year} />
+  </figcaption>
+</figure>
+
+<style is:global>
+  @layer site {
+    .photograph {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .photograph a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .photograph img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 16px;
+      font-size: 15px;
+      color: var(--mute);
+    }
+
+    .caption i {
+      color: var(--ink);
+      font-size: 18px;
+    }
+  }
+</style>

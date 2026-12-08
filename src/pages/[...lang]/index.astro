@@ -1,0 +1,198 @@
+---
+import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro";
+import StructuredData from "@walle/components/features/StructuredData.astro";
+import ParticleEffect from "../../components/ParticleEffect.astro";
+import Picture from "../../components/Picture.astro";
+import { person } from "../../configs/business";
+import texts from "../../configs/texts.json";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { text } from "../../utils/labels";
+import { href, langOf, langParams, sectionPath } from "../../utils/urls";
+
+export const getStaticPaths = langParams;
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const sentence = texts[lang].home;
+const profile = "/assets/img/profile.webp";
+const { description } = person;
+const structuredData = {
+  "@type": "Person",
+  name: "Fabrizio Cafolla",
+  jobTitle: person.jobTitle,
+  description,
+  url: new URL("/", Astro.site).href,
+  image: new URL(profile, Astro.site).href,
+  sameAs: [person.linkedin.url, person.github, person.sessionize],
+};
+---
+
+<SiteLayout title={t("home.nav")} description={description} header={false}>
+  <StructuredData data={structuredData} />
+  <div class="intro" aria-hidden="true">
+    <span>Fabrizio Cafolla</span>
+  </div>
+  <div class="home">
+    <LanguageSwitcher translations={["en", "it"]} data-reveal />
+    <h1 class="sr-only">Fabrizio Cafolla</h1>
+    <div class="hero">
+      <div class:list={["cols", { alone: !sentence }]} data-reveal>
+        <ParticleEffect class="me" effect="portrait">
+          <Picture
+            src={profile}
+            alt="Fabrizio Cafolla"
+            sizes="(max-width: 700px) 90vw, 520px"
+            main
+          />
+        </ParticleEffect>
+        {sentence && <p>{sentence}</p>}
+      </div>
+      <nav class="home-menu" aria-label={t("menu.nav")} data-reveal>
+        {(["art", "tech", "contact"] as const).map((section) => (
+          <a href={href(sectionPath(section), lang)}>{t(`menu.${section}`)}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</SiteLayout>
+
+{/* The name shows once per session, before the page; never with reduced motion or without JavaScript. */}
+<script is:inline>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("intro")) {
+    sessionStorage.setItem("intro", "1");
+    document.querySelector(".intro").classList.add("play");
+  }
+</script>
+
+<style is:global>
+  @layer site {
+    .home {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .home .hero {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(24px, 3vw, 40px);
+      padding-block: clamp(16px, 4.5svh, 80px);
+    }
+
+    .home .cols {
+      width: min(100%, 1040px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap);
+      align-items: center;
+    }
+
+    .home .cols.alone {
+      grid-template-columns: minmax(0, 520px);
+      justify-content: center;
+    }
+
+    /* The portrait takes the height left by the rest of the page, so that the rights notice
+       stays on the first screen. */
+    body:has(.home) .legal-links {
+      margin-top: 24px;
+    }
+
+    .home .me {
+      width: min(100%, 520px, max(240px, 100svh - 350px));
+      margin-inline: auto;
+    }
+
+    .home .cols p {
+      margin: 0;
+      font-size: clamp(18px, 1.8vw, 22px);
+      max-width: 46ch;
+    }
+
+    .home-menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(22px, 5vw, 56px);
+      font-size: clamp(15px, 1.5vw, 19px);
+    }
+
+    .home-menu a {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: -0.06em;
+      padding: 10px 0 4px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .home-menu a:hover,
+    .home-menu a:focus-visible {
+      color: var(--accent-text);
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--ground);
+      font-style: italic;
+      font-size: clamp(36px, 6vw, 84px);
+      letter-spacing: var(--name-spacing);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .intro.play {
+      animation: intro-ground 2.7s ease forwards;
+    }
+
+    .intro.play span {
+      animation: intro-name 2.7s ease forwards;
+    }
+
+    @keyframes intro-ground {
+      0%,
+      72% {
+        opacity: 1;
+        visibility: visible;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes intro-name {
+      0% {
+        opacity: 0;
+        filter: blur(4px);
+        transform: translateY(8px);
+      }
+      24%,
+      60% {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+      78%,
+      100% {
+        opacity: 0;
+        filter: blur(3px);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .home .cols:not(.alone) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      }
+    }
+  }
+</style>

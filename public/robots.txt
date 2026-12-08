@@ -1,0 +1,26 @@
+# All rights reserved. Text and data mining rights are reserved (/.well-known/tdmrep.json).
+# Search engines are welcome; the crawlers below collect content to train AI models.
+# Each token is the one its operator documents (checked 2026-12-07).
+
+# OpenAI: https://developers.openai.com/api/docs/bots
+User-agent: GPTBot
+# Anthropic: https://privacy.claude.com/en/articles/8896518
+User-agent: ClaudeBot
+# Google, Gemini training and grounding; not Search: https://developers.google.com/crawling/docs/google-extended
+User-agent: Google-Extended
+# Apple: https://support.apple.com/en-us/119829
+User-agent: Applebot-Extended
+# Meta: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+User-agent: meta-externalagent
+# Amazon: https://developer.amazon.com/amazonbot
+User-agent: Amazonbot
+# Mistral: https://docs.mistral.ai/robots
+User-agent: MistralAI-Training
+# Common Crawl, an open web archive that anyone can use: https://commoncrawl.org/ccbot
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://fabriziocafolla.com/sitemap-index.xml

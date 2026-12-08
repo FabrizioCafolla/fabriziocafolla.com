@@ -1,0 +1,30 @@
+---
+// Structured data of the photographs a page shows: who made them and who holds the rights.
+import StructuredData from "@walle/components/features/StructuredData.astro";
+import type { Photo } from "../utils/collections";
+import { imageInfo } from "../utils/images";
+import { ownership } from "../utils/rights";
+import { langOf } from "../utils/urls";
+
+interface Props {
+  photos: Photo[];
+}
+
+const { author, ...rights } = ownership(langOf(Astro.currentLocale), Astro.site);
+const images = await Promise.all(
+  Astro.props.photos.map(async ({ data }) => {
+    // The same large version `Photograph` links to.
+    const { large } = await imageInfo(data.image);
+    return {
+      "@type": "ImageObject",
+      contentUrl: new URL(large, Astro.site).href,
+      name: data.title,
+      creator: author,
+      creditText: author.name,
+      ...rights,
+    };
+  })
+);
+---
+
+<StructuredData data={images} />

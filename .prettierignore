@@ -3,11 +3,8 @@ dist
 .astro
 node_modules
 .yarn
-tests/e2e/.sandbox
 test-results
 playwright-report
-
-src/components/features/Analytics.astro
 
 # walle marker blocks: the [walle:START]/[walle:END] lines must stay unindented for exact-match
 # injection (see cli.sh's inject_marker_block); reformatting them would break the next `update`.
@@ -19,3 +16,9 @@ AGENTS.md
 .harness-walle
 .harness-coding
 .claude/skills/@walle
+
+# agent skills are kept as their author wrote them
+.harness-ai
+.agents
+.claude/agents
+.claude/skills

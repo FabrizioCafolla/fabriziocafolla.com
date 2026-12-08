@@ -1,0 +1,9 @@
+---
+// A quotation of an article. It gets an opening mark above, unless its text brings its own.
+const html: string = await Astro.slots.render("default");
+const marked = /^\s*(<[^>]+>\s*)*(["“«]|&quot;|&#34;|&#x22;)/.test(html);
+---
+
+<blockquote {...Astro.props} class:list={[{ marked: !marked }]}>
+  <Fragment set:html={html} />
+</blockquote>

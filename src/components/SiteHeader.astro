@@ -1,0 +1,127 @@
+---
+import LanguageSwitcher from "@walle/components/features/LanguageSwitcher.astro";
+import type { HTMLAttributes } from "astro/types";
+import IndexMenu, { type Section } from "./IndexMenu.astro";
+
+interface Props extends HTMLAttributes<"header"> {
+  /** The title of the page: its only h1. */
+  title: string;
+  section?: Section;
+  /** Language codes in which the page exists. */
+  translations?: string[];
+}
+
+const { title, section, translations = [], class: className, ...rest } = Astro.props;
+---
+
+<header class:list={["site-header", className]} {...rest}>
+  <h1 class="page-title">{title}</h1>
+  <LanguageSwitcher translations={translations} class="lang" />
+  <IndexMenu section={section} />
+</header>
+
+<style is:global>
+  @layer site {
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas: "lang title menu";
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: clamp(40px, 6vw, 88px);
+    }
+
+    .site-header .page-title {
+      grid-area: title;
+      text-align: center;
+      font-style: italic;
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .site-header .lang {
+      grid-area: lang;
+    }
+
+    .site-header .index-menu {
+      grid-area: menu;
+      justify-self: end;
+    }
+
+    .site-header .page-title,
+    .site-header .lang {
+      transition: opacity 0.3s ease;
+    }
+
+    .site-header:has(.index-menu.open, .index-menu :focus-visible) .covered {
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      .site-header:has(.index-menu:hover) .covered {
+        opacity: 0;
+      }
+    }
+
+    .language-switcher {
+      font-size: 13px;
+      --language-switcher-gap: 14px;
+    }
+
+    .language-switcher a,
+    .language-switcher a:hover {
+      color: var(--soft);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: inline-block;
+      min-width: 24px;
+      text-align: center;
+      padding: 12px 2px 4px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .language-switcher a:hover {
+      color: var(--ink);
+    }
+
+    /* A 44px touch area around the small mark. It grows outwards, so the two do not overlap. */
+    .language-switcher a {
+      position: relative;
+    }
+
+    .language-switcher a::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: max(100%, 44px);
+      height: 44px;
+      translate: 0 -50%;
+    }
+
+    .language-switcher li:first-child a::after {
+      right: 0;
+      left: auto;
+    }
+
+    .language-switcher a[aria-current="true"] {
+      color: var(--accent-text);
+      font-weight: 400;
+      font-style: italic;
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .site-header {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "title title"
+          "lang menu";
+      }
+    }
+  }
+</style>

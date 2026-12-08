@@ -1,0 +1,97 @@
+---
+import StructuredData from "@walle/components/features/StructuredData.astro";
+import { BaseLayout } from "@walle/layouts";
+import { ogImageUrl } from "@walle/og/url";
+import { SOCIAL, socialOf } from "../../scripts/content/images.mjs";
+import type { Section } from "../components/IndexMenu.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { ownership } from "../utils/rights";
+import { langOf } from "../utils/urls";
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: Section;
+  /** Language codes in which the page exists. */
+  translations?: string[];
+  /** "<collection>/<id>" of the entry whose social image the page uses. */
+  og?: [string, string];
+  publishedTime?: Date;
+  /** The cover of an entry, a file of public/assets/img: shown when the page is shared. */
+  cover?: string;
+  /** The home page has no header. */
+  header?: boolean;
+}
+
+const {
+  title,
+  description,
+  section,
+  translations = ["en", "it"],
+  og,
+  publishedTime,
+  cover,
+  header = true,
+} = Astro.props;
+---
+
+<BaseLayout
+  headerTitle={title}
+  headerDescription={description}
+  headerTranslations={translations}
+  headerEntryOgImage={og ? ogImageUrl(...og) : undefined}
+  headerPublishedTime={publishedTime}
+  headerOgImage={cover ? socialOf(cover) : undefined}
+>
+  <Fragment slot="head">
+    {cover && (
+      <Fragment>
+        <meta property="og:image:width" content={String(SOCIAL.width)} />
+        <meta property="og:image:height" content={String(SOCIAL.height)} />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:image:alt" content={title} />
+      </Fragment>
+    )}
+    {/* Set before the first paint: blocks start hidden only where they will fade in. */}
+    <script is:inline>
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window &&
+        !sessionStorage.getItem("seen:" + location.pathname)
+      )
+        document.documentElement.classList.add("reveal");
+    </script>
+    {/* /favicon.ico is linked by the base layout (`website.favicon` in app.json). */}
+    {[16, 32, 48, 96].map((size) => (
+      <link
+        rel="icon"
+        type="image/png"
+        href={`/assets/favicon/favicon-${size}x${size}.png`}
+        sizes={`${size}x${size}`}
+      />
+    ))}
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {/* Text and data mining rights are reserved (TDM Reservation Protocol). */}
+    <meta name="tdm-reservation" content="1" />
+    <StructuredData
+      data={{
+        "@type": "WebPage",
+        name: title,
+        url: Astro.url.href,
+        ...ownership(langOf(Astro.currentLocale), Astro.site),
+      }}
+    />
+    <slot name="head" />
+  </Fragment>
+  <Fragment slot="navbar">
+    {header && (
+      <SiteHeader title={title} section={section} translations={translations} data-reveal />
+    )}
+  </Fragment>
+  <slot />
+</BaseLayout>
+
+<script>
+  import "../utils/reveal";
+</script>

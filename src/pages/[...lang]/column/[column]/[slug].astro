@@ -1,0 +1,282 @@
+---
+import ImageViewer from "@walle/components/features/ImageViewer.astro";
+import StructuredData from "@walle/components/features/StructuredData.astro";
+import { calculateReadingTime } from "@walle/utils/helpers";
+import { articleJsonLd } from "@walle/utils/structured-data";
+import { render } from "astro:content";
+import { socialOf } from "../../../../../scripts/content/images.mjs";
+import BodyImage from "../../../../components/BodyImage.astro";
+import BodyQuote from "../../../../components/BodyQuote.astro";
+import KindMark from "../../../../components/KindMark.astro";
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+import { getColumnEntries } from "../../../../utils/collections";
+import { text } from "../../../../utils/labels";
+import { columnPath, formatDate, href, langOf } from "../../../../utils/urls";
+
+export async function getStaticPaths() {
+  const entries = await getColumnEntries();
+  return entries.map((entry) => {
+    const [code, slug] = entry.id.split("/");
+    const translations = ["en", "it"].filter((other) =>
+      entries.some((e) => e.id === `${other}/${slug}`)
+    );
+    return {
+      params: {
+        lang: code === "en" ? undefined : code,
+        column: columnPath(entry.data.column).split("/")[2],
+        slug,
+      },
+      props: { entry, translations },
+    };
+  });
+}
+
+const { entry, translations } = Astro.props;
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const { title, description, column, kind, publishDate, author, image } = entry.data;
+const { Content, headings } = await render(entry);
+// Many bodies already open with their cover: it is not shown twice.
+const inBody = image && entry.body?.includes(`(${image})`);
+if (inBody) (Astro.locals as { mainImage?: string }).mainImage = image;
+(Astro.locals as { viewer?: boolean }).viewer = true;
+const contents = kind === "article" ? headings.filter((heading) => heading.depth <= 3) : [];
+const back = {
+  url: href(columnPath(column), lang),
+  label: t(column === "art" ? "column.allWritings" : "column.allArticles"),
+};
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  section={column}
+  translations={translations}
+  og={["column", entry.id]}
+  publishedTime={publishDate}
+  cover={image}
+>
+  <StructuredData
+    data={articleJsonLd({
+      title,
+      description,
+      publishDate,
+      author: author ?? "Fabrizio Cafolla",
+      url: Astro.url.href,
+      image: image && new URL(socialOf(image), Astro.site).href,
+    })}
+  />
+  {kind === "poem" ? (
+    <article class="poem">
+      <p class="entry-meta" data-reveal>
+        <KindMark label={t("mark.poem")} />
+        <time datetime={publishDate.toISOString().slice(0, 10)}>
+          {formatDate(publishDate, lang)}
+        </time>
+      </p>
+      <div class="verses" data-reveal>
+        <Content components={{ img: BodyImage, blockquote: BodyQuote }} />
+      </div>
+      <p class="lk" data-reveal>
+        <a href={back.url}>{back.label}</a>
+      </p>
+    </article>
+  ) : (
+    <Fragment>
+      <header class="entry-head" data-reveal>
+        <p class="entry-meta">
+          <KindMark label={t(`mark.${kind}`)} />
+          <time datetime={publishDate.toISOString().slice(0, 10)}>
+            {formatDate(publishDate, lang)}
+          </time>
+          <span>
+            {t("entry.by")} {author ?? "Fabrizio Cafolla"}
+          </span>
+          {kind === "article" && (
+            <span>{t("entry.minutes", calculateReadingTime(entry.body ?? "").minutes)}</span>
+          )}
+        </p>
+        <p class="lead">{description}</p>
+      </header>
+      <div class="entry-body">
+        <div>
+          {contents.length > 0 && (
+            <nav class="contents" aria-label={t("entry.contents")} data-reveal>
+              <p class="up">{t("entry.contents")}</p>
+              {contents.map((heading) => (
+                <a class={`depth-${heading.depth}`} href={`#${heading.slug}`}>
+                  {heading.text}
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+        <div>
+          <article class="prose" data-reveal-each>
+            {kind === "article" && image && !inBody && (
+              <BodyImage class="entry-cover" src={image} main />
+            )}
+            <Content components={{ img: BodyImage, blockquote: BodyQuote }} />
+          </article>
+          <p class="lk entry-back" data-reveal>
+            <a href={back.url}>{back.label}</a>
+          </p>
+        </div>
+      </div>
+    </Fragment>
+  )}
+  <ImageViewer group="photos" />
+</SiteLayout>
+
+<style is:global>
+  @layer site {
+    .entry-head,
+    .entry-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap);
+    }
+
+    .entry-head {
+      padding-bottom: clamp(28px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entry-body {
+      padding-top: clamp(28px, 4vw, 48px);
+    }
+
+    .entry-body > * {
+      min-width: 0;
+    }
+
+    .entry-meta {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      justify-items: start;
+      margin: 0;
+      color: var(--mute);
+      font-size: 16px;
+    }
+
+    .entry-meta .tag {
+      margin: 0 0 6px;
+    }
+
+    .entry-meta time {
+      font-style: italic;
+    }
+
+    .contents {
+      position: sticky;
+      top: 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .contents p {
+      margin: 0;
+      color: var(--soft);
+    }
+
+    .contents a {
+      min-height: 24px;
+      color: var(--service);
+    }
+
+    .contents a:hover {
+      color: var(--accent-text);
+      font-style: italic;
+    }
+
+    .contents .depth-3 {
+      padding-left: 14px;
+    }
+
+    /* On a touch screen each entry is a 44px area; with a mouse the list stays tight. */
+    @media (any-pointer: coarse) {
+      .contents {
+        gap: 0;
+      }
+
+      .contents a {
+        align-content: center;
+        min-height: 44px;
+      }
+    }
+
+    .prose img {
+      display: block;
+      margin-inline: auto;
+    }
+
+    /* The opening mark above a quotation, on the left edge of its text. */
+    .entry-body .prose blockquote {
+      padding: 0.9em 1.4em;
+    }
+
+    .entry-body .prose blockquote::before {
+      content: none;
+    }
+
+    .entry-body .prose blockquote.marked::before {
+      content: "“";
+      position: static;
+      display: block;
+      height: 0.5em;
+      margin-bottom: 0.1em;
+      opacity: 1;
+      color: var(--accent);
+      font-style: normal;
+      font-size: 2.6em;
+      line-height: 1;
+    }
+
+    .entry-body .prose blockquote > :last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-back {
+      margin-top: clamp(32px, 5vw, 56px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .poem {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: clamp(24px, 4vw, 40px);
+    }
+
+    .poem .entry-meta {
+      justify-items: center;
+    }
+
+    /* Line breaks and stanzas stay as written. */
+    .verses {
+      font-size: clamp(19px, 1.9vw, 23px);
+      line-height: 1.75;
+    }
+
+    .verses p {
+      white-space: pre-line;
+      margin: 0 0 1.4em;
+    }
+
+    @media (max-width: 700px) {
+      .entry-head,
+      .entry-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contents {
+        display: none;
+      }
+    }
+  }
+</style>

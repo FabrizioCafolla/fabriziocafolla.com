@@ -1,0 +1,34 @@
+{
+  "en": {
+    "home": "",
+    "art": "Life is art, the ability to perceive its beauty is pure genius.",
+    "tech": "Technology is a means, and as such, it finds its true purpose only in fostering equity and freedom within society.",
+    "contact": "",
+    "descriptions": {
+      "art": "Photography by Fabrizio Cafolla: projects, places and years. Life is art, the ability to perceive its beauty is pure genius.",
+      "tech": "Articles, open source projects, talks and podcasts by Fabrizio Cafolla, DevOps and Platform Engineer.",
+      "techColumn": "All of Fabrizio Cafolla's articles on cloud, DevOps, open source and life on the road.",
+      "contact": "How to reach Fabrizio Cafolla: email and LinkedIn.",
+      "legal": "{title} of fabriziocafolla.com.",
+      "projects": {
+        "wayfarer": "Wayfarer, a photography project by Fabrizio Cafolla: journeys, places and the people met along the way."
+      }
+    }
+  },
+  "it": {
+    "home": "",
+    "art": "La vita è arte, saper coglierne la bellezza è pura genialità.",
+    "tech": "La tecnologia è un mezzo e come tale ha senso solo se porta equità e libertà nella società.",
+    "contact": "",
+    "descriptions": {
+      "art": "Fotografie di Fabrizio Cafolla: progetti, luoghi e anni. La vita è arte, saper coglierne la bellezza è pura genialità.",
+      "tech": "Articoli, progetti open source, talk e podcast di Fabrizio Cafolla, DevOps e Platform Engineer.",
+      "techColumn": "Tutti gli articoli di Fabrizio Cafolla su cloud, DevOps, open source e vita in viaggio.",
+      "contact": "Come contattare Fabrizio Cafolla: email e LinkedIn.",
+      "legal": "{title} di fabriziocafolla.com.",
+      "projects": {
+        "wayfarer": "Viandante, un progetto fotografico di Fabrizio Cafolla: viaggi, luoghi e le persone incontrate lungo la strada."
+      }
+    }
+  }
+}

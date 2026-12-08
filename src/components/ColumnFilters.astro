@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { text } from "../utils/labels";
+import { langOf } from "../utils/urls";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Values matched against the list items' kind and topics. */
+  filters: { value: string; label: string }[];
+}
+
+const { filters, class: className, ...rest } = Astro.props;
+const t = text(langOf(Astro.currentLocale));
+const options = [{ value: "", label: t("column.all") }, ...filters];
+---
+
+<div
+  class:list={["column-filters up", className]}
+  role="group"
+  aria-label={t("column.filters")}
+  {...rest}
+>
+  {options.map(({ value, label }) => (
+    <button
+      type="button"
+      class="choice"
+      data-filter={value}
+      aria-pressed={value === "" ? "true" : "false"}
+    >
+      {label}
+    </button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".column-filters").forEach((group) => {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const items = [...group.parentElement!.querySelectorAll<HTMLElement>("[data-kind]")];
+    group.addEventListener("click", (event) => {
+      const chosen = (event.target as Element).closest<HTMLButtonElement>("[data-filter]");
+      if (!chosen) return;
+      const value = chosen.dataset.filter!;
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button === chosen)));
+      for (const item of items) {
+        const values = [item.dataset.kind, ...item.dataset.topics!.split(" ")];
+        item.hidden = value !== "" && !values.includes(value);
+        item.classList.add("in");
+      }
+    });
+  });
+</script>
+
+<style>
+  @layer site {
+    .column-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 clamp(20px, 3vw, 32px);
+    }
+  }
+</style>

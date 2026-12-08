@@ -1,0 +1,85 @@
+---
+import ImageViewer from "@walle/components/features/ImageViewer.astro";
+import PhotoCredits from "../../../components/PhotoCredits.astro";
+import ProjectBlocks from "../../../components/ProjectBlocks.astro";
+import texts from "../../../configs/texts.json";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import { getGallery } from "../../../utils/collections";
+import { hasItalian } from "../../../utils/content";
+import { text } from "../../../utils/labels";
+import { href, langOf, pick } from "../../../utils/urls";
+
+export async function getStaticPaths() {
+  const { projects } = await getGallery();
+  return projects.flatMap(({ project }) => {
+    const translations = hasItalian(project.data) ? ["en", "it"] : ["en"];
+    return translations.map((code) => ({
+      params: { lang: code === "en" ? undefined : code, project: project.id },
+      props: { translations },
+    }));
+  });
+}
+
+const lang = langOf(Astro.params.lang);
+const t = text(lang);
+const { photo, projects } = await getGallery();
+const { project, facts, photos } = projects.find(
+  (item) => item.project.id === Astro.params.project
+)!;
+const title = pick(project.data.title, lang)!;
+const intro = pick(project.data.intro, lang);
+// For a project without an introduction.
+const fallbacks: Record<string, string> = texts[lang].descriptions.projects;
+---
+
+<SiteLayout
+  title={title}
+  description={intro ?? fallbacks[project.id]}
+  section="art"
+  translations={Astro.props.translations}
+  og={["projects", project.id]}
+>
+  <header class="project-head" data-reveal>
+    {intro && <p class="lead">{intro}</p>}
+    <p class="facts">
+      <span>
+        {t(facts.count === 1 ? "photo.one" : "photo.many", facts.count)}, {facts.years}
+      </span>
+      <span>{facts.places.join(", ")}</span>
+    </p>
+  </header>
+  <ProjectBlocks blocks={project.data.blocks} photo={photo} />
+  <PhotoCredits photos={photos} />
+  <ImageViewer group="photos" />
+  <p class="lk project-back" data-reveal>
+    <a href={href("/art", lang)}>{t("art.allProjects")}</a>
+  </p>
+</SiteLayout>
+
+<style>
+  @layer site {
+    /* On the axis of the page, like the title in the bar. */
+    .project-head {
+      margin-bottom: clamp(48px, 7vw, 96px);
+      text-align: center;
+    }
+
+    .project-head .lead {
+      margin: 0 auto 18px;
+    }
+
+    .facts {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      color: var(--mute);
+      font-size: 16px;
+    }
+
+    .project-back {
+      margin-top: clamp(56px, 8vw, 112px);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

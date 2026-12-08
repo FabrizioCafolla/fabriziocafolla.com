@@ -1,0 +1,55 @@
+---
+// An image of an article or a page: its cover, and every `![alt](path)` of its body.
+import { labeler } from "@walle/utils";
+import { viewerImage } from "../utils/viewer";
+import ParticleEffect from "./ParticleEffect.astro";
+import type { Config, Effect } from "./particles/config";
+import Picture from "./Picture.astro";
+
+interface Props {
+  /** A file of public/assets/img. */
+  src: string;
+  alt?: string;
+  title?: string;
+  class?: string;
+  /** The main image of the page loads at once; every other one when it gets near. */
+  main?: boolean;
+  /** Particle effect on the image: "particles" or a preset of src/configs/particles.ts. */
+  effect?: Effect;
+  /** Values that replace those of the effect. */
+  effectOptions?: Partial<Config>;
+}
+
+const { src, alt = "", title, class: className, main, effect, effectOptions } = Astro.props;
+const eager = main || (Astro.locals as { mainImage?: string }).mainImage === src;
+// The width of the text column, 68ch at most.
+const sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 60vw, 748px";
+// A page with the full screen viewer links each image to its large versions.
+const large = (Astro.locals as { viewer?: boolean }).viewer ? await viewerImage(src) : undefined;
+const Link = large ? "a" : Fragment;
+const link = large && {
+  class: "zoom",
+  ...large,
+  "data-viewer": "photos",
+  "data-viewer-title": title,
+  "aria-label": alt ? undefined : labeler(Astro.currentLocale)("viewer.zoomIn"),
+};
+// Rendered, and its script loaded, only where an effect is asked for.
+const Frame = effect ? ParticleEffect : Fragment;
+const frame = effect && { effect, ...effectOptions };
+---
+
+<Link {...link}>
+  <Frame {...frame}>
+    <Picture src={src} alt={alt} title={title} class={className} sizes={sizes} main={eager} />
+  </Frame>
+</Link>
+
+<style is:global>
+  @layer site {
+    .zoom {
+      display: block;
+      cursor: zoom-in;
+    }
+  }
+</style>
