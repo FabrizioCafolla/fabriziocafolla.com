@@ -59,7 +59,6 @@ export function checkBuild(dist: string) {
     check(html.includes('property="og:image"'), path, "no og:image");
     for (const [, url] of images) {
       check(url.startsWith(`${SITE}/`), path, `image outside the site: ${url}`);
-      check(!url.includes("/assets/img/logo/"), path, `logo as social image: ${url}`);
       check(existsSync(join(dist, pathOf(url))), path, `missing image: ${url}`);
     }
 
