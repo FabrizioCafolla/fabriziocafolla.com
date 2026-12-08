@@ -34,7 +34,7 @@ const description = "description" in entry.data ? entry.data.description : undef
 
 <SiteLayout title={entry.data.title} description={description} translations={translations}>
   <SectionRow>
-    <div class="prose" data-reveal>
+    <div class="prose" data-reveal-each>
       {date && (
         <p class="role">
           {entry.collection === "legal"

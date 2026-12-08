@@ -68,7 +68,9 @@ Focus: 1px `--accent` outline, 4px offset.
 - The home portrait is drawn in ink particles: a slight motion at rest, pushed by the pointer,
   springing back. No glow, no other colour, nothing but teal and white. The photograph is not
   shown first. With reduced motion the particles are still.
-- Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen.
+- Blocks marked `data-reveal` fade and rise 14px, 0.8s, the first time a page is seen; in the text of
+  an article or page (`data-reveal-each`) each paragraph does on its own. An image fades in, 0.3s,
+  once it is decoded, and never moves.
 - Every block of a page carries `data-reveal`, from the header to the footer; not applied in print.
 - The items of the header menu slide in, 70ms apart.
 - Mosaic: caption fades in and the photograph grows to 1.025 on hover. Captions always show on

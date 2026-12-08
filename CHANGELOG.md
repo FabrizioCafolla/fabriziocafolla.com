@@ -47,7 +47,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - The photo project "Life" is now "Wayfarer", "Viandante" in Italian: `/art/life` redirects to
   `/art/wayfarer`.
 - New text of the privacy policy, cookie policy and terms, in both languages.
-- Every block of a page fades in the first time it is seen.
+- Every block of a page fades in the first time it is seen; an image when it is ready.
 - New article covers, in two colours; shown once, above the text.
 - No emoji in the articles; `just content-check` rejects them.
 - Articles moved from `/blog/<slug>` to `/column/life-and-tech/<slug>`.

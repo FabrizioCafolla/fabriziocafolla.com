@@ -42,7 +42,7 @@ const outside = (page: Page) =>
           !el.closest(
             "script, style, noscript, dialog, .intro, .skip-link, .visually-hidden, [role='status']"
           ) &&
-          !el.closest("[data-reveal]")
+          !el.closest("[data-reveal], [data-reveal-each] > *")
       )
       .map(
         (el) =>
@@ -52,7 +52,13 @@ const outside = (page: Page) =>
 
 const hidden = (page: Page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>("[data-reveal]")]
+    [
+      ...document.querySelectorAll<HTMLElement>(
+        "[data-reveal], [data-reveal-each] > *, main picture:not(particle-effect picture) img"
+      ),
+    ]
+      // A lazy image that was never near the screen is not waited for.
+      .filter((el) => !(el instanceof HTMLImageElement && !el.complete))
       .filter((el) => el.checkVisibility() && getComputedStyle(el).opacity !== "1")
       .map((el) => `${el.tagName.toLowerCase()}.${el.className}`)
   );
@@ -108,11 +114,33 @@ test("without JavaScript everything is visible", async ({ browser, baseURL }) =>
   for (const path of PAGES) {
     await page.goto(path);
     const faded = await page
-      .locator("[data-reveal]")
+      .locator("[data-reveal], [data-reveal-each] > *, main picture img")
       .evaluateAll((blocks) => blocks.filter((el) => getComputedStyle(el).opacity !== "1").length);
     expect(faded, path).toBe(0);
   }
   await context.close();
+});
+
+test("the blocks of an article appear one by one, an image once decoded", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await page.route(/\/assets\/img\/.*\.avif$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  // Tall enough for the cover and the first paragraphs.
+  await page.setViewportSize({ width: 1280, height: 1400 });
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive", {
+    waitUntil: "domcontentloaded",
+  });
+  const cover = page.locator(".prose > picture img, .prose > p > picture img").first();
+  const box = await cover.boundingBox();
+  await expect(page.locator(".prose > .in").first()).toHaveCSS("opacity", "1");
+  await expect(cover).toHaveCSS("opacity", "0");
+  expect(await page.locator(".prose > :not(.in)").count()).toBeGreaterThan(5);
+  release();
+  await expect(cover).toHaveCSS("opacity", "1");
+  expect(await cover.boundingBox()).toEqual(box);
 });
 
 test("after a page change and back, nothing is stuck hidden", async ({ page }) => {

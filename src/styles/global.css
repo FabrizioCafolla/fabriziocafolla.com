@@ -411,7 +411,8 @@
 
   /* Blocks fade in the first time a page is seen; the class is set by the layout script. */
   @media screen {
-    .reveal [data-reveal] {
+    .reveal [data-reveal],
+    .reveal [data-reveal-each] > :not(picture, p:has(> picture)) {
       opacity: 0;
       transform: translateY(14px);
       transition:
@@ -419,9 +420,20 @@
         transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    .reveal [data-reveal].in {
+    .reveal [data-reveal].in,
+    .reveal [data-reveal-each] > .in {
       opacity: 1;
       transform: none;
+    }
+
+    /* The particle effect shows its own image. */
+    .reveal main picture:not(particle-effect picture) img {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .reveal main picture:not(particle-effect picture) img.decoded {
+      opacity: 1;
     }
   }
 
