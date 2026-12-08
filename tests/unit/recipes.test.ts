@@ -64,11 +64,12 @@ describe("photo, project, block, translate, component", () => {
     await picture(image, 4000, 2000);
     expect(await hasGps(image)).toBe(true);
     photo();
-    const saved = join(root, "assets/photos/citta-alta.jpg");
+    const saved = join(root, "public/assets/img/photos/citta-alta.jpg");
     expect(await sharp(saved).metadata()).toMatchObject({ width: 3000, height: 1500 });
     expect(await hasGps(saved)).toBe(false);
+    expect(existsSync(saved.replace(".jpg", ".2400w.avif"))).toBe(true);
     expect(read("content/photos/citta-alta.yaml")).toBe(
-      "image: ../../assets/photos/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
+      "image: /assets/img/photos/citta-alta.jpg\ntitle: Città\nplace: Bergamo\nyear: 2026\ndraft: true\n"
     );
     expect(photo).toThrow("already exists");
   });
@@ -84,10 +85,8 @@ describe("photo, project, block, translate, component", () => {
     expect(() => run("image", "a-slug", image)).toThrow("no article or page");
     expect(() => run("cover", "a-slug", image)).toThrow("no article or page");
     run("article", "a-slug");
-    expect(run("image", "a-slug", image)).toContain(
-      "(../../../assets/posts/a-slug/citta-alta.jpg)"
-    );
-    expect(await hasGps(join(root, "assets/posts/a-slug/citta-alta.jpg"))).toBe(false);
+    expect(run("image", "a-slug", image)).toContain("(/assets/img/posts/a-slug/citta-alta.jpg)");
+    expect(await hasGps(join(root, "public/assets/img/posts/a-slug/citta-alta.jpg"))).toBe(false);
     expect(() => run("image", "a-slug", image)).toThrow("already exists");
   });
 

@@ -2,6 +2,7 @@ import { chromium } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -16,7 +17,12 @@ import { checkBuild } from "../helpers/build";
 // Published test entries, built into a folder of their own and removed at the end.
 const ROOT = ".test-content/pages";
 const DIST = `${ROOT}/dist`;
-const env = { ...process.env, CONTENT_ROOT: ROOT, CONTENT_DIR: `${ROOT}/content` };
+const env = {
+  ...process.env,
+  CONTENT_ROOT: ROOT,
+  CONTENT_DIR: `${ROOT}/content`,
+  PUBLIC_DIR: `${ROOT}/public`,
+};
 const run = (command: string, args: string[]) =>
   execFileSync(command, args, { env, encoding: "utf8", stdio: "pipe" });
 const create = (...args: string[]) => run("node", ["scripts/content/new.mjs", ...args]);
@@ -42,8 +48,12 @@ const html = (path: string) => pages.get(path) ?? "";
 beforeAll(() => {
   rmSync(ROOT, { recursive: true, force: true });
   mkdirSync(ROOT, { recursive: true });
+  cpSync("public", `${ROOT}/public`, {
+    recursive: true,
+    filter: (file) => !file.endsWith(".DS_Store"),
+  });
   const photo = (name: string) => {
-    copyFileSync("src/assets/photos/sand.jpg", `${ROOT}/${name}.jpg`);
+    copyFileSync("public/assets/img/photos/sand.jpg", `${ROOT}/${name}.jpg`);
     return `${ROOT}/${name}.jpg`;
   };
   create("photo", photo("first"), "Marocco", "2024");
@@ -71,7 +81,7 @@ beforeAll(() => {
   create("article", "illustrated");
   create("image", "illustrated", photo("cover"));
   create("image", "illustrated", photo("detail"));
-  const asset = "../../../assets/posts/illustrated";
+  const asset = "/assets/img/posts/illustrated";
   publish("column/en/illustrated.mdx", `![A detail](${asset}/detail.jpg)`);
   edit("column/en/illustrated.mdx", (text) =>
     text.replace("draft: false", `image: ${asset}/cover.jpg\ndraft: false`)
@@ -127,7 +137,7 @@ describe("a build with published writings and a new project", () => {
     expect(images).toHaveLength(2);
     expect(images[0]).toContain('loading="eager"');
     expect(images[1]).toContain('loading="lazy"');
-    for (const image of images) expect(image).toMatch(/srcset=.* width="\d+" height="\d+"/);
+    for (const image of images) expect(image).toMatch(/ width="\d+" height="\d+"/);
     expect(html("/column/life-and-tech/illustrated")).toContain('type="image/avif"');
   });
 

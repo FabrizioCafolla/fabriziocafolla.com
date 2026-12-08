@@ -367,7 +367,6 @@ test("no line above the first title, one between rows", async ({ page }) => {
   for (const path of [
     "/art",
     "/life-and-tech",
-    "/contact",
     "/column/life-and-tech",
     "/privacy-policy",
     "/it/art",

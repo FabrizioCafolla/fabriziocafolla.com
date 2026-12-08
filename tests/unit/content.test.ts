@@ -10,9 +10,8 @@ import {
 } from "../../src/utils/content";
 import * as schemas from "../../src/utils/content-schemas";
 
-const image = () => z.string();
 const reference = () => z.string();
-const photo = schemas.photoSchema(image, reference);
+const photo = schemas.photoSchema(reference);
 const project = schemas.projectSchema(reference);
 
 // CONTENT_DIR lets the recipe tests validate content written in a temporary folder.
@@ -40,7 +39,7 @@ describe("content", () => {
   it("every entry matches its schema and every reference exists", () => {
     const photos = load("photos", photo);
     const projects = load("projects", project);
-    load("column", schemas.columnSchema(image));
+    load("column", schemas.columnSchema);
     load("pages", schemas.pageSchema);
     load("legal", schemas.legalSchema);
     load("talks", schemas.talkSchema);
@@ -66,7 +65,7 @@ describe("columns", () => {
 });
 
 describe("content rules", () => {
-  const entry = { image: "a.jpg", place: "Tenerife", year: 2025 };
+  const entry = { image: "/assets/img/photos/a.jpg", place: "Tenerife", year: 2025 };
   const column = { title: "t", description: "d", publishDate: "2026-01-01" };
 
   it("rejects a photo without place or year", () => {
@@ -88,8 +87,8 @@ describe("content rules", () => {
 
   it("rejects a poem in the tech column", () => {
     const poem = { ...column, column: "tech", kind: "poem" };
-    expect(schemas.columnSchema(image).safeParse(poem).success).toBe(false);
-    expect(schemas.columnSchema(image).safeParse({ ...poem, column: "art" }).success).toBe(true);
+    expect(schemas.columnSchema.safeParse(poem).success).toBe(false);
+    expect(schemas.columnSchema.safeParse({ ...poem, column: "art" }).success).toBe(true);
   });
 
   it("leaves drafts out", () => {

@@ -35,9 +35,8 @@ const t = text(lang);
 const { title, description, column, kind, publishDate, author, image } = entry.data;
 const { Content, headings } = await render(entry);
 // Many bodies already open with their cover: it is not shown twice.
-const cover = image as (ImageMetadata & { fsPath: string }) | undefined;
-const inBody = cover && entry.body?.includes(cover.fsPath.split("/").slice(-2).join("/"));
-if (inBody) (Astro.locals as { mainImage?: string }).mainImage = cover.fsPath;
+const inBody = image && entry.body?.includes(`(${image})`);
+if (inBody) (Astro.locals as { mainImage?: string }).mainImage = image;
 const contents = kind === "article" ? headings.filter((heading) => heading.depth <= 3) : [];
 const back = {
   url: href(columnPath(column), lang),
@@ -109,8 +108,8 @@ const back = {
         </div>
         <div>
           <article class="prose" data-reveal>
-            {kind === "article" && cover && !inBody && (
-              <BodyImage class="entry-cover" src={cover} main />
+            {kind === "article" && image && !inBody && (
+              <BodyImage class="entry-cover" src={image} main />
             )}
             <Content components={{ img: BodyImage, blockquote: BodyQuote }} />
           </article>

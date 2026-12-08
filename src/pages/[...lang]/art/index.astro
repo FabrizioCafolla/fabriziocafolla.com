@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import ColumnList from "../../../components/ColumnList.astro";
 import PhotoCredits from "../../../components/PhotoCredits.astro";
 import PhotoMosaic from "../../../components/PhotoMosaic.astro";
+import Picture from "../../../components/Picture.astro";
 import SectionRow from "../../../components/SectionRow.astro";
 import texts from "../../../configs/texts.json";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
@@ -72,11 +72,9 @@ const groups = projects.map((item) => {
       {groups.map(({ project, photos, facts, url, target }) => (
         <article data-reveal>
           <a class="cover" href={url} aria-label={pick(project.data.title, lang)}>
-            <Image
+            <Picture
               src={photo(project.data.cover).data.image}
               alt=""
-              width={1200}
-              widths={[600, 900, 1200, 1600]}
               sizes="(max-width: 700px) 100vw, 55vw"
             />
           </a>
@@ -91,15 +89,7 @@ const groups = projects.map((item) => {
             {project.data.intro && <p>{pick(project.data.intro, lang)}</p>}
             <div class="thumbs">
               {photos.slice(0, 4).map((item) => (
-                <Image
-                  src={item.data.image}
-                  alt=""
-                  width={240}
-                  height={240}
-                  fit="cover"
-                  widths={[120, 240, 360]}
-                  sizes="(max-width: 700px) 22vw, 10vw"
-                />
+                <Picture src={item.data.image} alt="" sizes="(max-width: 700px) 22vw, 10vw" />
               ))}
             </div>
             <p class="lk">

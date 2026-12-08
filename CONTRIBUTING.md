@@ -20,7 +20,7 @@ Before a pull request run `just check` and `just test-e2e`.
 - Do not edit `src/@walle/` or the blocks marked `[walle:...]`.
 - Page texts are written by the owner: do not invent copy.
 - Texts on screen come from `src/content/` or `src/configs/`, not from components.
-- Images go through `just new-photo` or `just new-image`.
+- Images go through `just new-photo` or `just new-image`; `just images` after replacing a file.
 - A published address that changes needs a redirect in `astro.redirects` (`src/configs/app.json`).
 
 ## Documentation

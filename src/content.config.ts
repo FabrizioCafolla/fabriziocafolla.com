@@ -20,7 +20,7 @@ const MARKDOWN = "**/*.{md,mdx}";
 export const collections = {
   photos: defineCollection({
     loader: folder("photos", YAML),
-    schema: ({ image }) => photoSchema(image, reference as never),
+    schema: photoSchema(reference as never),
   }),
   projects: defineCollection({
     loader: folder("projects", YAML),
@@ -28,7 +28,7 @@ export const collections = {
   }),
   column: defineCollection({
     loader: folder("column", MARKDOWN),
-    schema: ({ image }) => columnSchema(image),
+    schema: columnSchema,
   }),
   pages: defineCollection({ loader: folder("pages", MARKDOWN), schema: pageSchema }),
   legal: defineCollection({ loader: folder("legal", MARKDOWN), schema: legalSchema }),

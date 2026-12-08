@@ -1,11 +1,12 @@
 ---
 // An image of an article or a page: its cover, and every `![alt](path)` of its body.
-import { Picture } from "astro:assets";
 import ParticleEffect from "./ParticleEffect.astro";
 import type { Config, Effect } from "./particles/config";
+import Picture from "./Picture.astro";
 
 interface Props {
-  src: ImageMetadata | string;
+  /** A file of public/assets/img. */
+  src: string;
   alt?: string;
   title?: string;
   class?: string;
@@ -18,34 +19,14 @@ interface Props {
 }
 
 const { src, alt = "", title, class: className, main, effect, effectOptions } = Astro.props;
-if (typeof src === "string")
-  throw new Error(`image "${src}": save it under src/assets/posts/ and use a relative path`);
-// `fsPath`, not `src`: reading `src` would publish the original file too.
-const file = (image: ImageMetadata) => (image as ImageMetadata & { fsPath: string }).fsPath;
-const eager = main || (Astro.locals as { mainImage?: string }).mainImage === file(src);
-// The text column is 68ch wide at most: 1200 px covers it on a double-density screen.
-// A cover is drawn in two colours with a fine grain, which compresses badly: smaller and
-// stronger compression than a photograph, to stay light.
-const width = Math.min(src.width, main ? 800 : 1200);
+const eager = main || (Astro.locals as { mainImage?: string }).mainImage === src;
+// The width of the text column, 68ch at most.
+const sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 60vw, 748px";
 // Rendered, and its script loaded, only where an effect is asked for.
 const Frame = effect ? ParticleEffect : Fragment;
 const frame = effect && { effect, ...effectOptions };
 ---
 
 <Frame {...frame}>
-  <Picture
-    src={src}
-    alt={alt}
-    title={title}
-    class={className}
-    width={width}
-    widths={[...[400, 800].filter((step) => step < width), width]}
-    quality={main ? 70 : undefined}
-    sizes="(max-width: 700px) 100vw, 640px"
-    formats={["avif", "webp"]}
-    fallbackFormat="jpg"
-    loading={eager ? "eager" : "lazy"}
-    fetchpriority={eager ? "high" : "auto"}
-    decoding="async"
-  />
+  <Picture src={src} alt={alt} title={title} class={className} sizes={sizes} main={eager} />
 </Frame>

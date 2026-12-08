@@ -23,6 +23,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- Content images are static files in `public/assets/img/`, with versions written once by
+  `just images`; the build generates none.
 - New English sentences on the Art and Life & Tech pages.
 - Life & Tech is at `/life-and-tech`; `/tech` redirects to it.
 - Quotations in the articles open with a quotation mark above the text.
@@ -50,8 +52,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - No emoji in the articles; `just content-check` rejects them.
 - Articles moved from `/blog/<slug>` to `/column/life-and-tech/<slug>`.
 - Addresses have no trailing slash.
-- Images are served as AVIF or WebP in several sizes. Their addresses changed: the old
-  `/assets/img/posts/...` files are gone.
+- Images are served as AVIF in several sizes. Their addresses changed.
 
 ### Removed
 

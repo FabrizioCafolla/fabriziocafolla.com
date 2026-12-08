@@ -76,18 +76,28 @@ In an article, `##` and `###` headings make the contents list.
 just new-image my-article ~/Pictures/diagram.png   # an existing article or page
 ```
 
-Saves a copy in `src/assets/posts/my-article/`, at most 3000 px a side and without metadata, and
+Saves a copy in `public/assets/img/posts/my-article/`, at most 3000 px a side and without metadata, and
 prints the line to paste:
 
 ```md
-![describe it](../../../assets/posts/my-article/diagram.png)
+![describe it](/assets/img/posts/my-article/diagram.png)
 ```
 
-The cover is the same path in the frontmatter: `image: ../../../assets/posts/my-article/cover.jpg`.
+The cover is the same path in the frontmatter: `image: /assets/img/posts/my-article/cover.jpg`.
 It shows above the text of an article, unless the body already contains it.
 
-JPEG, PNG and WebP. The build makes the sizes and formats; do not put images in `public/` or link
-them from another site.
+JPEG, PNG and WebP. Content images are in `public/assets/img/` and published as they are, so
+anything put there is public: never copy a file there by hand without running `just images`.
+
+```bash
+just images           # removes metadata, writes the missing AVIF versions, drops orphan ones
+just images --force   # writes every version again
+```
+
+The recipes above run the same step on the file they save. The versions are `<name>.<width>w.avif`
+beside the image (480, 800, 1200, 1600 px and the full width, 2400 at most; never wider than the
+image) and are committed. The build generates nothing and stops if one is missing. Do not link
+images from another site.
 
 ### Cover
 
@@ -97,7 +107,7 @@ just cover my-article ~/Pictures/source.jpg   # needs uv
 
 Draws the image in two colours, teal and white, with the `generate-image` skill
 (`.harness-ai/skills/local/generate-image/`) and saves
-`src/assets/posts/my-article/cover.png`. Remove an existing `cover.png` first. Look at the result
+`public/assets/img/posts/my-article/cover.png`. Remove an existing `cover.png` first. Look at the result
 against `evals/VISUAL_RUBRIC.md` of the skill. A third argument replaces the rendering parameters
 (JSON, explained in its `SKILL.md`). Agents get
 the skill with `harnessai sync`.
@@ -111,7 +121,7 @@ Any image can be drawn as moving ink particles, in teal and white. Off unless as
 <BodyImage src={cover} effect="particles" effectOptions={{ radius: 60 }} />
 
 <ParticleEffect effect="portrait" size="520px">
-  <Image src={picture} alt="..." />
+  <Picture src="/assets/img/profile.webp" alt="..." sizes="520px" />
 </ParticleEffect>
 ```
 
@@ -165,7 +175,7 @@ just add-block wayfarer image street                              # show it on t
 ```
 
 Arguments: file, place, year, then optionally title and project. Creates
-`src/content/photos/<file name>.yaml` and the image in `src/assets/photos/`, at most 3000 px a side
+`src/content/photos/<file name>.yaml` and the image in `public/assets/img/photos/`, at most 3000 px a side
 and without metadata (camera, GPS position). Fields: `image`, `title`, `place`, `year`, `project`,
 `order`.
 

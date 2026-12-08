@@ -1,5 +1,6 @@
 // Creates content and components from the templates in ./templates. The same arguments give the
-// same files; every check runs before anything is written. CONTENT_ROOT replaces src/.
+// same files; every check runs before anything is written. CONTENT_ROOT replaces src/, and
+// PUBLIC_DIR public/ (by default CONTENT_ROOT/public when CONTENT_ROOT is set).
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -16,9 +17,12 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { parseDocument, stringify } from "yaml";
-import { EXTENSIONS, prepareImage } from "./images.mjs";
+import { EXTENSIONS, makeVariants, prepareImage, stripMetadata } from "./images.mjs";
 
 const ROOT = process.env.CONTENT_ROOT || "src";
+const PUBLIC =
+  process.env.PUBLIC_DIR || (process.env.CONTENT_ROOT ? join(ROOT, "public") : "public");
+const IMAGES = join(PUBLIC, "assets", "img");
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "templates");
 const CONTENT = join(ROOT, "content");
 // Grain and shadows that match the covers already published.
@@ -83,6 +87,7 @@ function imageName(file) {
 async function saveImage(file, target) {
   const data = await prepareImage(file).toBuffer();
   write(target, data);
+  await makeVariants(target);
 }
 
 function column(column, kind, slug, date) {
@@ -111,7 +116,7 @@ const commands = {
   async cover([slug, file, params]) {
     requireEntry(slug);
     imageName(file);
-    const target = join(ROOT, "assets", "posts", slug, "cover.png");
+    const target = join(IMAGES, "posts", slug, "cover.png");
     existing(target);
     const temporary = mkdtempSync(join(tmpdir(), "cover-"));
     try {
@@ -135,17 +140,19 @@ const commands = {
     } finally {
       rmSync(temporary, { recursive: true, force: true });
     }
+    await stripMetadata(target);
     console.log(`created ${target}`);
-    console.log(`in the frontmatter: image: ../../../assets/posts/${slug}/cover.png`);
+    await makeVariants(target);
+    console.log(`in the frontmatter: image: /assets/img/posts/${slug}/cover.png`);
   },
 
   async image([slug, file]) {
     requireEntry(slug);
     const { name, extension } = imageName(file);
-    const target = join(ROOT, "assets", "posts", slug, `${name}${extension}`);
+    const target = join(IMAGES, "posts", slug, `${name}${extension}`);
     existing(target);
     await saveImage(file, target);
-    console.log(`in the body: ![describe it](../../../assets/posts/${slug}/${name}${extension})`);
+    console.log(`in the body: ![describe it](/assets/img/posts/${slug}/${name}${extension})`);
   },
 
   async photo([file, place, year, title, project]) {
@@ -153,7 +160,7 @@ const commands = {
     if (!place) fail("the place is required");
     if (!/^\d{4}$/.test(year ?? "")) fail(`invalid year "${year ?? ""}"`);
     if (project) requireId("projects", project);
-    const asset = join(ROOT, "assets", "photos", `${slug}${extension}`);
+    const asset = join(IMAGES, "photos", `${slug}${extension}`);
     const entry = join(CONTENT, "photos", `${slug}.yaml`);
     existing(asset);
     existing(entry);
@@ -161,7 +168,7 @@ const commands = {
     write(
       entry,
       stringify({
-        image: `../../assets/photos/${slug}${extension}`,
+        image: `/assets/img/photos/${slug}${extension}`,
         ...(title && { title }),
         place,
         year: Number(year),

@@ -89,7 +89,12 @@ test-e2e *args:
 test-analytics:
     E2E_ANALYTICS=1 just test-e2e tests/e2e/analytics.spec.ts
 
-# Add a photograph: resized copy without metadata in src/assets/photos, and its draft entry
+# Versions of the images of public/assets/img, without metadata (--force makes them all again)
+[group('content')]
+images *args:
+    node scripts/content/variants.mjs {{ args }}
+
+# Add a photograph: resized copy without metadata in public/assets/img/photos, and its draft entry
 [group('content')]
 new-photo file place year title="" project="":
     node scripts/content/new.mjs photo {{ quote(file) }} {{ quote(place) }} {{ quote(year) }} {{ quote(title) }} {{ quote(project) }}

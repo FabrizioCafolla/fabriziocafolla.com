@@ -1,0 +1,31 @@
+---
+// A content image with its AVIF versions, and the original for a browser without AVIF.
+import type { HTMLAttributes } from "astro/types";
+import { imageInfo } from "../utils/images";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "srcset" | "alt" | "sizes"> {
+  src: string;
+  alt: string;
+  /** How wide the image is shown. */
+  sizes: string;
+  /** The main image of the page: loaded at once and first. */
+  main?: boolean;
+}
+
+const { src, alt, sizes, main, ...rest } = Astro.props;
+const image = await imageInfo(src);
+---
+
+<picture>
+  <source type="image/avif" srcset={image.srcset} sizes={sizes} />
+  <img
+    loading={main ? "eager" : "lazy"}
+    fetchpriority={main ? "high" : "auto"}
+    decoding="async"
+    {...rest}
+    src={image.src}
+    alt={alt}
+    width={image.width}
+    height={image.height}
+  />
+</picture>

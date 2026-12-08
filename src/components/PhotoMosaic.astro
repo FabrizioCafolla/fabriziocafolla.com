@@ -4,6 +4,7 @@
 import type { HTMLAttributes } from "astro/types";
 import type { Photo } from "../utils/collections";
 import { distribute } from "../utils/content";
+import { imageInfo } from "../utils/images";
 import Photograph from "./Photograph.astro";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -11,11 +12,12 @@ interface Props extends HTMLAttributes<"div"> {
 }
 
 const { photos, class: className, ...rest } = Astro.props;
-const items = photos.map((photo) => ({
-  photo,
-  width: photo.data.image.width,
-  height: photo.data.image.height,
-}));
+const items = await Promise.all(
+  photos.map(async (photo) => {
+    const { width, height } = await imageInfo(photo.data.image);
+    return { photo, width, height };
+  })
+);
 ---
 
 <div class:list={["mosaic", className]} {...rest}>

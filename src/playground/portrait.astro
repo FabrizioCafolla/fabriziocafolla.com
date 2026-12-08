@@ -1,8 +1,6 @@
 ---
+import Picture from "../components/Picture.astro";
 // Tuning page of the particle effect. Served by `astro dev` only (see astro.config.mjs).
-import { Image } from "astro:assets";
-import photo from "../assets/photos/teide.jpg";
-import profile from "../assets/profile.webp";
 import ParticleEffect from "../components/ParticleEffect.astro";
 import { effectConfig, KEYS, SEED } from "../components/particles/config";
 import { parameters, presets } from "../configs/particles";
@@ -24,7 +22,7 @@ const names = ["particles", ...Object.keys(presets)];
       <h1>Particle effect playground</h1>
       <section id="stage">
         <ParticleEffect class="tuned" effect="portrait" size="520px">
-          <Image src={profile} alt="Fabrizio Cafolla" width={1040} />
+          <Picture src="/assets/img/profile.webp" alt="Fabrizio Cafolla" sizes="520px" />
         </ParticleEffect>
       </section>
       <section>
@@ -80,7 +78,7 @@ const names = ["particles", ...Object.keys(presets)];
       <section id="other">
         <h2>A second image, flat preset</h2>
         <ParticleEffect class="second" effect="flat" size="520px">
-          <Image src={photo} alt="Teide" width={1040} />
+          <Picture src="/assets/img/photos/teide.jpg" alt="Teide" sizes="520px" />
         </ParticleEffect>
       </section>
     </main>

@@ -117,12 +117,15 @@ async function watchImage(page: Page) {
 test("the image is never shown on the way to the particles, back included", async ({ page }) => {
   const seen = await watchImage(page);
   // A late script and a late image: the area stays empty, the room is kept.
-  await page.route(/\/_astro\/(ParticleEffect.*\.js|profile.*\.webp)$/, async (route) => {
-    await new Promise((done) =>
-      setTimeout(done, route.request().url().endsWith(".js") ? 700 : 1200)
-    );
-    await route.continue();
-  });
+  await page.route(
+    /\/(_astro\/ParticleEffect.*\.js|assets\/img\/profile.*\.(webp|avif))$/,
+    async (route) => {
+      await new Promise((done) =>
+        setTimeout(done, route.request().url().endsWith(".js") ? 700 : 1200)
+      );
+      await route.continue();
+    }
+  );
   await page.goto("/", { waitUntil: "commit" });
   const effect = page.locator("particle-effect");
   await expect(effect.locator("img")).toHaveCSS("opacity", "0");
@@ -183,7 +186,8 @@ test("no JavaScript, no canvas, a broken image: the image at once", async ({
       await context.addInitScript(() => {
         HTMLCanvasElement.prototype.getContext = () => null;
       });
-    if (broken === "image") await context.route(/profile.*\.webp$/, (route) => route.abort());
+    if (broken === "image")
+      await context.route(/profile.*\.(webp|avif)$/, (route) => route.abort());
     const page = await context.newPage();
     await page.goto("/");
     const effect = page.locator("particle-effect");

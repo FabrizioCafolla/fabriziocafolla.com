@@ -18,7 +18,8 @@ generated social images.
 | `src/configs/`          | site, theme, navigation, interface strings, particle effect   |
 | `src/playground/`       | pages of `astro dev` only (`astro.config.mjs`)                |
 | `src/styles/global.css` | site styles                                                   |
-| `src/assets/`           | images the build processes, fonts for social images           |
+| `src/assets/`           | fonts for social images                                       |
+| `public/assets/img/`    | content images and their versions                             |
 | `public/`               | served as is: icons, manifest, fonts, slides                  |
 | `scripts/content/`      | the content recipes and their templates                       |
 | `.harness-ai/skills/`   | agent skills; `local/generate-image` also draws the covers    |
@@ -64,14 +65,18 @@ Social images are PNG files generated under `/og/`.
 
 Images:
 
-- Sources are in `src/assets/photos/` and `src/assets/posts/<slug>/`, at most 3000 px a side and
-  without GPS data (`scripts/content/images.mjs`).
-- `Photograph.astro` (photographs) and `BodyImage.astro` (covers and body images) emit AVIF and
-  WebP with a fallback, several widths, `width` and `height`.
+- Content images are in `public/assets/img/` (`photos/`, `posts/<slug>/`, the portrait), at most
+  3000 px a side and without metadata, with AVIF versions beside them written by `just images`
+  (`scripts/content/images.mjs`) and committed. `/assets/img/talks/` and other folders are left
+  alone.
+- The build generates no image: `src/utils/images.ts` reads sizes and versions from the files.
+- `Picture.astro` emits the versions with the original as fallback; `Photograph.astro`,
+  `BodyImage.astro` and the pages use it.
+- Quality: AVIF 60, covers 50 (below it their grain washes out).
 - Images load lazily, except the main one of a page: the portrait, an article cover, the first
   photograph of a project.
-- A body image given as a URL or a `public/` path stops the build.
-- No published image file is larger than 500 KB (build test).
+- A body image that is not a file of `public/assets/img/` stops the build.
+- No version up to 800 px wide is larger than 300 KB, none larger than 900 KB (build test).
 
 ## Particle effect
 
@@ -126,7 +131,7 @@ this repository.
 
 | Where        | Run by           | Covers                                                                                                              |
 | ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `tests/unit` | `yarn test:unit` | schemas, lists, labels, theme, legal, recipes, source images                                                        |
+| `tests/unit` | `yarn test:unit` | schemas, lists, labels, theme, legal, recipes, content images                                                       |
 | `tests/slow` | `yarn test:slow` | builds with test entries made by the recipes                                                                        |
 | `tests/e2e`  | `just test-e2e`  | the build (addresses, languages, sitemap, images) and pages in a browser: accessibility, layout, motion, no cookies |
 

@@ -1,15 +1,18 @@
 import { z } from "astro/zod";
 
-// `image` and `reference` are Astro's schema helpers, passed in so the schemas load without Astro.
+// `reference` is an Astro schema helper, passed in so the schemas load without Astro.
 type Helper = (_name: string) => z.ZodType;
 
 /** A text in each language; Italian is optional. */
 export const localized = z.object({ en: z.string().min(1), it: z.string().min(1).optional() });
 
-export const photoSchema = (image: () => z.ZodType, reference: Helper) =>
+/** The address of a content image: a file of public/assets/img. */
+const image = z.string().regex(/^\/assets\/img\/\S+\.(jpg|jpeg|png|webp)$/);
+
+export const photoSchema = (reference: Helper) =>
   z
     .object({
-      image: image(),
+      image,
       title: z.string().min(1).optional(),
       place: z.string().min(1),
       year: z.number().int(),
@@ -53,24 +56,23 @@ export const projectSchema = (reference: Helper) => {
     .strict();
 };
 
-export const columnSchema = (image: () => z.ZodType) =>
-  z
-    .object({
-      title: z.string().min(1),
-      description: z.string().min(1),
-      column: z.enum(["tech", "art"]),
-      kind: z.enum(["article", "story", "poem"]),
-      topics: z.array(z.string()).default([]),
-      publishDate: z.coerce.date(),
-      author: z.string().optional(),
-      image: image().optional(),
-      draft: z.boolean().default(false),
-    })
-    .strict()
-    .refine((entry) => (entry.column === "tech") === (entry.kind === "article"), {
-      message: "the tech column takes articles; the art column takes stories and poems",
-      path: ["kind"],
-    });
+export const columnSchema = z
+  .object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    column: z.enum(["tech", "art"]),
+    kind: z.enum(["article", "story", "poem"]),
+    topics: z.array(z.string()).default([]),
+    publishDate: z.coerce.date(),
+    author: z.string().optional(),
+    image: image.optional(),
+    draft: z.boolean().default(false),
+  })
+  .strict()
+  .refine((entry) => (entry.column === "tech") === (entry.kind === "article"), {
+    message: "the tech column takes articles; the art column takes stories and poems",
+    path: ["kind"],
+  });
 
 export const pageSchema = z
   .object({

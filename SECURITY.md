@@ -9,7 +9,7 @@ public issue with the details of a vulnerability.
 
 - Keys, tokens, AWS credentials, `.env` files.
 - Personal data that the site does not already show.
-- Location data in images: the content recipes strip it and a test checks `src/assets/`.
+- Location data in images: the content recipes strip it and a test checks `public/`.
 
 Deployment uses GitHub OIDC, with no stored AWS keys. The role and bucket names are GitHub secrets.
 

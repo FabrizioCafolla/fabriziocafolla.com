@@ -20,4 +20,6 @@ const portraitPlayground = {
 export default defineWalleConfig({
   build: { inlineStylesheets: "always" },
   integrations: [portraitPlayground],
+  // The build tests point it at a copy of public/ with their own images.
+  publicDir: process.env.PUBLIC_DIR || "./public",
 });
