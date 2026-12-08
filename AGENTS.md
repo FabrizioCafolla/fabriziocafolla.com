@@ -8,7 +8,8 @@ Fabrizio Cafolla personal website: photographs, photo projects, writing and tech
 
 - Content is data under `src/content/`; create it with the `just` recipes of group `content`, never
   by copying files where a recipe exists. New entries are drafts.
-- Images enter through `just new-photo` and `just new-image`; never put content images in `public/`.
+- Images enter through `just new-photo` and `just new-image` into `public/assets/img/`; `just images`
+  writes their versions without metadata, committed with them. No content image elsewhere in `public/`.
 - Never invent page copy: the texts are written by the owner.
 - Every text on screen comes from content or from `src/configs/`, never from a component.
 - Addresses have no trailing slash. A changed address needs a redirect.
