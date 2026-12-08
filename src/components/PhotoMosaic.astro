@@ -11,13 +11,15 @@ interface Props extends HTMLAttributes<"div"> {
   photos: Photo[];
   /** The mosaic that opens the page: its first photographs load at once. */
   first?: boolean;
+  /** Position of the first photograph among those of the page. */
+  start?: number;
 }
 
-const { photos, first, class: className, ...rest } = Astro.props;
+const { photos, start = 0, first, class: className, ...rest } = Astro.props;
 const items = await Promise.all(
   photos.map(async (photo, index) => {
     const { width, height } = await imageInfo(photo.data.image);
-    return { photo, index, width, height };
+    return { photo, index, order: start + index, width, height };
   })
 );
 // The same for the three sets of columns, so a photograph on the first screen is fetched once.
@@ -29,9 +31,10 @@ const FIRST = "(min-width: 1145px) 25vw, (min-width: 700px) 33vw, 50vw";
     <div class={`wall wall-${count}`}>
       {distribute(items, count).map((column) => (
         <div>
-          {column.map(({ photo, index }) => (
+          {column.map(({ photo, index, order }) => (
             <Photograph
               photo={photo}
+              order={order}
               main={first && index === 0}
               eager={first && index < 4}
               sizes={first && index < 4 ? FIRST : `${Math.round(100 / count)}vw`}

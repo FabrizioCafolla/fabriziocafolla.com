@@ -44,6 +44,8 @@ and ends here.`;
 let pages: Map<string, string>;
 let problems: string[];
 const html = (path: string) => pages.get(path) ?? "";
+// The page without the full screen viewer, which has a caption and an image of its own.
+const content = (path: string) => html(path).replace(/<dialog\b[\s\S]*?<\/dialog>/g, "");
 
 beforeAll(() => {
   rmSync(ROOT, { recursive: true, force: true });
@@ -129,11 +131,11 @@ describe("a build with published writings and a new project", () => {
     expect(page).toContain("2 photographs, 2024–2026");
     expect(page).toContain("Utrecht, Marocco");
     for (const block of ["b-image", "b-pair", "b-text", "b-side"]) expect(page).toContain(block);
-    expect(page.match(/<figcaption/g)).toHaveLength(4);
+    expect(content("/art/walks").match(/<figcaption/g)).toHaveLength(4);
   });
 
   it("optimises the cover and the body images of an article", () => {
-    const images = html("/column/life-and-tech/illustrated").match(/<img\b[^>]*>/g) ?? [];
+    const images = content("/column/life-and-tech/illustrated").match(/<img\b[^>]*>/g) ?? [];
     expect(images).toHaveLength(2);
     expect(images[0]).toContain('loading="eager"');
     expect(images[1]).toContain('loading="lazy"');

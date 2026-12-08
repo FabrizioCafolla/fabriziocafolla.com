@@ -82,6 +82,15 @@
           "skipLink": "Vai al contenuto",
           "scrollableRegion": "Contenuto scorrevole",
           "readingTime": "{duration} di lettura",
+          "viewer": {
+            "label": "Visore immagini",
+            "previous": "Precedente",
+            "next": "Successiva",
+            "close": "Chiudi",
+            "zoomIn": "Ingrandisci",
+            "zoomOut": "Riduci",
+            "position": "{i} di {n}"
+          },
           "language": {
             "nav": "Lingua"
           },

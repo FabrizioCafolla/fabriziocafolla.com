@@ -90,7 +90,7 @@ Focus: 1px `--accent` outline, 4px offset.
 | `IndexMenu`      | "Menu": Art, Life & Tech, Contact, opening leftwards on hover, focus or tap; the title or languages it would cover fade |
 | `SiteFooter`     | Home and legal links                                                                                                    |
 | `SectionRow`     | heading, if any, and content on the `.row` grid                                                                         |
-| `Photograph`     | a photograph with caption, linked to its large version                                                                  |
+| `Photograph`     | a photograph with caption; opens full screen                                                                            |
 | `PhotoMosaic`    | staggered columns of photographs                                                                                        |
 | `ProjectBlocks`  | the blocks of a project: image, pair, text, side                                                                        |
 | `Caption`        | title, place, year                                                                                                      |

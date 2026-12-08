@@ -2,9 +2,9 @@
 // A photograph at its own shape, linked to its large version.
 import type { HTMLAttributes } from "astro/types";
 import type { Photo } from "../utils/collections";
-import { imageInfo } from "../utils/images";
 import { text } from "../utils/labels";
 import { langOf } from "../utils/urls";
+import { viewerImage } from "../utils/viewer";
 import Caption from "./Caption.astro";
 import ParticleEffect from "./ParticleEffect.astro";
 import type { Config, Effect } from "./particles/config";
@@ -21,19 +21,39 @@ interface Props extends HTMLAttributes<"figure"> {
   effect?: Effect;
   /** Values that replace those of the effect. */
   effectOptions?: Partial<Config>;
+  /** Position in the viewer, when the document order is not the reading order. */
+  order?: number;
 }
 
-const { photo, sizes, main, effect, effectOptions, eager, class: className, ...rest } = Astro.props;
+const {
+  photo,
+  sizes,
+  main,
+  effect,
+  effectOptions,
+  order,
+  eager,
+  class: className,
+  ...rest
+} = Astro.props;
 const { image, title, place, year } = photo.data;
-const alt = `${title ?? text(langOf(Astro.currentLocale))("photo.untitled")}, ${place}, ${year}`;
-const { large } = await imageInfo(image);
+const name = title ?? text(langOf(Astro.currentLocale))("photo.untitled");
+const alt = `${name}, ${place}, ${year}`;
+const large = await viewerImage(image);
 // Rendered, and its script loaded, only where an effect is asked for.
 const Frame = effect ? ParticleEffect : Fragment;
 const frame = effect && { effect, ...effectOptions };
 ---
 
 <figure class:list={["photograph", className]} {...rest}>
-  <a href={large} data-photo={photo.id}>
+  <a
+    {...large}
+    data-photo={photo.id}
+    data-viewer="photos"
+    data-viewer-title={name}
+    data-viewer-caption={`${place} · ${year}`}
+    data-viewer-order={order}
+  >
     <Frame {...frame}>
       <Picture
         src={image}

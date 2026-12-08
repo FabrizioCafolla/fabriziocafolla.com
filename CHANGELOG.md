@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Added
 
+- Photographs of the Art and project pages and the images of an article open full screen, with zoom.
 - Particle effect for any image (`effect` on `Photograph` and `BodyImage`, `ParticleEffect`), with
   parameters and presets in `src/configs/particles.ts` and a playground in `just dev`.
 - "All rights reserved" in the footer and in the page metadata; text and data mining reserved;
@@ -31,6 +32,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- Walle v0.13.0.
 - The particle portrait lowers its particles and pixels sooner and further on a slow machine.
 - `just typecheck` runs `astro check`; the types of the content references and of the map
   library are declared.

@@ -70,6 +70,21 @@
     min-width: 0;
   }
 
+  /* The full screen viewer: white ground, caption as under a photograph. */
+  .image-viewer {
+    --image-viewer-bg: var(--ground);
+    --image-viewer-fg: var(--ink);
+    --image-viewer-muted: var(--mute);
+  }
+
+  .image-viewer__title {
+    font-style: italic;
+  }
+
+  .image-viewer__title:not(:empty) + .image-viewer__text:not(:empty)::before {
+    content: "· ";
+  }
+
   ::selection {
     background: var(--accent-text);
     color: var(--ground);

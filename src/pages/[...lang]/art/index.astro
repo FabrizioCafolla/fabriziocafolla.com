@@ -1,4 +1,5 @@
 ---
+import ImageViewer from "@walle/components/features/ImageViewer.astro";
 import ColumnList from "../../../components/ColumnList.astro";
 import PhotoCredits from "../../../components/PhotoCredits.astro";
 import PhotoMosaic from "../../../components/PhotoMosaic.astro";
@@ -63,7 +64,11 @@ const groups = projects.map((item) => {
               <a href={url}>{t("art.viewProject")}</a>
             </p>
           </header>
-          <PhotoMosaic photos={photos} first={index === 0} />
+          <PhotoMosaic
+            photos={photos}
+            first={index === 0}
+            start={groups.slice(0, index).reduce((sum, group) => sum + group.photos.length, 0)}
+          />
         </section>
       ))}
     </div>
@@ -109,6 +114,7 @@ const groups = projects.map((item) => {
       </p>
     </SectionRow>
   )}
+  <ImageViewer group="photos" />
 </SiteLayout>
 
 <script>

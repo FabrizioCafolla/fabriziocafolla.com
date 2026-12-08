@@ -1,4 +1,5 @@
 ---
+import ImageViewer from "@walle/components/features/ImageViewer.astro";
 import StructuredData from "@walle/components/features/StructuredData.astro";
 import { calculateReadingTime } from "@walle/utils/helpers";
 import { articleJsonLd } from "@walle/utils/structured-data";
@@ -38,6 +39,7 @@ const { Content, headings } = await render(entry);
 // Many bodies already open with their cover: it is not shown twice.
 const inBody = image && entry.body?.includes(`(${image})`);
 if (inBody) (Astro.locals as { mainImage?: string }).mainImage = image;
+(Astro.locals as { viewer?: boolean }).viewer = true;
 const contents = kind === "article" ? headings.filter((heading) => heading.depth <= 3) : [];
 const back = {
   url: href(columnPath(column), lang),
@@ -123,6 +125,7 @@ const back = {
       </div>
     </Fragment>
   )}
+  <ImageViewer group="photos" />
 </SiteLayout>
 
 <style is:global>

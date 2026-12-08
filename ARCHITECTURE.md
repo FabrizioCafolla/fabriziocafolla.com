@@ -74,6 +74,9 @@ Images:
 - The build generates no image: `src/utils/images.ts` reads sizes and versions from the files.
 - `Picture.astro` emits the versions with the original as fallback; `Photograph.astro`,
   `BodyImage.astro` and the pages use it.
+- Full screen with zoom: walle's `ImageViewer` on `/art`, project pages and column entries. The
+  links get their large versions from `src/utils/viewer.ts` and point to the largest, which is what
+  opens without JavaScript.
 - Quality: AVIF 60, covers 50 (below it their grain washes out).
 - Images load lazily, except the main one of a page: the portrait, an article cover, the first
   photograph of a project.

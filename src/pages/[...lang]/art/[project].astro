@@ -1,4 +1,5 @@
 ---
+import ImageViewer from "@walle/components/features/ImageViewer.astro";
 import PhotoCredits from "../../../components/PhotoCredits.astro";
 import ProjectBlocks from "../../../components/ProjectBlocks.astro";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
@@ -46,6 +47,7 @@ const intro = pick(project.data.intro, lang);
   </header>
   <ProjectBlocks blocks={project.data.blocks} photo={photo} />
   <PhotoCredits photos={photos} />
+  <ImageViewer group="photos" />
   <p class="lk project-back" data-reveal>
     <a href={href("/art", lang)}>{t("art.allProjects")}</a>
   </p>
