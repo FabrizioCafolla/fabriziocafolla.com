@@ -25,7 +25,7 @@ export const hasItalian = (project: ProjectData) =>
     (text) => text === undefined || Boolean(text.it)
   );
 
-export const blockPhotos = (block: Block) =>
+const blockPhotos = (block: Block) =>
   [block.photo, ...(block.photos ?? [])].filter((ref) => ref !== undefined).map(id);
 
 /** Astro only warns on a dangling reference: stop the build instead, naming where it is. */
@@ -56,7 +56,7 @@ export function assertReferences(
   }
 }
 
-export interface EntryData {
+interface EntryData {
   title: string;
   column: "tech" | "art";
   kind: "article" | "story" | "poem";
@@ -94,7 +94,7 @@ export function listEntries<T extends { id: string; data: EntryData }>(
     .sort((a, b) => b.entry.data.publishDate.getTime() - a.entry.data.publishDate.getTime());
 }
 
-export interface Size {
+interface Size {
   width: number;
   height: number;
 }
@@ -111,7 +111,7 @@ export function distribute<T extends Size>(items: T[], count: number): T[][] {
   return columns;
 }
 
-export const yearsLabel = (years: number[]) => {
+const yearsLabel = (years: number[]) => {
   const [first, last] = [Math.min(...years), Math.max(...years)];
   return first === last ? String(first) : `${first}–${last}`;
 };

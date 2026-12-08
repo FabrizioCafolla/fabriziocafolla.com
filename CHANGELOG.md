@@ -38,6 +38,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - Content images are static files in `public/assets/img/`, with versions written once by
   `just images`; the build generates none.
 - New English sentences on the Art and Life & Tech pages.
+- Empty modules, an unused path alias and stale ignore entries removed.
 - Life & Tech is at `/life-and-tech`; `/tech` redirects to it.
 - Quotations in the articles open with a quotation mark above the text.
 - Contact page and the facts of a photo project are centred on the page.
