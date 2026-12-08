@@ -210,9 +210,10 @@
     display: block;
   }
 
-  /* A row without a heading keeps its content on the two thirds. */
+  /* A row without a heading keeps its content on the two thirds. Not `:only-child`: it does not
+     match until the whole row is parsed, and a first paint before that moves the content. */
   @media (min-width: 701px) {
-    .row > div:only-child {
+    .row > div:first-child {
       grid-column: 2;
     }
   }
