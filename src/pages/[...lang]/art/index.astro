@@ -47,7 +47,7 @@ const groups = projects.map((item) => {
     </div>
 
     <div data-panel="mosaic">
-      {groups.map(({ project, photos, facts, url, target }) => (
+      {groups.map(({ project, photos, facts, url, target }, index) => (
         <section class="project-group">
           <header data-reveal>
             <div>
@@ -63,7 +63,7 @@ const groups = projects.map((item) => {
               <a href={url}>{t("art.viewProject")}</a>
             </p>
           </header>
-          <PhotoMosaic photos={photos} />
+          <PhotoMosaic photos={photos} first={index === 0} />
         </section>
       ))}
     </div>

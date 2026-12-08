@@ -516,3 +516,17 @@ test("the renamed photo project keeps its old addresses", async ({ page }) => {
     await expect(page.locator("h1")).toHaveText(prefix ? "Viandante" : "Wayfarer");
   }
 });
+
+test("art: the first photographs load at once, the first one first", async ({ page }) => {
+  await page.goto("/art");
+  const first = page.locator('[data-panel="mosaic"] .mosaic').first();
+  await expect(first.locator('.wall-4 img[fetchpriority="high"]')).toHaveCount(1);
+  await expect(first.locator('.wall-4 img[loading="eager"]')).not.toHaveCount(0);
+  const others = page.locator('[data-panel="mosaic"] .mosaic').nth(1);
+  await expect(others.locator('img[loading="eager"]')).toHaveCount(0);
+  // One file for each, whichever set of columns is shown.
+  const sizes = await first
+    .locator('picture:has(img[loading="eager"]) source')
+    .evaluateAll((sources) => [...new Set(sources.map((source) => source.getAttribute("sizes")))]);
+  expect(sizes).toHaveLength(1);
+});

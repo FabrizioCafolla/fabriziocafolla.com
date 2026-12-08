@@ -9,15 +9,19 @@ import Photograph from "./Photograph.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   photos: Photo[];
+  /** The mosaic that opens the page: its first photographs load at once. */
+  first?: boolean;
 }
 
-const { photos, class: className, ...rest } = Astro.props;
+const { photos, first, class: className, ...rest } = Astro.props;
 const items = await Promise.all(
-  photos.map(async (photo) => {
+  photos.map(async (photo, index) => {
     const { width, height } = await imageInfo(photo.data.image);
-    return { photo, width, height };
+    return { photo, index, width, height };
   })
 );
+// The same for the three sets of columns, so a photograph on the first screen is fetched once.
+const FIRST = "(min-width: 1145px) 25vw, (min-width: 700px) 33vw, 50vw";
 ---
 
 <div class:list={["mosaic", className]} {...rest}>
@@ -25,8 +29,14 @@ const items = await Promise.all(
     <div class={`wall wall-${count}`}>
       {distribute(items, count).map((column) => (
         <div>
-          {column.map(({ photo }) => (
-            <Photograph photo={photo} sizes={`${Math.round(100 / count)}vw`} data-reveal />
+          {column.map(({ photo, index }) => (
+            <Photograph
+              photo={photo}
+              main={first && index === 0}
+              eager={first && index < 4}
+              sizes={first && index < 4 ? FIRST : `${Math.round(100 / count)}vw`}
+              data-reveal
+            />
           ))}
         </div>
       ))}

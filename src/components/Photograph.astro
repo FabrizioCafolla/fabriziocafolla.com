@@ -15,13 +15,15 @@ interface Props extends HTMLAttributes<"figure"> {
   sizes: string;
   /** The main image of the page: loaded at once. */
   main?: boolean;
+  /** Loaded at once: on the first screen. */
+  eager?: boolean;
   /** Particle effect on the image: "particles" or a preset of src/configs/particles.ts. */
   effect?: Effect;
   /** Values that replace those of the effect. */
   effectOptions?: Partial<Config>;
 }
 
-const { photo, sizes, main, effect, effectOptions, class: className, ...rest } = Astro.props;
+const { photo, sizes, main, effect, effectOptions, eager, class: className, ...rest } = Astro.props;
 const { image, title, place, year } = photo.data;
 const alt = `${title ?? text(langOf(Astro.currentLocale))("photo.untitled")}, ${place}, ${year}`;
 const { large } = await imageInfo(image);
@@ -33,7 +35,13 @@ const frame = effect && { effect, ...effectOptions };
 <figure class:list={["photograph", className]} {...rest}>
   <a href={large} data-photo={photo.id}>
     <Frame {...frame}>
-      <Picture src={image} alt={alt} sizes={sizes} main={main} />
+      <Picture
+        src={image}
+        alt={alt}
+        sizes={sizes}
+        main={main}
+        {...(eager && { loading: "eager" })}
+      />
     </Frame>
   </a>
   <figcaption>
