@@ -36,15 +36,13 @@ const intro = pick(project.data.intro, lang);
   og={["projects", project.id]}
 >
   <header class="project-head" data-reveal>
-    <div>
-      {intro && <p class="lead">{intro}</p>}
-      <p class="facts">
-        <span>
-          {t(facts.count === 1 ? "photo.one" : "photo.many", facts.count)}, {facts.years}
-        </span>
-        <span>{facts.places.join(", ")}</span>
-      </p>
-    </div>
+    {intro && <p class="lead">{intro}</p>}
+    <p class="facts">
+      <span>
+        {t(facts.count === 1 ? "photo.one" : "photo.many", facts.count)}, {facts.years}
+      </span>
+      <span>{facts.places.join(", ")}</span>
+    </p>
   </header>
   <ProjectBlocks blocks={project.data.blocks} photo={photo} />
   <PhotoCredits photos={photos} />
@@ -55,21 +53,20 @@ const intro = pick(project.data.intro, lang);
 
 <style>
   @layer site {
+    /* On the axis of the page, like the title in the bar. */
     .project-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: var(--gap);
       margin-bottom: clamp(48px, 7vw, 96px);
+      text-align: center;
     }
 
-    .project-head > div {
-      grid-column: 2;
+    .project-head .lead {
+      margin: 0 auto 18px;
     }
 
     .facts {
       display: grid;
       gap: 4px;
-      margin: 18px 0 0;
+      margin: 0;
       color: var(--mute);
       font-size: 16px;
     }
@@ -78,16 +75,6 @@ const intro = pick(project.data.intro, lang);
       margin-top: clamp(56px, 8vw, 112px);
       padding-top: 20px;
       border-top: 1px solid var(--line);
-    }
-
-    @media (max-width: 700px) {
-      .project-head {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .project-head > div {
-        grid-column: auto;
-      }
     }
   }
 </style>

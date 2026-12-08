@@ -441,6 +441,30 @@ test("tech: project order, talks and slides", async ({ page, request }) => {
   expect(response.headers()["content-type"]).toContain("pdf");
 });
 
+test("contact and project facts are on the axis of the page", async ({ page }) => {
+  await still(page);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [path, selector] of [
+      ["/contact", ".contact .label, .contact .mail a, .contact .lk > *, .contact .profile a"],
+      ["/it/contact", ".contact .label, .contact .mail a, .contact .lk > *, .contact .profile a"],
+      ["/art/wayfarer", ".facts span"],
+      ["/it/art/wayfarer", ".facts span"],
+    ]) {
+      await page.goto(path);
+      const offsets = await page.locator(selector).evaluateAll((elements) =>
+        elements.map((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const box = range.getBoundingClientRect();
+          return Math.abs((box.left + box.right - document.documentElement.clientWidth) / 2);
+        })
+      );
+      for (const offset of offsets) expect(offset, `${path} at ${width}`).toBeLessThan(2);
+    }
+  }
+});
+
 test("contact: copy with confirmation", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/contact");

@@ -1,5 +1,4 @@
 ---
-import SectionRow from "../../components/SectionRow.astro";
 import texts from "../../configs/texts.json";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { text } from "../../utils/labels";
@@ -13,7 +12,7 @@ const email = "contact@fabriziocafolla.com";
 ---
 
 <SiteLayout title={t("contact.title")} section="contact">
-  <SectionRow class="contact">
+  <section class="contact">
     {texts[lang].contact && (
       <p class="lead" data-reveal>
         {texts[lang].contact}
@@ -38,7 +37,7 @@ const email = "contact@fabriziocafolla.com";
         </a>
       </p>
     </div>
-  </SectionRow>
+  </section>
   <p role="status" data-copied={t("contact.copied")}></p>
 </SiteLayout>
 
@@ -54,6 +53,18 @@ const email = "contact@fabriziocafolla.com";
 
 <style>
   @layer site {
+    .contact {
+      text-align: center;
+    }
+
+    .contact .lead {
+      margin-inline: auto;
+    }
+
+    .contact .lk {
+      justify-content: center;
+    }
+
     .label {
       color: var(--soft);
       margin: clamp(28px, 4vw, 48px) 0 10px;
