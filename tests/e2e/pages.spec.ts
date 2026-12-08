@@ -530,3 +530,33 @@ test("art: the first photographs load at once, the first one first", async ({ pa
     .evaluateAll((sources) => [...new Set(sources.map((source) => source.getAttribute("sizes")))]);
   expect(sizes).toHaveLength(1);
 });
+
+test("languages and contents have 44px touch areas", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    baseURL,
+    hasTouch: true,
+    reducedMotion: "reduce",
+    viewport: { width: 1024, height: 800 },
+  });
+  const page = await context.newPage();
+  await page.goto("/column/life-and-tech/terraform-a-deep-dive");
+  for (const link of await page.locator(".language-switcher a").all()) {
+    // The corners of a 44px square on the outer side of the mark all belong to the link.
+    const missed = await link.evaluate((a) => {
+      const box = a.getBoundingClientRect();
+      const first = a.closest("li")!.matches(":first-child");
+      const left = first ? Math.min(box.left, box.right - 44) : box.left;
+      const top = box.top + box.height / 2 - 22;
+      return [1, 43]
+        .flatMap((x) => [1, 43].map((y) => document.elementFromPoint(left + x, top + y)))
+        .filter((hit) => hit !== a).length;
+    });
+    expect(missed).toBe(0);
+  }
+  const heights = await page
+    .locator(".contents a")
+    .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThan(0);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+  await context.close();
+});

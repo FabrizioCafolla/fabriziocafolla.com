@@ -194,6 +194,18 @@ const back = {
       padding-left: 14px;
     }
 
+    /* On a touch screen each entry is a 44px area; with a mouse the list stays tight. */
+    @media (any-pointer: coarse) {
+      .contents {
+        gap: 0;
+      }
+
+      .contents a {
+        align-content: center;
+        min-height: 44px;
+      }
+    }
+
     .prose img {
       display: block;
       margin-inline: auto;

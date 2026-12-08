@@ -88,6 +88,26 @@ const { title, section, translations = [], class: className, ...rest } = Astro.p
       color: var(--ink);
     }
 
+    /* A 44px touch area around the small mark. It grows outwards, so the two do not overlap. */
+    .language-switcher a {
+      position: relative;
+    }
+
+    .language-switcher a::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: max(100%, 44px);
+      height: 44px;
+      translate: 0 -50%;
+    }
+
+    .language-switcher li:first-child a::after {
+      right: 0;
+      left: auto;
+    }
+
     .language-switcher a[aria-current="true"] {
       color: var(--accent-text);
       font-weight: 400;

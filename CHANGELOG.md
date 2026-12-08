@@ -24,7 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 ### Fixed
 
 - The structured data of an article has its cover.
-- The links of the table of contents and of the language switcher are at least 24px.
+- The language switcher has 44px touch areas, and so does the table of contents on touch screens.
 - The images of the first screen have no fade of their own, which delayed the largest paint.
 - The structured data of an article has its headline and publication date.
 
@@ -47,10 +47,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 - The change of view on the Art page and the column filters are shown as boxes, the chosen one
   filled.
 - No line above the first title of a page.
-- The sentence under the title of Art and Tech is a small italic quotation.
+- The sentence under the title of Art and Life & Tech is a small italic quotation.
 - The header shows the title of the page, its only `h1`, and a "Menu" button that opens the
   sections leftwards.
-- No line below the sentence of the Art and Tech pages, now centred.
+- No line below the sentence of the Art and Life & Tech pages, now centred.
 - Home is the first link of the footer instead of an entry of the menu.
 - The rights notice of the footer is on the first screen of short pages, the home included.
 - Legal documents open with the date of the last update, in full.
