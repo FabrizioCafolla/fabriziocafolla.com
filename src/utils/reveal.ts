@@ -3,9 +3,7 @@
 // remembered for the session and shows without the effect.
 const root = document.documentElement;
 const blocks = [
-  ...document.querySelectorAll(
-    "[data-reveal], [data-reveal-each] > :not(picture, p:has(> picture))"
-  ),
+  ...document.querySelectorAll("[data-reveal], [data-reveal-each] > :not(picture, :has(picture))"),
 ];
 
 // Blocks of a layout or view that is not rendered never enter the viewport: they are not waited for.

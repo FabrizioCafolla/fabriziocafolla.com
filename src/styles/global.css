@@ -412,7 +412,7 @@
   /* Blocks fade in the first time a page is seen; the class is set by the layout script. */
   @media screen {
     .reveal [data-reveal],
-    .reveal [data-reveal-each] > :not(picture, p:has(> picture)) {
+    .reveal [data-reveal-each] > :not(picture, :has(picture)) {
       opacity: 0;
       transform: translateY(14px);
       transition:

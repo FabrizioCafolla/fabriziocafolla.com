@@ -133,7 +133,7 @@ test("the blocks of an article appear one by one, an image once decoded", async 
   await page.goto("/column/life-and-tech/terraform-a-deep-dive", {
     waitUntil: "domcontentloaded",
   });
-  const cover = page.locator(".prose > picture img, .prose > p > picture img").first();
+  const cover = page.locator(".prose picture img").first();
   const box = await cover.boundingBox();
   await expect(page.locator(".prose > .in").first()).toHaveCSS("opacity", "1");
   await expect(cover).toHaveCSS("opacity", "0");
