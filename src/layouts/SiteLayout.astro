@@ -2,6 +2,7 @@
 import StructuredData from "@walle/components/features/StructuredData.astro";
 import { BaseLayout } from "@walle/layouts";
 import { ogImageUrl } from "@walle/og/url";
+import { SOCIAL, socialOf } from "../../scripts/content/images.mjs";
 import type { Section } from "../components/IndexMenu.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { ownership } from "../utils/rights";
@@ -16,6 +17,8 @@ interface Props {
   /** "<collection>/<id>" of the entry whose social image the page uses. */
   og?: [string, string];
   publishedTime?: Date;
+  /** The cover of an entry, a file of public/assets/img: shown when the page is shared. */
+  cover?: string;
   /** The home page has no header. */
   header?: boolean;
 }
@@ -27,6 +30,7 @@ const {
   translations = ["en", "it"],
   og,
   publishedTime,
+  cover,
   header = true,
 } = Astro.props;
 ---
@@ -37,8 +41,17 @@ const {
   headerTranslations={translations}
   headerEntryOgImage={og ? ogImageUrl(...og) : undefined}
   headerPublishedTime={publishedTime}
+  headerOgImage={cover ? socialOf(cover) : undefined}
 >
   <Fragment slot="head">
+    {cover && (
+      <Fragment>
+        <meta property="og:image:width" content={String(SOCIAL.width)} />
+        <meta property="og:image:height" content={String(SOCIAL.height)} />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:image:alt" content={title} />
+      </Fragment>
+    )}
     {/* Set before the first paint: blocks start hidden only where they will fade in. */}
     <script is:inline>
       if (

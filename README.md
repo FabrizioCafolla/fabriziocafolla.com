@@ -96,7 +96,8 @@ just images --force   # writes every version again
 
 The recipes above run the same step on the file they save. The versions are `<name>.<width>w.avif`
 beside the image (480, 800, 1200, 1600 px and the full width, 2400 at most; never wider than the
-image) and are committed. The build generates nothing and stops if one is missing. Do not link
+image) and are committed. A `cover.*` also gets `cover.social.jpg`, 1200×630 with the whole cover
+on white: the image shown when the page is shared. The build generates nothing and stops if one is missing. Do not link
 images from another site.
 
 ### Cover

@@ -61,7 +61,8 @@ generated social images.
 ## Build and images
 
 `just build` writes `dist/`. Pages are `<path>/index.html`; the 404 is one bilingual `404.html`.
-Social images are PNG files generated under `/og/`.
+A page of an entry with a cover is shared with it (`cover.social.jpg`, written by `just images`);
+the others with PNG files generated under `/og/`.
 
 Images:
 

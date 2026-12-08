@@ -35,6 +35,34 @@ test("old addresses: each is a page or redirects to one; the slides are served",
 const MAX_SMALL = 300 * 1024;
 const MAX_LARGE = 900 * 1024;
 
+test("an entry with a cover is shared with it", () => {
+  const { pages } = checkBuild("dist");
+  let covers = 0;
+  for (const file of readdirSync("src/content/column", { recursive: true, encoding: "utf8" })) {
+    const entry = /^(en|it)\/(.+)\.mdx?$/.exec(file);
+    if (!entry) continue;
+    const text = readFileSync(`src/content/column/${file}`, "utf8");
+    const cover = /^image:\s*["']?([^"'\n]+?)["']?\s*$/m.exec(text.split("\n---")[0])?.[1];
+    if (!cover || /^draft:\s*true/m.test(text.split("\n---")[0])) continue;
+    covers += 1;
+    const path = [...pages.keys()].find(
+      (page) =>
+        page.startsWith(entry[1] === "it" ? "/it/column/" : "/column/") &&
+        page.endsWith(`/${entry[2]}`)
+    );
+    const html = pages.get(path ?? "") ?? "";
+    const meta = (name: string) =>
+      new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`).exec(html)?.[1];
+    const shared = cover.replace(/\.\w+$/, ".social.jpg");
+    for (const name of ["og:image", "twitter:image"])
+      expect(meta(name), `${file} ${name}`).toMatch(new RegExp(`^https://[^/]+${shared}$`));
+    expect([meta("og:image:width"), meta("og:image:height")], file).toEqual(["1200", "630"]);
+    expect(meta("og:image:alt"), file).toBeTruthy();
+    expect(meta("twitter:image:alt"), file).toBeTruthy();
+  }
+  expect(covers).toBeGreaterThan(0);
+});
+
 test("every image is responsive, sized and light", () => {
   const { pages } = checkBuild("dist");
   const files = readdirSync("dist", { recursive: true, encoding: "utf8" });

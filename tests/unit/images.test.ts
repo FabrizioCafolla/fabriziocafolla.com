@@ -8,6 +8,7 @@ import {
   listImages,
   MAX_SIDE,
   metadataOf,
+  socialOf,
   stripMetadata,
   variantsOf,
 } from "../../scripts/content/images.mjs";
@@ -34,6 +35,7 @@ it("every content image is within the limit and has its versions, and no others"
     const { width, height } = await sharp(file).metadata();
     expect(Math.max(width, height), file).toBeLessThanOrEqual(MAX_SIDE);
     wanted.push(...variantsOf(file, width).map((variant: { file: string }) => variant.file));
+    if (/\/cover\.\w+$/.test(file)) wanted.push(socialOf(file));
   }
   // A difference means `just images` was not run.
   expect([...variants].sort()).toEqual(wanted.sort());

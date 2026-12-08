@@ -33,7 +33,8 @@ export async function hasGps(file) {
 const SOURCES = ["photos", "posts", "profile.webp"];
 const WIDTHS = [480, 800, 1200, 1600];
 const MAX_VARIANT = 2400;
-const VARIANT = /\.\d+w\.avif$/;
+const VARIANT = /\.(\d+w\.avif|social\.jpg)$/;
+const COVER = /(^|\/)cover\.\w+$/;
 // A cover is drawn in two colours with a fine grain: below this quality the grain washes out.
 const QUALITY = { cover: 50, other: 60 };
 
@@ -67,10 +68,27 @@ export function variantsOf(file, width) {
   }));
 }
 
+/** The size of the image shown when a page is shared. */
+export const SOCIAL = { width: 1200, height: 630 };
+export const socialOf = (file) => file.replace(/\.\w+$/, ".social.jpg");
+
+/** The whole cover on a white ground, neither cut nor enlarged. */
+async function makeSocial(file) {
+  const input = await sharp(file)
+    .resize({ ...SOCIAL, fit: "inside", withoutEnlargement: true })
+    .flatten({ background: "#ffffff" })
+    .toBuffer();
+  await sharp({ create: { ...SOCIAL, channels: 3, background: "#ffffff" } })
+    .composite([{ input }])
+    .jpeg({ quality: 82 })
+    .toFile(socialOf(file));
+  console.log(`created ${socialOf(file)}`);
+}
+
 /** Writes the versions of an image that are missing (all of them with `force`). */
 export async function makeVariants(file, { force = false } = {}) {
   const { width } = await sharp(file).metadata();
-  const quality = /(^|\/)cover\.\w+$/.test(file) ? QUALITY.cover : QUALITY.other;
+  const quality = COVER.test(file) ? QUALITY.cover : QUALITY.other;
   const variants = variantsOf(file, width);
   for (const variant of variants) {
     if (!force && existsSync(variant.file)) continue;
@@ -81,7 +99,10 @@ export async function makeVariants(file, { force = false } = {}) {
       .toFile(variant.file);
     console.log(`created ${variant.file}`);
   }
-  return variants.map((variant) => variant.file);
+  const files = variants.map((variant) => variant.file);
+  if (!COVER.test(file)) return files;
+  if (force || !existsSync(socialOf(file))) await makeSocial(file);
+  return [...files, socialOf(file)];
 }
 
 /** What an image says besides its pixels and colour profile. */

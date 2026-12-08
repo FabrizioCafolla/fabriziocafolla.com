@@ -23,6 +23,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every change g
 
 ### Changed
 
+- An article is shared with its cover.
 - Content images are static files in `public/assets/img/`, with versions written once by
   `just images`; the build generates none.
 - New English sentences on the Art and Life & Tech pages.
